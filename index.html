@@ -636,7 +636,7 @@ function shrinkLogo(file){ return new Promise((res,rej)=>{
 
 /* ================= IMAGE ASSETS ================= */
 const ASSET={pack:'assets/pack.webp',back:'assets/cardback.webp',crest:'assets/crest.webp'};
-const ICON_IMG=['star'];   // 3D icons available in assets/icons/<name>.webp
+const ICON_IMG=['star','book','trophy','clipboard','people','laptop','medal'];   // 3D icons available in assets/icons/<name>.webp
 const have={};
 function preload(){
   const list=[...Object.entries(ASSET),...ICON_IMG.map(n=>['i:'+n,`assets/icons/${n}.webp`])];
