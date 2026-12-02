@@ -47,7 +47,22 @@ button{font-family:inherit;cursor:pointer;border:0}
 .row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
 .help{font-size:11.5px;opacity:.75;line-height:1.6;margin-top:6px}
 .help code{background:rgba(255,255,255,.12);padding:1px 5px;border-radius:5px}
-.panel .actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.panel .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn.sm{padding:8px 12px;font-size:12px;white-space:nowrap}
+.step{display:flex;gap:10px;align-items:center;font-weight:800;font-size:15px;margin:22px 0 2px}
+.step i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:#3a2c00;display:grid;place-items:center;font-size:12px;flex:none}
+.warn{background:rgba(255,200,40,.14);border:1px solid rgba(255,220,80,.45);color:#ffe9a0;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.5;margin-top:10px}
+.tlist-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tlist-head span{font-size:12px;opacity:.75}
+.t{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(0,0,40,.32);border:1px solid rgba(255,255,255,.08);margin-top:8px;flex-wrap:wrap}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(#fff27a,#ffc928);color:#3a2c00;font-weight:800;display:grid;place-items:center;flex:none;font-size:15px}
+.t .info{flex:1;min-width:0}
+.t .info b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t .info span{font-size:11.5px;opacity:.7}
+.t .acts{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:440px){.t .acts{width:100%}.t .acts .btn{flex:1}}
+.empty{font-size:12.5px;opacity:.6;padding:14px;text-align:center}
+.mode-teacher .admin-only,.mode-admin .teacher-only{display:none!important}
 
 /* ---------- pack ---------- */
 .pack-wrap{touch-action:none;position:relative;width:min(64vw,270px,42vh);aspect-ratio:3/4.15;perspective:900px;cursor:grab}
@@ -213,8 +228,10 @@ button{font-family:inherit;cursor:pointer;border:0}
 <section id="setup" class="screen">
   <div class="panel">
     <h1>Pek Tugas</h1>
-    <p>Isi maklumat guru dan senarai tugas. Setiap tugas jadi satu kad dalam pek.</p>
-    <label>Nama guru</label><input id="inName">
+    <p>Panel pentadbir: isi senarai tugas semua cikgu, kemudian kongsi pautan pek kepada setiap cikgu.</p>
+    <div class="warn" id="fileWarn" style="display:none">Fail ini sedang dibuka terus dari peranti, jadi pautan yang dijana belum boleh dibuka oleh cikgu lain. Letak fail ini di laman web dahulu (cth. GitHub Pages / Netlify) dan buka panel dari alamat web tersebut.</div>
+
+    <div class="step"><i>1</i>Maklumat sekolah</div>
     <div class="row">
       <div><label>Sekolah</label><input id="inSchool"></div>
       <div style="flex:.45"><label>Edisi</label><input id="inEd"></div>
@@ -223,15 +240,21 @@ button{font-family:inherit;cursor:pointer;border:0}
       <div><label>Moto pada lencana</label><input id="inMotto"></div>
       <div style="flex:.45"><label>Tarikh kad</label><input id="inDate"></div>
     </div>
-    <label>Senarai tugas (satu baris satu kad)</label>
-    <textarea id="inTasks" spellcheck="false"></textarea>
-    <div class="help">Format: <code>Tajuk | Kategori | Subtajuk | Penerangan | Bintang 1-5 | ikon</code><br>
-      Kategori: <code>Pentadbiran</code> <code>Kurikulum</code> <code>HEM</code> <code>Kokurikulum</code> <code>Lain</code><br>
-      Ikon (pilihan): <code>star</code> <code>laptop</code> <code>people</code> <code>globe</code> <code>clipboard</code> <code>trophy</code> <code>board</code> <code>book</code> <code>shield</code> <code>heart</code></div>
+
+    <div class="step"><i>2</i>Senarai tugas semua cikgu</div>
+    <div class="help" style="margin:4px 0 8px">Satu baris satu tugas. Boleh <b>salin terus dari Excel / Google Sheets</b> (7 lajur) atau taip dengan <code>|</code>:<br>
+      <code>Nama Guru | Tajuk | Kategori | Subtajuk | Penerangan | Bintang 1-5 | Ikon</code></div>
+    <textarea id="inTasks" spellcheck="false" placeholder="Cikgu Aminah | Guru Kelas | Kurikulum | 2 Bestari | Mengurus kehadiran murid | 2 | board"></textarea>
+    <div class="help">Kategori: <code>Pentadbiran</code> <code>Kurikulum</code> <code>HEM</code> <code>Kokurikulum</code> <code>Lain</code> · Ikon (pilihan): <code>star</code> <code>laptop</code> <code>people</code> <code>globe</code> <code>clipboard</code> <code>trophy</code> <code>board</code> <code>book</code> <code>shield</code> <code>heart</code></div>
     <div class="actions">
-      <button class="btn y" id="goPack">Jana pek &amp; buka</button>
-      <button class="btn g" id="resetDemo">Guna contoh</button>
+      <label class="btn g sm" style="margin:0">Import CSV<input type="file" id="csvIn" accept=".csv,.tsv,.txt" hidden></label>
+      <button class="btn g sm" id="tplBtn">Muat turun templat</button>
+      <button class="btn g sm" id="resetDemo">Guna contoh</button>
     </div>
+
+    <div class="step"><i>3</i>Kongsi kepada cikgu</div>
+    <div class="tlist-head"><span id="tCount"></span><button class="btn y sm" id="copyAll">Salin semua pautan</button></div>
+    <div id="tlist"></div>
   </div>
 </section>
 
@@ -255,7 +278,7 @@ button{font-family:inherit;cursor:pointer;border:0}
     <div class="finger">👆</div>
   </div>
   <div class="hint" id="packHint">Leret jari di bahagian atas pek untuk mengoyak</div>
-  <button class="btn g" style="position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;padding:8px 14px;font-size:12px" id="toSetup">✎ Ubah tugas</button>
+  <button class="btn g admin-only" style="position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;padding:8px 14px;font-size:12px" id="toSetup">← Panel pentadbir</button>
 </section>
 
 <!-- ============ REVEAL ============ -->
@@ -286,7 +309,7 @@ button{font-family:inherit;cursor:pointer;border:0}
       <button class="btn y" id="copyList">Salin senarai tugas</button>
       <button class="btn y" id="saveHero">Simpan sebagai gambar</button>
       <button class="btn g" id="reopen">Buka semula pek</button>
-      <button class="btn g" id="newPack">Buka pek lain</button>
+      <button class="btn g admin-only" id="newPack">← Panel pentadbir</button>
     </div>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
@@ -332,39 +355,71 @@ const ICONS = {
   medal:'<circle cx="12" cy="14" r="6"/><path d="M8.5 3h7L14 9M10 9 8.5 3"/>'
 };
 const DEMO = {
-  name:'Nur Mohd Syafid Azuan Al-Assad bin Sudirman',
   school:'SK Putrajaya Presint 17(1)', ed:'2027', motto:'ILMU AMAL BUDI', date:'08/14 · 2027',
-  tasks:`Guru Kelas Pembantu | Kurikulum | 1 Crystal | Membantu guru kelas 1 Crystal mengurus kehadiran, rekod dan kebajikan murid. | 2 | board
-Guru Penasihat | Kokurikulum | Pengakap | Membimbing aktiviti Pengakap dan memastikan mesyuarat agung, perlembagaan dan peraturannya ada. | 1 | star
-Guru Penasihat | Kokurikulum | Kelab ICT | Membimbing aktiviti Kelab ICT dan memastikan mesyuarat agung, perlembagaan dan peraturannya ada. | 1 | laptop
-Guru Penasihat | Kokurikulum | Blue Shark | Membimbing aktiviti Blue Shark dan memastikan mesyuarat agung, perlembagaan dan peraturannya ada. | 1 | people
-AJK Pasukan Pelaksana Standard (PPS) JKSKPM | Pentadbiran | Pentadbiran | Membantu melaksanakan tugas Pasukan Pelaksana Standard (PPS) JKSKPM. | 1 | globe
-AJK Perhubungan Luar, Media & Publisiti | Pentadbiran | Pentadbiran | Membantu liputan media, publisiti dan hubungan luar sekolah. | 2 | clipboard
-Guru Penyelaras Bestari / ICT | Pentadbiran | Pentadbiran | Menyelaras penggunaan ICT, makmal komputer dan aset digital sekolah. | 5 | laptop
-Penyelaras eRPH Sekolah | Pentadbiran | Pentadbiran | Menyelaras penghantaran dan semakan eRPH semua guru. | 3 | laptop
-Pengurus Portal & Laman Web Sekolah | Pentadbiran | Pentadbiran | Mengemas kini portal, laman web dan media sosial rasmi sekolah. | 3 | laptop
-Ketua Program Sukan | Kokurikulum | Sukan | Merancang dan menyelaras kejohanan sukan tahunan sekolah. | 2 | trophy
-Guru Penasihat | Kokurikulum | Kelab Robotik | Membimbing murid menyertai pertandingan robotik peringkat daerah. | 2 | trophy
-Setiausaha Kokurikulum | Kokurikulum | Unit Kokurikulum | Menyediakan minit mesyuarat dan laporan aktiviti kokurikulum. | 1 | clipboard
-AJK Disiplin | HEM | HEM | Membantu memantau disiplin dan sahsiah murid. | 2 | shield
-Guru Bertugas Mingguan | HEM | HEM | Bertugas memantau keselamatan murid sepanjang minggu bertugas. | 1 | people`
+  rows:`Nur Mohd Syafid Azuan Al-Assad bin Sudirman | Guru Kelas Pembantu | Kurikulum | 1 Crystal | Membantu guru kelas 1 Crystal mengurus kehadiran, rekod dan kebajikan murid. | 2 | board
+Nur Mohd Syafid Azuan Al-Assad bin Sudirman | Guru Penasihat | Kokurikulum | Pengakap | Membimbing aktiviti Pengakap dan memastikan mesyuarat agung, perlembagaan dan peraturannya ada. | 1 | star
+Nur Mohd Syafid Azuan Al-Assad bin Sudirman | Guru Penasihat | Kokurikulum | Kelab ICT | Membimbing aktiviti Kelab ICT dan memastikan mesyuarat agung, perlembagaan dan peraturannya ada. | 1 | laptop
+Nur Mohd Syafid Azuan Al-Assad bin Sudirman | Guru Penasihat | Kokurikulum | Blue Shark | Membimbing aktiviti Blue Shark dan memastikan mesyuarat agung, perlembagaan dan peraturannya ada. | 1 | people
+Nur Mohd Syafid Azuan Al-Assad bin Sudirman | AJK Pasukan Pelaksana Standard (PPS) JKSKPM | Pentadbiran | Pentadbiran | Membantu melaksanakan tugas Pasukan Pelaksana Standard (PPS) JKSKPM. | 1 | globe
+Nur Mohd Syafid Azuan Al-Assad bin Sudirman | AJK Perhubungan Luar, Media & Publisiti | Pentadbiran | Pentadbiran | Membantu liputan media, publisiti dan hubungan luar sekolah. | 2 | clipboard
+Nur Mohd Syafid Azuan Al-Assad bin Sudirman | Guru Penyelaras Bestari / ICT | Pentadbiran | Pentadbiran | Menyelaras penggunaan ICT, makmal komputer dan aset digital sekolah. | 5 | laptop
+Nur Mohd Syafid Azuan Al-Assad bin Sudirman | AJK Disiplin | HEM | HEM | Membantu memantau disiplin dan sahsiah murid. | 2 | shield
+Aminah binti Hassan | Guru Kelas | Kurikulum | 3 Bestari | Mengurus kehadiran, rekod dan kebajikan murid 3 Bestari. | 3 | board
+Aminah binti Hassan | Ketua Panitia Bahasa Melayu | Kurikulum | Panitia BM | Merancang program dan memantau pencapaian Bahasa Melayu. | 4 | book
+Aminah binti Hassan | Guru Penasihat | Kokurikulum | Kelab Bahasa | Membimbing aktiviti Kelab Bahasa Melayu. | 1 | people
+Aminah binti Hassan | Setiausaha PIBG | Pentadbiran | PIBG | Menyediakan minit mesyuarat dan surat-menyurat PIBG. | 2 | clipboard
+Rajesh a/l Kumar | Ketua Program Sukan | Kokurikulum | Sukan | Merancang dan menyelaras kejohanan sukan tahunan sekolah. | 5 | trophy
+Rajesh a/l Kumar | Guru Penasihat | Kokurikulum | Kelab Robotik | Membimbing murid menyertai pertandingan robotik peringkat daerah. | 2 | trophy
+Rajesh a/l Kumar | Guru Bertugas Mingguan | HEM | HEM | Bertugas memantau keselamatan murid sepanjang minggu bertugas. | 1 | people`
 };
 const PRAISE = ['Boleh!','Jom!','Bagus!','Steady!','Mantap!','Hebat!','Power!','Terbaik!'];
 
-let cfg = load() || {...DEMO};
+let proj = load() || {...DEMO};   // admin project
+let cfg = {};                       // current pack: name, school, ed, motto, date
 let cards = [];
+let mode = 'admin';                 // admin | teacher
+let packKey = '';
 
-function load(){ try{ return JSON.parse(localStorage.getItem('pektugas')) }catch(e){ return null } }
-function save(){ try{ localStorage.setItem('pektugas',JSON.stringify(cfg)) }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem('pektugas-admin')); return d&&d.rows!==undefined?d:null }catch(e){ return null } }
+function save(){ try{ localStorage.setItem('pektugas-admin',JSON.stringify(proj)) }catch(e){} }
 const $ = s => document.querySelector(s);
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-function parseTasks(txt){
-  return txt.split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>{
-    const [title,cat='Lain',sub='',desc='',stars='1',icon=''] = l.split('|').map(s=>s.trim());
-    const c = Object.keys(CATS).find(k=>k.toLowerCase()===cat.toLowerCase()) || 'Lain';
-    return {id:i,title,cat:c,sub:sub||c,desc,stars:Math.max(1,Math.min(5,parseInt(stars)||1)),icon:ICONS[icon]?icon:CATS[c].icon};
+function catOf(x){ return Object.keys(CATS).find(k=>k.toLowerCase()===String(x||'').trim().toLowerCase()) || 'Lain' }
+function splitLine(l){ return (l.includes('\t')?l.split('\t'):l.split('|')).map(x=>x.trim().replace(/^"|"$/g,'')) }
+function parseRows(txt){ // -> [{name, tasks:[...]}]
+  const map=new Map();
+  txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    let c=splitLine(l);
+    if(c.length===1&&l.includes(','))c=parseCSVLine(l);
+    if(/^nama( guru)?$/i.test(c[0]))return; // header row
+    const [name,title,cat,sub,desc,stars,icon]=c; if(!name||!title)return;
+    if(!map.has(name))map.set(name,[]);
+    map.get(name).push([title,catOf(cat),sub||'',desc||'',Math.max(1,Math.min(5,parseInt(stars)||1)),ICONS[icon]?icon:'']);
   });
+  return [...map].map(([name,t])=>({name,t}));
+}
+function parseCSVLine(l){const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];
+  if(q){if(ch=='"'&&l[i+1]=='"'){cur+='"';i++}else if(ch=='"')q=false;else cur+=ch}
+  else if(ch=='"')q=true;else if(ch==','){out.push(cur.trim());cur=''}else cur+=ch}out.push(cur.trim());return out}
+function toCards(t){ return t.map(([title,cat,sub,desc,stars,icon],i)=>({id:i,title,cat,sub:sub||cat,desc,stars,icon:icon||CATS[cat].icon})) }
+
+/* ---------- share link encoding (data lives in the URL hash) ---------- */
+function b64u(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(str){const s=atob(str.replace(/-/g,'+').replace(/_/g,'/'));const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}
+async function encodePack(obj){
+  const bytes=new TextEncoder().encode(JSON.stringify(obj));
+  if('CompressionStream' in window){try{const st=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u(new Uint8Array(await new Response(st).arrayBuffer()))}catch(e){}}
+  return 'j'+b64u(bytes);
+}
+async function decodePack(str){
+  let bytes=unb64u(str.slice(1));
+  if(str[0]==='z'){const st=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));bytes=new Uint8Array(await new Response(st).arrayBuffer())}
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+const baseURL=()=>location.href.split('#')[0];
+async function linkFor(teacher){
+  return baseURL()+'#p='+await encodePack({v:1,n:teacher.name,s:proj.school,e:proj.ed,m:proj.motto,d:proj.date,t:teacher.t});
 }
 
 /* ================= RENDER ================= */
@@ -407,17 +462,50 @@ function fillCommon(){
 /* ================= SCREENS ================= */
 function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)) }
 
+function setMode(m){ mode=m; document.body.classList.toggle('mode-teacher',m==='teacher'); document.body.classList.toggle('mode-admin',m==='admin') }
 function openSetup(){
-  $('#inName').value=cfg.name; $('#inSchool').value=cfg.school; $('#inEd').value=cfg.ed;
-  $('#inMotto').value=cfg.motto; $('#inDate').value=cfg.date; $('#inTasks').value=cfg.tasks;
-  rain(false); show('setup');
+  setMode('admin'); history.replaceState(null,'',baseURL());
+  $('#inSchool').value=proj.school; $('#inEd').value=proj.ed;
+  $('#inMotto').value=proj.motto; $('#inDate').value=proj.date; $('#inTasks').value=proj.rows;
+  $('#fileWarn').style.display=location.protocol==='file:'?'block':'none';
+  rain(false); show('setup'); renderTeachers();
 }
-$('#resetDemo').onclick=()=>{cfg={...DEMO};openSetup()};
-$('#goPack').onclick=()=>{
-  cfg={name:$('#inName').value.trim()||'Guru',school:$('#inSchool').value.trim(),ed:$('#inEd').value.trim()||'2027',
-       motto:$('#inMotto').value.trim(),date:$('#inDate').value.trim(),tasks:$('#inTasks').value};
-  save(); startPack();
+let teachers=[], rT;
+function readForm(){
+  proj={school:$('#inSchool').value.trim(),ed:$('#inEd').value.trim()||'2027',motto:$('#inMotto').value.trim(),date:$('#inDate').value.trim(),rows:$('#inTasks').value};
+  save(); clearTimeout(rT); rT=setTimeout(renderTeachers,250);
+}
+['#inSchool','#inEd','#inMotto','#inDate','#inTasks'].forEach(id=>$(id).addEventListener('input',readForm));
+function renderTeachers(){
+  teachers=parseRows(proj.rows);
+  $('#tCount').textContent=teachers.length?`${teachers.length} cikgu · ${teachers.reduce((a,t)=>a+t.t.length,0)} kad`:'';
+  $('#copyAll').style.display=teachers.length?'':'none';
+  $('#tlist').innerHTML=teachers.length?teachers.map((t,i)=>`<div class="t"><div class="av">${esc(t.name.replace(/^(cikgu|cg\.?|pn\.?|en\.?|tn\.?)\s+/i,'')[0]||'?').toUpperCase()}</div>
+    <div class="info"><b>${esc(t.name)}</b><span>${t.t.length} kad · ${'★'.repeat(Math.max(...t.t.map(x=>x[4])))}</span></div>
+    <div class="acts"><button class="btn g sm" data-a="view" data-i="${i}">Pratonton</button><button class="btn g sm" data-a="copy" data-i="${i}">Salin pautan</button><button class="btn y sm" data-a="wa" data-i="${i}">WhatsApp</button></div></div>`).join('')
+    :'<div class="empty">Belum ada tugas. Tampal senarai di atas atau tekan "Guna contoh".</div>';
+}
+$('#tlist').addEventListener('click',async e=>{
+  const b=e.target.closest('button'); if(!b)return; const t=teachers[+b.dataset.i];
+  if(b.dataset.a==='view'){ cfg={name:t.name,school:proj.school,ed:proj.ed,motto:proj.motto,date:proj.date}; cards=toCards(t.t); packKey=''; startPack(); return; }
+  const url=await linkFor(t);
+  if(b.dataset.a==='copy') copyText(url,'Pautan untuk '+t.name+' disalin ✓');
+  else window.open('https://wa.me/?text='+encodeURIComponent(shareMsg(t,url)),'_blank');
+});
+const shareMsg=(t,url)=>`Salam ${t.name},\n\nPek Tugas ${proj.ed} anda sudah sedia! 🎴 Buka pek dan lihat kad tugas anda di sini:\n${url}`;
+$('#copyAll').onclick=async()=>{
+  const lines=[]; for(const t of teachers) lines.push(`• ${t.name}\n${await linkFor(t)}`);
+  copyText(`Pek Tugas ${proj.ed} · ${proj.school}\nTekan pautan nama masing-masing untuk buka pek tugas 🎴\n\n`+lines.join('\n\n'),'Semua pautan disalin ✓');
 };
+$('#resetDemo').onclick=()=>{proj={...DEMO};save();openSetup()};
+$('#tplBtn').onclick=()=>{
+  const csv='\ufeffNama Guru,Tajuk,Kategori,Subtajuk,Penerangan,Bintang,Ikon\n"Aminah binti Hassan","Guru Kelas","Kurikulum","3 Bestari","Mengurus kehadiran dan kebajikan murid",2,board\n';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='templat-pek-tugas.csv';a.click();
+};
+$('#csvIn').onchange=e=>{const f=e.target.files[0]; if(!f)return; f.text().then(txt=>{
+  const rows=txt.replace(/^\ufeff/,'').split(/\r?\n/).filter(l=>l.trim()).map(l=>(l.includes('\t')?l.split('\t'):parseCSVLine(l)).join(' | '));
+  $('#inTasks').value=rows.join('\n'); readForm(); toast(`${rows.length} baris diimport`); e.target.value=''; })};
+function copyText(txt,msg){ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(msg),()=>prompt('Salin teks ini:',txt)) }
 $('#toSetup').onclick=openSetup;
 
 /* ---------- tilt helper (pointer follow + glare) ---------- */
@@ -432,8 +520,6 @@ function tiltable(el,target,max=14){
 
 /* ---------- pack tearing ---------- */
 function startPack(){
-  cards = parseTasks(cfg.tasks);
-  if(!cards.length){ toast('Tambah sekurang-kurangnya satu tugas'); return openSetup(); }
   fillCommon(); rain(false); $('#rays').className='rays';
   const w=$('#packWrap'); w.classList.remove('torn','dragging'); w.style.setProperty('--p',0); $('#packTop').style.setProperty('--p',0); $('#packHint').style.opacity=.7;
   show('pack');
@@ -514,6 +600,7 @@ $('#skip').onclick=openSummary;
 let filter='Semua';
 function openSummary(){
   fillCommon(); rain(true,.5);
+  if(mode==='teacher'&&packKey){try{localStorage.setItem(packKey,'1')}catch(e){}}
   $('#heroSmall').textContent=`KAD GURU · EDISI ${cfg.ed}`;
   $('#stCount').textContent=cards.length;
   $('#stStars').textContent='★'.repeat(Math.max(...cards.map(c=>c.stars)));
@@ -531,7 +618,7 @@ $('#reopen').onclick=startPack;
 $('#newPack').onclick=openSetup;
 $('#copyList').onclick=()=>{
   const txt=`${cfg.name}\nPek Tugas ${cfg.ed} · ${cfg.school}\n\n`+cards.map((t,i)=>`${i+1}. ${t.title}${t.sub&&t.sub!==t.cat?' ('+t.sub+')':''} — ${t.cat} ${'★'.repeat(t.stars)}`).join('\n');
-  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Senarai tugas disalin ✓'),()=>{prompt('Salin teks ini:',txt)});
+  copyText(txt,'Senarai tugas disalin ✓');
 };
 $('#saveHero').onclick=()=>snap($('#summary .sum-inner'),`pek-tugas-${cfg.ed}.png`);
 
@@ -635,7 +722,24 @@ function tick(){
 function star4(r){cx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?r*.28:r;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.closePath();cx.fill()}
 
 /* boot */
-load() ? startPack() : openSetup();
+async function boot(){
+  const m=location.hash.match(/[#&]p=([^&]+)/);
+  if(m){
+    try{
+      const d=await decodePack(m[1]);
+      setMode('teacher');
+      cfg={name:d.n,school:d.s,ed:d.e,motto:d.m,date:d.d}; cards=toCards(d.t.map(r=>[r[0],catOf(r[1]),r[2],r[3],r[4],ICONS[r[5]]?r[5]:'']));
+      document.title='Pek Tugas · '+d.n;
+      let h=0; for(const ch of m[1]) h=(h*31+ch.charCodeAt(0))|0; packKey='pektugas-seen-'+h;
+      let seen=false; try{seen=!!localStorage.getItem(packKey)}catch(e){}
+      seen ? openSummary() : startPack();
+      return;
+    }catch(e){ toast('Pautan tidak sah atau rosak'); }
+  }
+  openSetup();
+}
+addEventListener('hashchange',()=>location.reload());
+boot();
 </script>
 </body>
 </html>
