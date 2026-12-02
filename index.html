@@ -494,8 +494,8 @@ const CATALOG = [
 
  ['Setiausaha Kurikulum','Kurikulum','','Menyelaras mesyuarat kurikulum, takwim akademik dan pemantauan pelaksanaan PdP.',4,'book'],
  ['Ketua Panitia','Kurikulum','Mata pelajaran','Merancang program Panitia {sub}, menyelaras RPT dan memantau pencapaian murid dalam {sub}.',3,'book'],
- ['Guru Kelas','Kurikulum','Kelas','Mengurus kehadiran, rekod, kebajikan dan disiplin murid kelas {sub}.',2,'board'],
- ['Guru Kelas Pembantu','Kurikulum','Kelas','Membantu guru kelas {sub} mengurus kehadiran, rekod dan kebajikan murid.',1,'board'],
+ ['Guru Kelas','Kurikulum','Kelas','Mengurus kehadiran, rekod, kebajikan dan disiplin murid kelas {sub}.',2,'people'],
+ ['Guru Kelas Pembantu','Kurikulum','Kelas','Membantu guru kelas {sub} mengurus kehadiran, rekod dan kebajikan murid.',1,'people'],
  ['Setiausaha Peperiksaan & Pentaksiran','Kurikulum','','Menyelaras takwim pentaksiran, ujian akhir sesi akademik dan analisis keputusan murid.',3,'clipboard'],
  ['Penyelaras PBD','Kurikulum','','Memantau pelaksanaan Pentaksiran Bilik Darjah dan memastikan pelaporan tahap penguasaan dikemas kini.',3,'clipboard'],
  ['Penyelaras SPBT','Kurikulum','','Menyelaras pinjaman dan pemulangan buku teks, rekod SPBT dan stok buku teks sekolah.',3,'book'],
@@ -644,7 +644,9 @@ function preload(){
     i.onload=()=>{have[k]=true;clearTimeout(t);r()}; i.onerror=()=>{clearTimeout(t);r()}; i.src=u})))
     .then(()=>{const c=document.documentElement.classList; c.toggle('has-pack',!!have.pack); c.toggle('has-back',!!have.back)});
 }
-const iconHTML=n=>have['i:'+n]?`<img class="i3d" src="assets/icons/${n}.webp" alt="">`:`<svg viewBox="0 0 24 24">${ICONS[n]}</svg>`;
+// Icons without their own 3D art borrow the closest one
+const ICON_ALIAS={board:'clipboard',doc:'clipboard',shield:'medal',heart:'people',globe:'laptop'};
+const iconHTML=n=>{ const m=have['i:'+n]?n:(have['i:'+ICON_ALIAS[n]]?ICON_ALIAS[n]:n); return have['i:'+m]?`<img class="i3d" src="assets/icons/${m}.webp" alt="">`:`<svg viewBox="0 0 24 24">${ICONS[n]}</svg>`; };
 
 /* ================= RENDER ================= */
 let crestN=0;
