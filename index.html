@@ -56,12 +56,47 @@ button{font-family:inherit;cursor:pointer;border:0}
 .tlist-head span{font-size:12px;opacity:.75}
 .t{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(0,0,40,.32);border:1px solid rgba(255,255,255,.08);margin-top:8px;flex-wrap:wrap}
 .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(#fff27a,#ffc928);color:#3a2c00;font-weight:800;display:grid;place-items:center;flex:none;font-size:15px}
-.t .info{flex:1;min-width:0}
-.t .info b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.t .info span{font-size:11.5px;opacity:.7}
+.t .info,.tc-h .info{flex:1;min-width:0}
+.tc-h .info b,.t .info b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t .info span,.tc-h .info span{font-size:11.5px;opacity:.7}
 .t .acts{display:flex;gap:6px;flex-wrap:wrap}
 @media (max-width:440px){.t .acts{width:100%}.t .acts .btn{flex:1}}
-.empty{font-size:12.5px;opacity:.6;padding:14px;text-align:center}
+.empty{font-size:12.5px;opacity:.65;padding:16px;text-align:center;line-height:1.5}
+.addT{display:flex;gap:8px;margin-top:10px}.addT input{flex:1}
+.link{background:none;color:#9fc3ff;font-size:12px;font-weight:700;padding:6px 0;text-decoration:underline}
+.tc{border-radius:16px;background:rgba(0,0,40,.32);border:1px solid rgba(255,255,255,.1);margin-top:10px;overflow:hidden}
+.tc-h{display:flex;align-items:center;gap:10px;padding:10px;cursor:pointer}
+.tc-h .chev{opacity:.6;transition:transform .2s;font-size:13px}.tc.open .chev{transform:rotate(90deg)}
+.tc-b{display:none;padding:0 10px 12px}.tc.open .tc-b{display:block}
+.tc-b .nm{font-weight:800;margin-bottom:4px}
+.tr{display:grid;grid-template-columns:10px 1fr auto auto auto;gap:6px 8px;align-items:center;padding:8px 6px 8px 10px;border-radius:12px;background:rgba(255,255,255,.07);margin-top:6px}
+.tr .dot{width:10px;height:10px;border-radius:3px}
+.tr .tt{font-size:13px;font-weight:700;line-height:1.25}
+.tr .tt small{display:block;font-weight:600;opacity:.6;font-size:11px}
+.tr input.sub{margin-top:5px;padding:6px 9px;font-size:12px;border-radius:8px}
+.tr select{background:rgba(0,0,40,.45);color:var(--yellow);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:5px 2px;font-size:12px;font-family:inherit}
+.ib{background:none;color:#fff;opacity:.6;font-size:15px;padding:4px 5px;line-height:1}
+.ib:hover{opacity:1}
+.tr textarea.desc{grid-column:2/-1;min-height:58px;font-size:12px;font-family:var(--ui);display:none;padding:8px}
+.tr.ed textarea.desc{display:block}
+.tc-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#picker{position:fixed;inset:0;z-index:42;display:none;background:rgba(5,8,40,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:flex-end;justify-content:center}
+#picker.on{display:flex;animation:fadein .2s}
+.pk{width:100%;max-width:560px;height:88vh;display:flex;flex-direction:column;background:linear-gradient(#2638cf,#131b80);border-radius:22px 22px 0 0;border:1px solid rgba(255,255,255,.15);padding:16px 16px max(14px,env(safe-area-inset-bottom));animation:rise .3s cubic-bezier(.3,1.2,.5,1)}
+@media(min-width:620px){#picker{align-items:center}.pk{border-radius:22px;height:84vh}}
+.pk h4{margin:0;font-size:16px;font-weight:800}.pk h4 span{color:var(--yellow)}
+.pk input.q{width:100%;margin-top:10px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,40,.35);color:#fff;font:inherit;font-size:14px;padding:10px 12px;outline:none}
+.pk .chips{padding:10px 0 4px}
+.pk-list{overflow-y:auto;flex:1;margin:4px -6px 10px;padding:0 6px}
+.pi-g{font-size:11px;letter-spacing:1.5px;font-weight:800;opacity:.6;margin:14px 0 2px;text-transform:uppercase}
+.pi{display:flex;gap:10px;padding:10px;border-radius:12px;background:rgba(0,0,40,.3);margin-top:6px;cursor:pointer;border:1.5px solid transparent}
+.pi.on{border-color:var(--yellow);background:rgba(255,226,77,.12)}
+.pi .ck{width:22px;height:22px;border-radius:7px;border:2px solid rgba(255,255,255,.5);flex:none;display:grid;place-items:center;font-size:13px;font-weight:800;color:transparent}
+.pi.on .ck{background:var(--yellow);border-color:var(--yellow);color:#3a2c00}
+.pi b{font-size:13px;display:block}.pi b em{font-style:normal;color:var(--yellow);font-size:11px;margin-left:4px}
+.pi small{font-size:11.5px;opacity:.72;display:block;line-height:1.4;margin-top:2px}
+.pi .who{color:#9fd0ff;opacity:1}
+.pk-foot{display:flex;gap:8px;align-items:center}.pk-foot .sp{flex:1}
 .mode-teacher .admin-only,.mode-admin .teacher-only{display:none!important}
 
 /* ---------- pack ---------- */
@@ -228,35 +263,52 @@ button{font-family:inherit;cursor:pointer;border:0}
 <section id="setup" class="screen">
   <div class="panel">
     <h1>Pek Tugas</h1>
-    <p>Panel pentadbir: isi senarai tugas semua cikgu, kemudian kongsi pautan pek kepada setiap cikgu.</p>
-    <div class="warn" id="fileWarn" style="display:none">Fail ini sedang dibuka terus dari peranti, jadi pautan yang dijana belum boleh dibuka oleh cikgu lain. Letak fail ini di laman web dahulu (cth. GitHub Pages / Netlify) dan buka panel dari alamat web tersebut.</div>
+    <p>Panel pentadbir: tambah cikgu, pilih tugas dari katalog, kemudian kongsi pautan pek kepada setiap cikgu.</p>
+    <div class="warn" id="fileWarn" style="display:none">Fail ini sedang dibuka terus dari peranti, jadi pautan yang dijana belum boleh dibuka oleh cikgu lain. Buka panel ini dari alamat laman web (cth. GitHub Pages) untuk berkongsi.</div>
 
     <div class="step"><i>1</i>Maklumat sekolah</div>
     <div class="row">
-      <div><label>Sekolah</label><input id="inSchool"></div>
-      <div style="flex:.45"><label>Edisi</label><input id="inEd"></div>
+      <div><label>Sekolah</label><input id="inSchool" placeholder="cth. SK Taman Ilmu"></div>
+      <div style="flex:.45"><label>Edisi</label><input id="inEd" placeholder="2027"></div>
     </div>
     <div class="row">
-      <div><label>Moto pada lencana</label><input id="inMotto"></div>
-      <div style="flex:.45"><label>Tarikh kad</label><input id="inDate"></div>
+      <div><label>Moto pada lencana</label><input id="inMotto" placeholder="cth. ILMU AMAL BUDI"></div>
+      <div style="flex:.45"><label>Tarikh kad</label><input id="inDate" placeholder="01/2027"></div>
     </div>
 
-    <div class="step"><i>2</i>Senarai tugas semua cikgu</div>
-    <div class="help" style="margin:4px 0 8px">Satu baris satu tugas. Boleh <b>salin terus dari Excel / Google Sheets</b> (7 lajur) atau taip dengan <code>|</code>:<br>
-      <code>Nama Guru | Tajuk | Kategori | Subtajuk | Penerangan | Bintang 1-5 | Ikon</code></div>
-    <textarea id="inTasks" spellcheck="false" placeholder="Cikgu Aminah | Guru Kelas | Kurikulum | 2 Bestari | Mengurus kehadiran murid | 2 | board"></textarea>
-    <div class="help">Kategori: <code>Pentadbiran</code> <code>Kurikulum</code> <code>HEM</code> <code>Kokurikulum</code> <code>Lain</code> · Ikon (pilihan): <code>star</code> <code>laptop</code> <code>people</code> <code>globe</code> <code>clipboard</code> <code>trophy</code> <code>board</code> <code>book</code> <code>shield</code> <code>heart</code></div>
-    <div class="actions">
-      <label class="btn g sm" style="margin:0">Import CSV<input type="file" id="csvIn" accept=".csv,.tsv,.txt" hidden></label>
-      <button class="btn g sm" id="tplBtn">Muat turun templat</button>
-      <button class="btn g sm" id="resetDemo">Guna contoh</button>
+    <div class="step"><i>2</i>Cikgu &amp; tugas</div>
+    <div class="addT"><input id="newName" placeholder="Nama cikgu"><button class="btn y sm" id="addName">+ Tambah</button></div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <button class="link" id="bulkBtn">Tambah ramai nama sekaligus</button>
+      <button class="link" id="xlBtn">Import dari Excel / CSV</button>
+      <button class="link" id="resetDemo">Guna contoh</button>
+      <button class="link" id="clearAll">Kosongkan semua</button>
     </div>
+    <div id="bulkBox" style="display:none"><textarea id="bulkIn" style="min-height:110px;font-family:var(--ui)" placeholder="Satu nama satu baris&#10;Aminah binti Hassan&#10;Rajesh a/l Kumar"></textarea>
+      <div class="actions"><button class="btn y sm" id="bulkAdd">Tambah nama</button></div></div>
+    <div id="xlBox" style="display:none">
+      <div class="help" style="margin:6px 0">Salin 7 lajur dari Excel / Google Sheets dan tampal di sini (atau import CSV):<br><code>Nama Guru | Tajuk | Kategori | Subtajuk | Penerangan | Bintang | Ikon</code></div>
+      <textarea id="xlIn" spellcheck="false" style="min-height:110px"></textarea>
+      <div class="actions"><button class="btn y sm" id="xlAdd">Tambah ke senarai</button>
+        <label class="btn g sm" style="margin:0">Import CSV<input type="file" id="csvIn" accept=".csv,.tsv,.txt" hidden></label>
+        <button class="btn g sm" id="tplBtn">Muat turun templat</button></div>
+    </div>
+    <div id="tlist"></div>
 
     <div class="step"><i>3</i>Kongsi kepada cikgu</div>
     <div class="tlist-head"><span id="tCount"></span><button class="btn y sm" id="copyAll">Salin semua pautan</button></div>
-    <div id="tlist"></div>
+    <div class="help">Setiap cikgu ada butang <b>WhatsApp</b> dan <b>Salin pautan</b> di dalam kad nama mereka (tekan nama untuk buka).</div>
   </div>
 </section>
+
+<!-- ============ TASK PICKER ============ -->
+<div id="picker"><div class="pk">
+  <div style="display:flex;align-items:center;gap:8px"><h4 style="flex:1">Pilih tugas untuk <span id="pkName"></span></h4><button class="ib" id="pkClose" style="font-size:20px">✕</button></div>
+  <input class="q" id="pkQ" placeholder="Cari tugas… (cth. panitia, RMT, pengakap)">
+  <div class="chips" id="pkCats"></div>
+  <div class="pk-list" id="pkList"></div>
+  <div class="pk-foot"><button class="btn g sm" id="pkCustom">+ Tugas sendiri</button><span class="sp"></span><button class="btn y" id="pkAdd">Tambah</button></div>
+</div></div>
 
 <!-- ============ PACK ============ -->
 <section id="pack" class="screen">
@@ -354,33 +406,96 @@ const ICONS = {
   doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
   medal:'<circle cx="12" cy="14" r="6"/><path d="M8.5 3h7L14 9M10 9 8.5 3"/>'
 };
+// Katalog tugas lazim sekolah rendah: [tajuk, kategori, soalan subtajuk, penerangan ({sub} diganti), bintang, ikon]
+const CATALOG = [
+ ['Setiausaha Pentadbiran','Pentadbiran','','Menyediakan minit mesyuarat pengurusan, mengurus fail meja dan membantu Guru Besar dalam urusan pentadbiran sekolah.',3,'clipboard'],
+ ['Penyelaras Jadual Waktu','Pentadbiran','','Menyediakan jadual waktu induk, jadual guru dan jadual kelas mengikut peruntukan masa kurikulum.',3,'board'],
+ ['Penyelaras Guru Ganti (Relief)','Pentadbiran','','Menyusun jadual guru ganti harian apabila guru bercuti atau berkursus.',2,'board'],
+ ['Penyelaras Data Murid (APDM)','Pentadbiran','','Mengemas kini data murid dalam APDM, mengurus pertukaran murid masuk/keluar dan menyediakan statistik enrolmen.',3,'laptop'],
+ ['Penyelaras Data Guru & Staf','Pentadbiran','','Mengemas kini maklumat guru dan staf serta menyediakan data perjawatan sekolah.',2,'people'],
+ ['Penyelaras Pengurusan Aset (KEW.PA)','Pentadbiran','','Merekod, melabel dan memantau aset alih sekolah serta menyediakan laporan pemeriksaan aset tahunan.',3,'clipboard'],
+ ['Penyelaras Kewangan Sekolah','Pentadbiran','','Membantu Guru Besar mengurus perolehan, rekod perbelanjaan dan dokumen kewangan sekolah.',3,'clipboard'],
+ ['Penyelaras ICT / Guru Bestari','Pentadbiran','','Menyelaras penggunaan ICT, makmal komputer, rangkaian internet dan aset digital sekolah.',3,'laptop'],
+ ['AJK Pasukan Pelaksana Standard (SKPMg2)','Pentadbiran','','Membantu mengumpul eviden, melaksanakan penarafan kendiri SKPMg2 dan merancang penambahbaikan sekolah.',2,'globe'],
+ ['Penyelaras Keselamatan Sekolah','Pentadbiran','','Merancang latihan kebakaran, memantau keselamatan premis dan menyelaras pelan tindakan kecemasan sekolah.',2,'shield'],
+ ['AJK Pengurusan Bencana','Pentadbiran','','Menyediakan pelan pengurusan bencana dan menyelaras tindakan semasa kecemasan seperti banjir.',1,'shield'],
+ ['AJK Perhubungan Luar, Media & Publisiti','Pentadbiran','','Membuat liputan program, menyediakan berita sekolah dan menjalin hubungan dengan komuniti luar.',2,'globe'],
+ ['Pengurus Portal & Media Sosial Sekolah','Pentadbiran','','Mengemas kini laman web, Facebook dan saluran rasmi sekolah dengan maklumat terkini.',2,'laptop'],
+ ['Setiausaha PIBG','Pentadbiran','','Menyediakan minit mesyuarat, surat-menyurat dan menyelaras program bersama PIBG.',3,'clipboard'],
+ ['Bendahari PIBG','Pentadbiran','','Mengurus kutipan, perbelanjaan dan rekod kewangan PIBG serta menyediakan penyata kewangan.',3,'clipboard'],
+ ['Penyelaras Latihan Dalaman (LADAP / PLC)','Pentadbiran','','Merancang kursus dalaman, sesi Komuniti Pembelajaran Profesional dan merekod jam latihan guru.',2,'people'],
+ ['Penyelaras Sarana Sekolah','Pentadbiran','','Menyelaras penglibatan ibu bapa dan komuniti dalam program sekolah melalui Sarana Sekolah.',2,'people'],
+ ['Penyelaras Keceriaan & Landskap','Pentadbiran','','Memastikan kawasan sekolah ceria dan bersih serta menyelaras program gotong-royong.',1,'star'],
+ ['Penyelaras Penyelenggaraan Bangunan','Pentadbiran','','Memantau kerosakan bangunan dan kemudahan serta menyelaras kerja-kerja penyelenggaraan.',1,'shield'],
+
+ ['Setiausaha Kurikulum','Kurikulum','','Menyelaras mesyuarat kurikulum, takwim akademik dan pemantauan pelaksanaan PdP.',4,'book'],
+ ['Ketua Panitia','Kurikulum','Mata pelajaran','Merancang program Panitia {sub}, menyelaras RPT dan memantau pencapaian murid dalam {sub}.',3,'book'],
+ ['Guru Kelas','Kurikulum','Kelas','Mengurus kehadiran, rekod, kebajikan dan disiplin murid kelas {sub}.',2,'board'],
+ ['Guru Kelas Pembantu','Kurikulum','Kelas','Membantu guru kelas {sub} mengurus kehadiran, rekod dan kebajikan murid.',1,'board'],
+ ['Setiausaha Peperiksaan & Pentaksiran','Kurikulum','','Menyelaras takwim pentaksiran, ujian akhir sesi akademik dan analisis keputusan murid.',3,'clipboard'],
+ ['Penyelaras PBD','Kurikulum','','Memantau pelaksanaan Pentaksiran Bilik Darjah dan memastikan pelaporan tahap penguasaan dikemas kini.',3,'clipboard'],
+ ['Penyelaras SPBT','Kurikulum','','Menyelaras pinjaman dan pemulangan buku teks, rekod SPBT dan stok buku teks sekolah.',3,'book'],
+ ['Penyelaras Pusat Sumber Sekolah','Kurikulum','','Mengurus koleksi bahan bacaan, bahan bantu mengajar dan aktiviti pusat sumber sekolah.',2,'book'],
+ ['Penyelaras Program NILAM','Kurikulum','','Menggalakkan amalan membaca dan merekod pencapaian NILAM murid.',2,'book'],
+ ['Penyelaras Program Intervensi Literasi & Numerasi','Kurikulum','','Mengenal pasti murid yang belum menguasai 3M dan menyelaras program intervensi.',3,'book'],
+ ['Penyelaras DLP','Kurikulum','','Memantau pelaksanaan Dual Language Programme bagi Sains dan Matematik.',2,'globe'],
+ ['Penyelaras HIP (Bahasa Inggeris)','Kurikulum','','Menyelaras Highly Immersive Programme untuk mewujudkan persekitaran berbahasa Inggeris.',2,'globe'],
+ ['Penyelaras j-QAF','Kurikulum','','Menyelaras program Jawi, Al-Quran, Bahasa Arab dan Fardu Ain.',2,'book'],
+ ['Penyelaras STEM','Kurikulum','','Menyelaras program, karnival dan pertandingan STEM peringkat sekolah.',2,'laptop'],
+ ['Penyelaras Pendidikan Digital (DELIMa)','Kurikulum','','Mengurus akaun DELIMa guru dan murid serta menggalakkan PdP digital.',2,'laptop'],
+ ['Penyelaras Pendidikan Inklusif','Kurikulum','','Menyelaras sokongan murid berkeperluan khas dalam kelas arus perdana.',2,'heart'],
+ ['Penyelaras Prasekolah','Kurikulum','','Menyelaras pengurusan kelas prasekolah dan program transisi ke Tahun 1.',2,'heart'],
+ ['Penyelaras Makmal Sains','Kurikulum','','Mengurus peralatan, bahan dan keselamatan makmal sains.',1,'shield'],
+ ['Penyelaras Pertandingan Akademik','Kurikulum','','Menyelaras penyertaan murid dalam pertandingan akademik di pelbagai peringkat.',2,'trophy'],
+
+ ['Setiausaha HEM','HEM','','Menyelaras mesyuarat dan program Hal Ehwal Murid serta menyediakan laporan HEM.',3,'clipboard'],
+ ['Penyelaras Disiplin Murid','HEM','','Memantau disiplin murid, mengurus rekod salah laku dan menyelaras tindakan pembetulan.',3,'shield'],
+ ['AJK Disiplin','HEM','','Membantu memantau disiplin dan sahsiah murid.',1,'shield'],
+ ['Guru Bimbingan & Kaunseling','HEM','','Memberi khidmat bimbingan, kaunseling dan sokongan psikososial kepada murid.',3,'heart'],
+ ['Penyelaras RMT','HEM','','Mengenal pasti murid layak Rancangan Makanan Tambahan, memantau penyediaan makanan dan merekod kehadiran.',3,'heart'],
+ ['Penyelaras Program Susu Sekolah','HEM','','Mengurus agihan susu sekolah dan rekod penerimaan murid.',1,'heart'],
+ ['Penyelaras Bantuan Murid (BAP / Biasiswa)','HEM','','Menyelaras permohonan dan agihan bantuan persekolahan serta biasiswa murid.',2,'heart'],
+ ['Penyelaras Kesihatan Murid','HEM','','Menyelaras program kesihatan, imunisasi dan pemeriksaan pergigian murid.',2,'heart'],
+ ['Penyelaras Kantin Sekolah','HEM','','Memantau kebersihan, harga dan kualiti makanan di kantin sekolah.',1,'shield'],
+ ['Penyelaras Kehadiran Murid','HEM','','Memantau kehadiran murid, mengenal pasti murid ponteng dan menghubungi ibu bapa.',2,'clipboard'],
+ ['Penyelaras Program Anti Buli','HEM','','Menyelaras kempen anti buli dan mengurus aduan buli di sekolah.',2,'shield'],
+ ['Guru Penasihat Pengawas Sekolah','HEM','','Melatih, membimbing dan menyelaras tugasan pengawas sekolah.',2,'people'],
+ ['Guru Penasihat Pengawas Pusat Sumber','HEM','','Membimbing pengawas pusat sumber dalam pengurusan bilik sumber.',1,'people'],
+ ['Penyelaras Perhimpunan Mingguan','HEM','','Menyusun jadual dan pengisian perhimpunan mingguan sekolah.',1,'people'],
+ ['Guru Bertugas Mingguan','HEM','','Bertugas memantau keselamatan dan disiplin murid sepanjang minggu bertugas.',1,'people'],
+
+ ['Setiausaha Kokurikulum','Kokurikulum','','Menyelaras semua aktiviti kokurikulum, takwim dan laporan aktiviti kokurikulum sekolah.',4,'medal'],
+ ['Penyelaras PAJSK','Kokurikulum','','Merekod penglibatan dan markah PAJSK murid dalam sistem.',2,'laptop'],
+ ['Guru Penasihat Kelab / Persatuan','Kokurikulum','Nama kelab','Membimbing aktiviti {sub} dan memastikan mesyuarat agung, perlembagaan dan peraturannya ada.',1,'people'],
+ ['Guru Penasihat Unit Beruniform','Kokurikulum','Unit (cth. Pengakap)','Membimbing aktiviti {sub} serta menyelaras latihan, perkhemahan dan lencana kemahiran.',1,'star'],
+ ['Guru Penasihat Sukan & Permainan','Kokurikulum','Sukan','Membimbing aktiviti {sub} dan menyelaras penyertaan murid dalam pertandingan.',1,'trophy'],
+ ['Jurulatih Pasukan Sekolah','Kokurikulum','Pasukan','Melatih pasukan {sub} untuk pertandingan MSS peringkat zon, daerah dan negeri.',2,'trophy'],
+ ['Ketua Rumah Sukan','Kokurikulum','Rumah sukan','Mengurus ahli Rumah {sub} dan menyelaras latihan untuk kejohanan olahraga.',2,'trophy'],
+ ['Penyelaras Kejohanan Olahraga Tahunan','Kokurikulum','','Merancang dan menyelaras kejohanan olahraga tahunan sekolah.',3,'trophy'],
+ ['Penyelaras 1 Murid 1 Sukan','Kokurikulum','','Memastikan setiap murid menyertai sekurang-kurangnya satu sukan.',2,'trophy'],
+ ['Penyelaras Seni & Kebudayaan','Kokurikulum','','Menyelaras persembahan, pertandingan seni dan program kebudayaan.',1,'star'],
+ ['Penyelaras Lawatan Sambil Belajar','Kokurikulum','','Merancang dan mengurus kelulusan serta keselamatan lawatan murid.',1,'globe'],
+
+ ['AJK Majlis / Sambutan','Lain','Majlis (cth. Hari Guru)','Membantu merancang dan melaksanakan {sub} di peringkat sekolah.',1,'star'],
+ ['Kelab Kebajikan Guru','Lain','Jawatan','Bertugas sebagai {sub} dalam mengurus kebajikan dan aktiviti sosial warga sekolah.',1,'heart']
+];
 const DEMO = {
-  school:'SK Putrajaya Presint 17(1)', ed:'2027', motto:'ILMU AMAL BUDI', date:'08/14 · 2027',
-  rows:`Nur Mohd Syafid Azuan Al-Assad bin Sudirman | Guru Kelas Pembantu | Kurikulum | 1 Crystal | Membantu guru kelas 1 Crystal mengurus kehadiran, rekod dan kebajikan murid. | 2 | board
-Nur Mohd Syafid Azuan Al-Assad bin Sudirman | Guru Penasihat | Kokurikulum | Pengakap | Membimbing aktiviti Pengakap dan memastikan mesyuarat agung, perlembagaan dan peraturannya ada. | 1 | star
-Nur Mohd Syafid Azuan Al-Assad bin Sudirman | Guru Penasihat | Kokurikulum | Kelab ICT | Membimbing aktiviti Kelab ICT dan memastikan mesyuarat agung, perlembagaan dan peraturannya ada. | 1 | laptop
-Nur Mohd Syafid Azuan Al-Assad bin Sudirman | Guru Penasihat | Kokurikulum | Blue Shark | Membimbing aktiviti Blue Shark dan memastikan mesyuarat agung, perlembagaan dan peraturannya ada. | 1 | people
-Nur Mohd Syafid Azuan Al-Assad bin Sudirman | AJK Pasukan Pelaksana Standard (PPS) JKSKPM | Pentadbiran | Pentadbiran | Membantu melaksanakan tugas Pasukan Pelaksana Standard (PPS) JKSKPM. | 1 | globe
-Nur Mohd Syafid Azuan Al-Assad bin Sudirman | AJK Perhubungan Luar, Media & Publisiti | Pentadbiran | Pentadbiran | Membantu liputan media, publisiti dan hubungan luar sekolah. | 2 | clipboard
-Nur Mohd Syafid Azuan Al-Assad bin Sudirman | Guru Penyelaras Bestari / ICT | Pentadbiran | Pentadbiran | Menyelaras penggunaan ICT, makmal komputer dan aset digital sekolah. | 5 | laptop
-Nur Mohd Syafid Azuan Al-Assad bin Sudirman | AJK Disiplin | HEM | HEM | Membantu memantau disiplin dan sahsiah murid. | 2 | shield
-Aminah binti Hassan | Guru Kelas | Kurikulum | 3 Bestari | Mengurus kehadiran, rekod dan kebajikan murid 3 Bestari. | 3 | board
-Aminah binti Hassan | Ketua Panitia Bahasa Melayu | Kurikulum | Panitia BM | Merancang program dan memantau pencapaian Bahasa Melayu. | 4 | book
-Aminah binti Hassan | Guru Penasihat | Kokurikulum | Kelab Bahasa | Membimbing aktiviti Kelab Bahasa Melayu. | 1 | people
-Aminah binti Hassan | Setiausaha PIBG | Pentadbiran | PIBG | Menyediakan minit mesyuarat dan surat-menyurat PIBG. | 2 | clipboard
-Rajesh a/l Kumar | Ketua Program Sukan | Kokurikulum | Sukan | Merancang dan menyelaras kejohanan sukan tahunan sekolah. | 5 | trophy
-Rajesh a/l Kumar | Guru Penasihat | Kokurikulum | Kelab Robotik | Membimbing murid menyertai pertandingan robotik peringkat daerah. | 2 | trophy
-Rajesh a/l Kumar | Guru Bertugas Mingguan | HEM | HEM | Bertugas memantau keselamatan murid sepanjang minggu bertugas. | 1 | people`
+  school:'SK Taman Ilmu', ed:'2027', motto:'ILMU AMAL BUDI', date:'01/2027',
+  teachers:[
+   {name:'Aminah binti Hassan',t:[['Guru Kelas','Kurikulum','3 Bestari','Mengurus kehadiran, rekod, kebajikan dan disiplin murid kelas {sub}.',2,'board'],['Ketua Panitia','Kurikulum','Bahasa Melayu','Merancang program Panitia {sub}, menyelaras RPT dan memantau pencapaian murid dalam {sub}.',3,'book'],['Guru Penasihat Kelab / Persatuan','Kokurikulum','Kelab Bahasa Melayu','Membimbing aktiviti {sub} dan memastikan mesyuarat agung, perlembagaan dan peraturannya ada.',1,'people'],['Setiausaha PIBG','Pentadbiran','','Menyediakan minit mesyuarat, surat-menyurat dan menyelaras program bersama PIBG.',3,'clipboard'],['Penyelaras ICT / Guru Bestari','Pentadbiran','','Menyelaras penggunaan ICT, makmal komputer, rangkaian internet dan aset digital sekolah.',5,'laptop']]},
+   {name:'Rajesh a/l Kumar',t:[['Penyelaras Kejohanan Olahraga Tahunan','Kokurikulum','','Merancang dan menyelaras kejohanan olahraga tahunan sekolah.',4,'trophy'],['Guru Penasihat Unit Beruniform','Kokurikulum','Pengakap','Membimbing aktiviti {sub} serta menyelaras latihan, perkhemahan dan lencana kemahiran.',1,'star'],['AJK Disiplin','HEM','','Membantu memantau disiplin dan sahsiah murid.',1,'shield'],['Guru Bertugas Mingguan','HEM','','Bertugas memantau keselamatan dan disiplin murid sepanjang minggu bertugas.',1,'people']]}
+  ]
 };
 const PRAISE = ['Boleh!','Jom!','Bagus!','Steady!','Mantap!','Hebat!','Power!','Terbaik!'];
 
-let proj = load() || {...DEMO};   // admin project
+let proj = load() || {school:'',ed:'2027',motto:'',date:'',teachers:[]};   // admin project
 let cfg = {};                       // current pack: name, school, ed, motto, date
 let cards = [];
 let mode = 'admin';                 // admin | teacher
 let packKey = '';
 
-function load(){ try{ const d=JSON.parse(localStorage.getItem('pektugas-admin')); return d&&d.rows!==undefined?d:null }catch(e){ return null } }
+function load(){ try{ const d=JSON.parse(localStorage.getItem('pektugas-admin')); if(!d)return null;
+  if(!d.teachers){ d.teachers=d.rows?parseRows(d.rows):[]; delete d.rows; } return d }catch(e){ return null } }
 function save(){ try{ localStorage.setItem('pektugas-admin',JSON.stringify(proj)) }catch(e){} }
 const $ = s => document.querySelector(s);
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -402,7 +517,8 @@ function parseRows(txt){ // -> [{name, tasks:[...]}]
 function parseCSVLine(l){const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];
   if(q){if(ch=='"'&&l[i+1]=='"'){cur+='"';i++}else if(ch=='"')q=false;else cur+=ch}
   else if(ch=='"')q=true;else if(ch==','){out.push(cur.trim());cur=''}else cur+=ch}out.push(cur.trim());return out}
-function toCards(t){ return t.map(([title,cat,sub,desc,stars,icon],i)=>({id:i,title,cat,sub:sub||cat,desc,stars,icon:icon||CATS[cat].icon})) }
+const fillDesc=(d,sub)=>String(d||'').replace(/\{sub\}/g,sub||'').replace(/\s{2,}/g,' ').replace(/\s+([.,])/g,'$1').trim();
+function toCards(t){ return t.map(([title,cat,sub,desc,stars,icon],i)=>({id:i,title,cat,sub:sub||cat,desc:fillDesc(desc,sub),stars,icon:icon||CATS[cat].icon})) }
 
 /* ---------- share link encoding (data lives in the URL hash) ---------- */
 function b64u(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -419,7 +535,7 @@ async function decodePack(str){
 }
 const baseURL=()=>location.href.split('#')[0];
 async function linkFor(teacher){
-  return baseURL()+'#p='+await encodePack({v:1,n:teacher.name,s:proj.school,e:proj.ed,m:proj.motto,d:proj.date,t:teacher.t});
+  return baseURL()+'#p='+await encodePack({v:1,n:teacher.name,s:proj.school,e:proj.ed,m:proj.motto,d:proj.date,t:teacher.t.map(r=>[r[0],r[1],r[2],fillDesc(r[3],r[2]),r[4],r[5]])});
 }
 
 /* ================= RENDER ================= */
@@ -465,47 +581,130 @@ function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.t
 function setMode(m){ mode=m; document.body.classList.toggle('mode-teacher',m==='teacher'); document.body.classList.toggle('mode-admin',m==='admin') }
 function openSetup(){
   setMode('admin'); history.replaceState(null,'',baseURL());
-  $('#inSchool').value=proj.school; $('#inEd').value=proj.ed;
-  $('#inMotto').value=proj.motto; $('#inDate').value=proj.date; $('#inTasks').value=proj.rows;
+  $('#inSchool').value=proj.school; $('#inEd').value=proj.ed; $('#inMotto').value=proj.motto; $('#inDate').value=proj.date;
   $('#fileWarn').style.display=location.protocol==='file:'?'block':'none';
   rain(false); show('setup'); renderTeachers();
 }
-let teachers=[], rT;
-function readForm(){
-  proj={school:$('#inSchool').value.trim(),ed:$('#inEd').value.trim()||'2027',motto:$('#inMotto').value.trim(),date:$('#inDate').value.trim(),rows:$('#inTasks').value};
-  save(); clearTimeout(rT); rT=setTimeout(renderTeachers,250);
+const openSet=new Set();
+function persist(){ save(); updateCount(); }
+['#inSchool','#inEd','#inMotto','#inDate'].forEach(id=>$(id).addEventListener('input',()=>{
+  proj.school=$('#inSchool').value.trim(); proj.ed=$('#inEd').value.trim()||'2027'; proj.motto=$('#inMotto').value.trim(); proj.date=$('#inDate').value.trim(); save(); }));
+function updateCount(){
+  const T=proj.teachers; $('#tCount').textContent=T.length?`${T.length} cikgu · ${T.reduce((a,t)=>a+t.t.length,0)} kad`:'Belum ada cikgu';
+  $('#copyAll').style.display=T.some(t=>t.t.length)?'':'none';
+  document.querySelectorAll('.tc').forEach(el=>{const t=T[+el.dataset.i]; if(t) el.querySelector('.cnt').textContent=t.t.length?`${t.t.length} kad · ${'★'.repeat(Math.max(...t.t.map(x=>x[4])))}`:'Belum ada tugas'});
 }
-['#inSchool','#inEd','#inMotto','#inDate','#inTasks'].forEach(id=>$(id).addEventListener('input',readForm));
+const initial=n=>(n.replace(/^(cikgu|cg\.?|pn\.?|en\.?|tn\.?|ustaz|ustazah)\s+/i,'')[0]||'?').toUpperCase();
 function renderTeachers(){
-  teachers=parseRows(proj.rows);
-  $('#tCount').textContent=teachers.length?`${teachers.length} cikgu · ${teachers.reduce((a,t)=>a+t.t.length,0)} kad`:'';
-  $('#copyAll').style.display=teachers.length?'':'none';
-  $('#tlist').innerHTML=teachers.length?teachers.map((t,i)=>`<div class="t"><div class="av">${esc(t.name.replace(/^(cikgu|cg\.?|pn\.?|en\.?|tn\.?)\s+/i,'')[0]||'?').toUpperCase()}</div>
-    <div class="info"><b>${esc(t.name)}</b><span>${t.t.length} kad · ${'★'.repeat(Math.max(...t.t.map(x=>x[4])))}</span></div>
-    <div class="acts"><button class="btn g sm" data-a="view" data-i="${i}">Pratonton</button><button class="btn g sm" data-a="copy" data-i="${i}">Salin pautan</button><button class="btn y sm" data-a="wa" data-i="${i}">WhatsApp</button></div></div>`).join('')
-    :'<div class="empty">Belum ada tugas. Tampal senarai di atas atau tekan "Guna contoh".</div>';
+  const T=proj.teachers;
+  $('#tlist').innerHTML=T.length?T.map((t,i)=>`<div class="tc${openSet.has(i)?' open':''}" data-i="${i}">
+    <div class="tc-h" data-a="toggle"><div class="av">${esc(initial(t.name))}</div><div class="info"><b>${esc(t.name)}</b><span class="cnt"></span></div><span class="chev">▶</span></div>
+    <div class="tc-b">
+      ${t.t.map((r,j)=>{const C=CATS[r[1]]||CATS.Lain, ask=(CATALOG.find(c=>c[0]===r[0])||[])[2];
+        return `<div class="tr" data-j="${j}"><span class="dot" style="background:${C.c2}"></span>
+        <div class="tt">${esc(r[0])}<small>${esc(r[1])}</small>${ask||r[2]?`<input class="sub" data-f="sub" value="${esc(r[2])}" placeholder="${esc(ask||'Subtajuk')}">`:''}</div>
+        <select data-f="stars" title="Bintang">${[1,2,3,4,5].map(n=>`<option value="${n}"${n==r[4]?' selected':''}>${n}★</option>`).join('')}</select>
+        <button class="ib" data-a="edit" title="Ubah penerangan">✎</button><button class="ib" data-a="del" title="Buang">✕</button>
+        <textarea class="desc" data-f="desc">${esc(r[3])}</textarea></div>`}).join('')}
+      <div class="tc-acts"><button class="btn y sm" data-a="pick">+ Tambah tugas</button>
+        ${t.t.length?`<button class="btn g sm" data-a="view">Pratonton</button><button class="btn g sm" data-a="copy">Salin pautan</button><button class="btn y sm" data-a="wa">WhatsApp</button>`:''}
+        <span style="flex:1"></span><button class="btn g sm" data-a="rename">Ubah nama</button><button class="btn g sm" data-a="rm">Buang cikgu</button></div>
+    </div></div>`).join('')
+    :'<div class="empty">Belum ada cikgu.<br>Taip nama cikgu di atas dan tekan <b>+ Tambah</b>, kemudian pilih tugas dari katalog.</div>';
+  updateCount();
 }
-$('#tlist').addEventListener('click',async e=>{
-  const b=e.target.closest('button'); if(!b)return; const t=teachers[+b.dataset.i];
-  if(b.dataset.a==='view'){ cfg={name:t.name,school:proj.school,ed:proj.ed,motto:proj.motto,date:proj.date}; cards=toCards(t.t); packKey=''; startPack(); return; }
-  const url=await linkFor(t);
-  if(b.dataset.a==='copy') copyText(url,'Pautan untuk '+t.name+' disalin ✓');
-  else window.open('https://wa.me/?text='+encodeURIComponent(shareMsg(t,url)),'_blank');
-});
-const shareMsg=(t,url)=>`Salam ${t.name},\n\nPek Tugas ${proj.ed} anda sudah sedia! 🎴 Buka pek dan lihat kad tugas anda di sini:\n${url}`;
-$('#copyAll').onclick=async()=>{
-  const lines=[]; for(const t of teachers) lines.push(`• ${t.name}\n${await linkFor(t)}`);
-  copyText(`Pek Tugas ${proj.ed} · ${proj.school}\nTekan pautan nama masing-masing untuk buka pek tugas 🎴\n\n`+lines.join('\n\n'),'Semua pautan disalin ✓');
-};
-$('#resetDemo').onclick=()=>{proj={...DEMO};save();openSetup()};
+function addTeachers(names){
+  let first=-1; names.map(n=>n.trim()).filter(Boolean).forEach(n=>{ if(proj.teachers.some(t=>t.name.toLowerCase()===n.toLowerCase()))return;
+    proj.teachers.push({name:n,t:[]}); if(first<0)first=proj.teachers.length-1; });
+  if(first>=0){ openSet.add(first); persist(); renderTeachers(); if(names.length===1) openPicker(first); }
+}
+$('#addName').onclick=()=>{ addTeachers([$('#newName').value]); $('#newName').value=''; };
+$('#newName').addEventListener('keydown',e=>{if(e.key==='Enter')$('#addName').click()});
+$('#bulkBtn').onclick=()=>{const b=$('#bulkBox');b.style.display=b.style.display==='none'?'block':'none';$('#xlBox').style.display='none'};
+$('#xlBtn').onclick=()=>{const b=$('#xlBox');b.style.display=b.style.display==='none'?'block':'none';$('#bulkBox').style.display='none'};
+$('#bulkAdd').onclick=()=>{ const n=$('#bulkIn').value.split(/\r?\n/); addTeachers(n.length>1?n:[n[0]]); $('#bulkIn').value=''; $('#bulkBox').style.display='none'; toast('Nama ditambah ✓'); };
+function mergeRows(txt){
+  const got=parseRows(txt); let n=0;
+  got.forEach(g=>{ let t=proj.teachers.find(x=>x.name.toLowerCase()===g.name.toLowerCase()); if(!t){t={name:g.name,t:[]};proj.teachers.push(t)} t.t.push(...g.t); n+=g.t.length; });
+  persist(); renderTeachers(); toast(`${n} tugas ditambah ✓`);
+}
+$('#xlAdd').onclick=()=>{ mergeRows($('#xlIn').value); $('#xlIn').value=''; $('#xlBox').style.display='none'; };
+$('#csvIn').onchange=e=>{const f=e.target.files[0]; if(!f)return; f.text().then(txt=>{
+  mergeRows(txt.replace(/^﻿/,'').split(/\r?\n/).filter(l=>l.trim()).map(l=>(l.includes('\t')?l.split('\t'):parseCSVLine(l)).join(' | ')).join('\n'));
+  e.target.value=''; $('#xlBox').style.display='none'; })};
 $('#tplBtn').onclick=()=>{
-  const csv='\ufeffNama Guru,Tajuk,Kategori,Subtajuk,Penerangan,Bintang,Ikon\n"Aminah binti Hassan","Guru Kelas","Kurikulum","3 Bestari","Mengurus kehadiran dan kebajikan murid",2,board\n';
+  const csv='﻿Nama Guru,Tajuk,Kategori,Subtajuk,Penerangan,Bintang,Ikon\n"Aminah binti Hassan","Guru Kelas","Kurikulum","3 Bestari","Mengurus kehadiran dan kebajikan murid",2,board\n';
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='templat-pek-tugas.csv';a.click();
 };
-$('#csvIn').onchange=e=>{const f=e.target.files[0]; if(!f)return; f.text().then(txt=>{
-  const rows=txt.replace(/^\ufeff/,'').split(/\r?\n/).filter(l=>l.trim()).map(l=>(l.includes('\t')?l.split('\t'):parseCSVLine(l)).join(' | '));
-  $('#inTasks').value=rows.join('\n'); readForm(); toast(`${rows.length} baris diimport`); e.target.value=''; })};
+$('#resetDemo').onclick=()=>{ if(proj.teachers.length&&!confirm('Ganti senarai sekarang dengan contoh?'))return;
+  proj=JSON.parse(JSON.stringify(DEMO)); openSet.clear(); openSet.add(0); save(); openSetup(); };
+$('#clearAll').onclick=()=>{ if(!confirm('Buang semua cikgu dan tugas?'))return; proj.teachers=[]; openSet.clear(); persist(); renderTeachers(); };
+
+$('#tlist').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]'); if(!b)return; const card=b.closest('.tc'), i=+card.dataset.i, t=proj.teachers[i];
+  const row=b.closest('.tr'), j=row?+row.dataset.j:-1, a=b.dataset.a;
+  if(a==='toggle'){ card.classList.toggle('open'); card.classList.contains('open')?openSet.add(i):openSet.delete(i); return; }
+  if(a==='edit'){ row.classList.toggle('ed'); return; }
+  if(a==='del'){ t.t.splice(j,1); persist(); renderTeachers(); return; }
+  if(a==='pick'){ openPicker(i); return; }
+  if(a==='rename'){ const n=prompt('Nama cikgu:',t.name); if(n&&n.trim()){t.name=n.trim();persist();renderTeachers()} return; }
+  if(a==='rm'){ if(confirm('Buang '+t.name+'?')){ proj.teachers.splice(i,1); openSet.clear(); persist(); renderTeachers(); } return; }
+  if(a==='view'){ cfg={name:t.name,school:proj.school,ed:proj.ed,motto:proj.motto,date:proj.date}; cards=toCards(t.t); packKey=''; startPack(); return; }
+  const url=await linkFor(t);
+  if(a==='copy') copyText(url,'Pautan untuk '+t.name+' disalin ✓');
+  else if(a==='wa') window.open('https://wa.me/?text='+encodeURIComponent(shareMsg(t,url)),'_blank');
+});
+$('#tlist').addEventListener('input',e=>{
+  const f=e.target.dataset.f; if(!f)return; const i=+e.target.closest('.tc').dataset.i, j=+e.target.closest('.tr').dataset.j, r=proj.teachers[i].t[j];
+  if(f==='sub')r[2]=e.target.value; if(f==='desc')r[3]=e.target.value; if(f==='stars')r[4]=+e.target.value; persist();
+});
+$('#tlist').addEventListener('change',e=>{ if(e.target.dataset.f==='stars'){ persist(); } });
+const shareMsg=(t,url)=>`Salam ${t.name},\n\nPek Tugas ${proj.ed} anda sudah sedia! 🎴 Buka pek dan lihat kad tugas anda di sini:\n${url}`;
+$('#copyAll').onclick=async()=>{
+  const lines=[]; for(const t of proj.teachers) if(t.t.length) lines.push(`• ${t.name}\n${await linkFor(t)}`);
+  copyText(`Pek Tugas ${proj.ed} · ${proj.school}\nTekan pautan nama masing-masing untuk buka pek tugas 🎴\n\n`+lines.join('\n\n'),'Semua pautan disalin ✓');
+};
 function copyText(txt,msg){ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(msg),()=>prompt('Salin teks ini:',txt)) }
+
+/* ---------- task picker ---------- */
+let pkT=-1, pkSel=new Set(), pkCat='Semua';
+function openPicker(i){ pkT=i; pkSel=new Set(); pkCat='Semua'; $('#pkQ').value=''; $('#pkName').textContent=proj.teachers[i].name; renderPicker(); $('#picker').classList.add('on'); }
+function renderPicker(){
+  const q=$('#pkQ').value.trim().toLowerCase(), mine=proj.teachers[pkT].t.map(r=>r[0]);
+  const who={}; proj.teachers.forEach((t,i)=>{ if(i!==pkT) t.t.forEach(r=>{ (who[r[0]]=who[r[0]]||[]).push(t.name.split(' ')[0]) }) });
+  $('#pkCats').innerHTML=['Semua',...Object.keys(CATS)].map(k=>`<button class="chip${k===pkCat?' on':''}" data-k="${k}">${k}</button>`).join('');
+  let html='', last='';
+  CATALOG.forEach((c,k)=>{
+    if(pkCat!=='Semua'&&c[1]!==pkCat)return;
+    if(q&&!(c[0]+' '+c[3]+' '+c[1]).toLowerCase().includes(q))return;
+    if(c[1]!==last){ html+=`<div class="pi-g">${c[1]}</div>`; last=c[1]; }
+    const have=mine.includes(c[0])&&!c[2], others=!c[2]&&who[c[0]];
+    html+=`<div class="pi${pkSel.has(k)?' on':''}" data-k="${k}"><span class="ck">✓</span><div><b>${esc(c[0])}<em>${'★'.repeat(c[4])}</em></b>
+      <small>${esc(fillDesc(c[3],c[2]?'…':''))}</small>
+      ${have?'<small class="who">✓ Sudah ada pada cikgu ini</small>':others?`<small class="who">Sudah diberi kepada: ${esc(others.join(', '))}</small>`:''}</div></div>`;
+  });
+  $('#pkList').innerHTML=html||'<div class="empty">Tiada tugas sepadan. Tekan "+ Tugas sendiri" untuk tambah tugas baru.</div>';
+  $('#pkAdd').textContent=pkSel.size?`Tambah (${pkSel.size})`:'Tambah';
+}
+$('#pkQ').addEventListener('input',renderPicker);
+$('#pkCats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){pkCat=b.dataset.k;renderPicker()}});
+$('#pkList').addEventListener('click',e=>{const it=e.target.closest('.pi');if(!it)return;const k=+it.dataset.k;pkSel.has(k)?pkSel.delete(k):pkSel.add(k);it.classList.toggle('on');$('#pkAdd').textContent=pkSel.size?`Tambah (${pkSel.size})`:'Tambah'});
+$('#pkClose').onclick=()=>$('#picker').classList.remove('on');
+$('#picker').addEventListener('click',e=>{if(e.target.id==='picker')$('#picker').classList.remove('on')});
+$('#pkAdd').onclick=()=>{
+  const t=proj.teachers[pkT];
+  [...pkSel].sort((a,b)=>a-b).forEach(k=>{const c=CATALOG[k]; t.t.push([c[0],c[1],'',c[3],c[4],c[5]])});
+  openSet.add(pkT); persist(); renderTeachers(); $('#picker').classList.remove('on');
+  if(pkSel.size){ toast(`${pkSel.size} tugas ditambah ✓`);
+    const firstAsk=document.querySelector(`.tc[data-i="${pkT}"] .tr:nth-last-of-type(1) input.sub`);
+    const empties=[...document.querySelectorAll(`.tc[data-i="${pkT}"] input.sub`)].filter(x=>!x.value); if(empties[0]) setTimeout(()=>empties[0].focus(),100); }
+};
+$('#pkCustom').onclick=()=>{
+  const title=prompt('Tajuk tugas:'); if(!title||!title.trim())return;
+  const cat=catOf(prompt('Kategori (Pentadbiran / Kurikulum / HEM / Kokurikulum / Lain):','Lain'));
+  const desc=prompt('Penerangan ringkas tugas:','')||'';
+  proj.teachers[pkT].t.push([title.trim(),cat,'',desc,1,'']); openSet.add(pkT); persist(); renderTeachers(); $('#picker').classList.remove('on'); toast('Tugas ditambah ✓');
+};
 $('#toSetup').onclick=openSetup;
 
 /* ---------- tilt helper (pointer follow + glare) ---------- */
