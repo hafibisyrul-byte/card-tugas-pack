@@ -295,6 +295,18 @@ button{font-family:inherit;cursor:pointer;border:0}
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px) scale(.9);transition:transform .4s var(--spring),opacity .25s;background:var(--p3);border:1px solid rgba(255,255,255,.2);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;transition:.3s;z-index:60}
 .toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .capture{position:fixed;left:-9999px;top:0}
+/* ---------- image assets (used with the default theme) ---------- */
+.img-ok.has-pack .pack-body{background:url(assets/pack.webp) 0 100%/100% 109.9% no-repeat}
+.img-ok.has-pack .pack-top{background:url(assets/pack.webp) 0 0/100% 1041.7% no-repeat}
+.img-ok.has-pack .mini-pack{background:url(assets/pack.webp) center/cover}
+.img-ok.has-pack .deco{display:none}
+.img-ok.has-back .back{background:url(assets/cardback.webp) center/100% 100% no-repeat;border:0;box-shadow:0 18px 40px rgba(0,0,30,.5),0 0 30px rgba(180,220,255,.25)}
+.img-ok.has-back .stage .under .back{box-shadow:0 4px 10px rgba(0,0,30,.4)}
+.img-ok.has-back .back .bt{text-shadow:0 .5cqw 0 rgba(10,20,120,.55),0 0 3cqw rgba(0,0,80,.35)}
+.crest-art{position:relative;width:100%;aspect-ratio:520/517}
+.crest-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.crest-art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.f-art .orb img.i3d{width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 1.4cqw 1.2cqw rgba(0,0,0,.28))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -611,6 +623,7 @@ function applyTheme(th){
     m1:hsl(mixHue(h2,h,.3),(s2+s)/2,(l2*.7+l*.3)),m2:hsl(mixHue(h2,h,.65),(s2+s)/2,(l2*.35+l*.65)+6),
     m3:hsl(mixHue(h2,h,.75),s,l+16),m4:hsl(h+18,s,l+10)};
   const r=document.documentElement; for(const k in v) r.style.setProperty('--'+k,v[k]);
+  r.classList.toggle('img-ok',[P,S2].join().toLowerCase()===DEF_THEME.join().toLowerCase());
   document.querySelector('meta[name=theme-color]').setAttribute('content',v.p4);
 }
 function shrinkLogo(file){ return new Promise((res,rej)=>{
@@ -621,10 +634,24 @@ function shrinkLogo(file){ return new Promise((res,rej)=>{
     let u=enc(160,.82); if(u.length>9000)u=enc(128,.7); if(u.length>9000)u=enc(96,.6); URL.revokeObjectURL(img.src); res(u) };
   img.onerror=rej; img.src=URL.createObjectURL(file); }) }
 
+/* ================= IMAGE ASSETS ================= */
+const ASSET={pack:'assets/pack.webp',back:'assets/cardback.webp',crest:'assets/crest.webp'};
+const ICON_IMG=['star'];   // 3D icons available in assets/icons/<name>.webp
+const have={};
+function preload(){
+  const list=[...Object.entries(ASSET),...ICON_IMG.map(n=>['i:'+n,`assets/icons/${n}.webp`])];
+  return Promise.all(list.map(([k,u])=>new Promise(r=>{const i=new Image(),t=setTimeout(r,2500);
+    i.onload=()=>{have[k]=true;clearTimeout(t);r()}; i.onerror=()=>{clearTimeout(t);r()}; i.src=u})))
+    .then(()=>{const c=document.documentElement.classList; c.toggle('has-pack',!!have.pack); c.toggle('has-back',!!have.back)});
+}
+const iconHTML=n=>have['i:'+n]?`<img class="i3d" src="assets/icons/${n}.webp" alt="">`:`<svg viewBox="0 0 24 24">${ICONS[n]}</svg>`;
+
 /* ================= RENDER ================= */
 let crestN=0;
 function crestSVG(){
   if(cfg.logo) return `<img src="${cfg.logo}" alt="" style="width:100%;display:block;object-fit:contain;aspect-ratio:120/130">`;
+  if(have.crest){ const m=esc((cfg.motto||'').toUpperCase());
+    return `<div class="crest-art"><img src="${ASSET.crest}" alt=""><svg viewBox="0 0 520 517"><text x="260" y="423" text-anchor="middle" dominant-baseline="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="30" fill="#fff" stroke="#0d5a12" stroke-width="5" paint-order="stroke" letter-spacing="1"${m.length>15?' textLength="250" lengthAdjust="spacingAndGlyphs"':''}>${m}</text></svg></div>`; }
   const m = esc(cfg.motto||''), id='arc'+(crestN++);
   return `<svg viewBox="0 0 120 130" width="100%" style="display:block"><defs><path id="${id}" d="M10 97 Q60 122 110 97"/>
    <linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ff6a"/><stop offset="1" stop-color="#8fdc2c"/></linearGradient></defs>
@@ -642,7 +669,7 @@ function frontHTML(t,flat){
   const C = CATS[t.cat];
   return `<div class="face front r${t.stars}${flat?' flat':''}" style="--c1:${C.c1};--cl:${C.cl};--c2:${C.c2};--c3:${C.c3}">
     <div class="f-head"><div class="f-title">${esc(t.title)}</div><div class="stars">${'★'.repeat(t.stars)}</div></div>
-    <div class="f-art"><span class="spark a">✦</span><span class="spark b">✦</span><div class="orb"><svg viewBox="0 0 24 24">${ICONS[t.icon]}</svg></div></div>
+    <div class="f-art"><span class="spark a">✦</span><span class="spark b">✦</span><div class="orb">${iconHTML(t.icon)}</div></div>
     <div class="f-strip"><svg viewBox="0 0 24 24">${ICONS[C.icon]}</svg><span>${esc(t.cat)}${t.sub&&t.sub!==t.cat?' · '+esc(t.sub):''}</span></div>
     <div class="f-desc">${esc(t.desc)}</div>
     <div class="f-foot"><span><b></b>${esc(cfg.school)}</span><span>${esc(cfg.date)}</span></div>
@@ -1068,7 +1095,7 @@ async function boot(){
   openSetup();
 }
 addEventListener('hashchange',()=>location.reload());
-boot();
+preload().then(boot);
 </script>
 </body>
 </html>
