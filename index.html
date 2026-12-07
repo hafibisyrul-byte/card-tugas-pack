@@ -269,7 +269,7 @@ body.on-setup #snd{display:none}
 /* ---------- summary ---------- */
 #summary{justify-content:flex-start;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 16px 48px;display:none}
 #summary.on{display:block}
-.sum-inner{max-width:760px;margin:0 auto}
+.sum-inner{max-width:760px;margin:0 auto;display:flow-root}
 .hero{position:relative;border-radius:22px;margin-top:40px;box-shadow:0 0 30px rgba(140,180,255,.3),0 18px 40px rgba(0,0,30,.4)}
 .hero-ring{position:relative;border-radius:22px;padding:2.5px;overflow:hidden;isolation:isolate;background:linear-gradient(120deg,#ffe14a,#5ee06a,#38b8e8,#8f5bff,#ff5bc8)}
 .hero-ring::before{content:"";position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;margin:-80% 0 0 -80%;background:conic-gradient(#ffe14a,#5ee06a,#38b8e8,#8f5bff,#ff5bc8,#ffe14a);animation:spin 6s linear infinite;z-index:-1;will-change:transform}
@@ -277,6 +277,20 @@ body.on-setup #snd{display:none}
 .hero-in{border-radius:20px;background:radial-gradient(120% 90% at 50% 0%,var(--p1),var(--p2) 55%,var(--p3));padding:38px 14px 14px;text-align:center;overflow:hidden;position:relative}
 .hero-in::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 6px,transparent 6px 14px);pointer-events:none}
 .hero .crest{position:absolute;width:66px;left:50%;top:-34px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 8px rgba(0,0,40,.5))}
+/* laurel wreath around the crest + trophies at the corners */
+.hero .laurel,.hero .trophy{display:none}
+.hero.laureled{margin-top:80px}
+.hero.laureled .hero-in{padding-top:70px}
+.hero.laureled .laurel{display:block;position:absolute;left:50%;top:-70px;width:120px;transform:translateX(-50%);z-index:1;pointer-events:none;animation:laurelIn .7s var(--spring) .1s backwards}
+.hero.laureled .laurel img{width:100%;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,40,.5))}
+.hero.laureled .laurel span{position:absolute;left:0;right:0;top:106px;text-align:center;font-family:var(--display);font-size:15px;line-height:1;color:#fff;letter-spacing:1px;-webkit-text-stroke:3px #8a5200;paint-order:stroke}
+.hero.laureled .crest{width:60px;top:-43px}
+@keyframes laurelIn{from{transform:translateX(-50%) scale(.4) rotate(-12deg);opacity:0}}
+.hero.laureled .trophy{display:block;position:absolute;top:-34px;width:54px;height:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 5px 8px rgba(0,0,40,.5));animation:trophyIn .6s var(--spring) .3s backwards,bob 3.2s ease-in-out 1s infinite}
+.hero.laureled .trophy.l{left:14px;--r:-10deg;transform:rotate(-10deg)}
+.hero.laureled .trophy.r{right:14px;--r:10deg;transform:rotate(10deg);animation-delay:.4s,2.6s}
+@keyframes trophyIn{from{transform:translateY(30px) scale(.3) rotate(var(--r));opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-5px) rotate(var(--r))}}
 .hero small{font-size:10.5px;letter-spacing:2.5px;color:var(--yellow);font-weight:800;position:relative}
 .hero h2{font-weight:800;font-size:clamp(19px,5.6vw,28px);line-height:1.12;margin:6px 0 14px;text-transform:uppercase;position:relative;text-shadow:0 2px 0 rgba(0,0,60,.4)}
 .stats{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;position:relative}
@@ -438,7 +452,9 @@ body.on-setup #snd{display:none}
 <section id="summary" class="screen">
   <div class="sum-inner">
     <div class="hero" id="hero">
+      <div class="laurel"><img id="laurelImg" alt=""><span id="laurelTxt"></span></div>
       <div class="crest" data-crest></div>
+      <img class="trophy l" id="trL" alt=""><img class="trophy r" id="trR" alt="">
       <div class="hero-ring"><div class="hero-in">
         <small id="heroSmall"></small>
         <h2 data-name></h2>
@@ -674,7 +690,7 @@ function shrinkLogo(file){ return new Promise((res,rej)=>{
 const A=p=>(typeof EMBED!=='undefined'&&EMBED[p])||p;          // standalone build embeds every asset in EMBED
 const UI=n=>A(`assets/ui/${n}.webp`);
 const ASSET={pack:A('assets/pack.webp'),back:A('assets/cardback.webp'),crest:A('assets/crest.webp')};
-const UI_IMG=['badge1','badge2','badge3','badge4','badge5','crown','stage','btn-sound','btn-close',...Object.values(CAT_IMG)];
+const UI_IMG=['badge1','badge2','badge3','badge4','badge5','crown','stage','btn-sound','btn-close','laurel','trophy-gold','trophy-silver','trophy-bronze',...Object.values(CAT_IMG)];
 const ICON_IMG=['star','book','trophy','clipboard','people','laptop','medal'];   // 3D icons available in assets/icons/<name>.webp
 const have={};
 function preload(){
@@ -992,6 +1008,9 @@ function openSummary(){
   $('#heroSmall').textContent=`KAD GURU · EDISI ${cfg.ed}`;
   $('#stCount').textContent=cards.length;
   const mx=Math.max(...cards.map(c=>c.stars));
+  const tr=UI(mx>=4?'trophy-gold':mx>=3?'trophy-silver':'trophy-bronze'), lau=have['ui:laurel'];
+  $('#hero').classList.toggle('laureled',!!lau);
+  if(lau){ $('#laurelImg').src=UI('laurel'); $('#laurelTxt').textContent=cfg.ed; $('#trL').src=tr; $('#trR').src=tr; }
   $('#stStars').innerHTML=have['ui:badge'+mx]?`<img class="rb" src="${UI('badge'+mx)}" alt="${RAR[mx]}">`:'★'.repeat(mx);
   $('#stUnits').textContent=new Set(cards.map(c=>c.cat)).size;
   const counts={}; cards.forEach(c=>counts[c.cat]=(counts[c.cat]||0)+1);
@@ -1064,7 +1083,8 @@ document.addEventListener('keydown',e=>{
 function snap(el,name,done){
   if(!window.html2canvas){toast('Gagal memuat alat gambar');return}
   toast('Menyediakan gambar…');
-  html2canvas(el,{backgroundColor:getComputedStyle(document.documentElement).getPropertyValue('--p3').trim()||'#1a239c',scale:2,useCORS:true}).then(cv=>{
+  html2canvas(el,{backgroundColor:getComputedStyle(document.documentElement).getPropertyValue('--p3').trim()||'#1a239c',scale:2,useCORS:true,
+    onclone:d=>{const st=d.createElement('style');st.textContent='*,*::before,*::after{animation:none!important;transition:none!important}';d.head.appendChild(st)}}).then(cv=>{
     cv.toBlob(b=>{
       const f=new File([b],name,{type:'image/png'});
       if(navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f]}).catch(()=>{});
