@@ -37,6 +37,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 .btn.y{background:linear-gradient(180deg,#fff38a 0,#ffd52a 52%,#ffbc0a);color:#5a3500;border:2px solid #fff6be;box-shadow:inset 0 -3px 0 rgba(190,110,0,.35),0 3px 0 #b97800,0 8px 20px rgba(255,190,20,.35)}
 .btn.g{background:linear-gradient(180deg,var(--p1),var(--p2));color:#fff;border:2px solid rgba(190,205,255,.45);text-shadow:0 1px 0 rgba(0,0,60,.45);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -3px 0 rgba(0,0,50,.25),0 3px 0 var(--p4),0 8px 18px rgba(0,0,40,.3)}
 .hint{font-size:12px;opacity:.7;text-align:center;margin-top:22px;font-weight:600}
+#packHint{margin-top:10px}
 
 /* ---------- setup ---------- */
 #setup{justify-content:flex-start;overflow:auto;padding-top:max(24px,env(safe-area-inset-top))}
@@ -79,7 +80,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 .custom-col input[type=color]{width:34px;height:30px;padding:0;border:0;background:none;border-radius:8px;cursor:pointer}
 .tprev{display:flex;gap:12px;align-items:flex-end;margin-top:12px}
 .tprev .card{--w:84px;flex:none}
-.tprev .mini-pack{width:84px;aspect-ratio:3/4.15;border-radius:6px;position:relative;overflow:hidden;display:grid;place-items:center}
+.tprev .mini-pack{width:84px;aspect-ratio:301/439;border-radius:6px;position:relative;overflow:hidden;display:grid;place-items:center}
 .tprev .mini-pack .crest{width:55%}
 .empty{font-size:12.5px;opacity:.65;padding:16px;text-align:center;line-height:1.5}
 .addT{display:flex;gap:8px;margin-top:10px}.addT input{flex:1}
@@ -121,7 +122,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 .mode-teacher .admin-only,.mode-admin .teacher-only{display:none!important}
 
 /* ---------- pack ---------- */
-.pack-wrap{touch-action:none;position:relative;width:min(64vw,270px,42vh);aspect-ratio:3/4.15;perspective:900px;cursor:grab}
+.pack-wrap{touch-action:none;position:relative;width:min(64vw,270px,40vh);aspect-ratio:301/439;perspective:900px;cursor:grab}
 .pack{position:absolute;inset:0;animation:bob 3.6s ease-in-out infinite;will-change:transform;transform-style:preserve-3d;filter:drop-shadow(0 24px 30px rgba(0,0,30,.55))}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-1.2deg)}}
 .tilt{transition:transform .5s var(--ease);will-change:transform;transform-style:preserve-3d;position:absolute;inset:0}
@@ -217,7 +218,8 @@ button{font-family:inherit;cursor:pointer;border:0}
 @keyframes praise{to{opacity:1;transform:scale(1) rotate(-3deg)}}
 #reveal .count{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));font-size:12px;opacity:.7;text-align:center;width:100%;font-weight:600;line-height:1.6}
 #reveal .count b{color:var(--yellow)}
-#reveal .skip{position:absolute;top:max(20px,calc(env(safe-area-inset-top) + 4px));left:62px;padding:8px 14px;font-size:12px;z-index:6}
+#reveal .skip{position:absolute;top:max(16px,env(safe-area-inset-top));left:60px;z-index:6}
+#reveal .skip img{height:36px}
 .rays{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;pointer-events:none;opacity:0;transition:opacity .6s var(--ease);will-change:transform,opacity;
   background:repeating-conic-gradient(from 0deg,rgba(var(--rc),.9) 0 3.2deg,transparent 3.2deg 15deg);
   -webkit-mask:radial-gradient(circle,transparent 0 2%,#000 4%,rgba(0,0,0,.5) 19%,transparent 40%);mask:radial-gradient(circle,transparent 0 2%,#000 4%,rgba(0,0,0,.5) 19%,transparent 40%);
@@ -350,7 +352,7 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 #detail.closing{animation:fadeout .25s var(--ease) forwards}
 @keyframes fadeout{to{opacity:0}}
 #detail.closing .dstage{transition:transform .25s var(--ease);transform:scale(.9) translateY(20px)}
-#detail .dstage{touch-action:none;width:min(70vw,320px,46vh);aspect-ratio:5/7;perspective:1000px;animation:rise .5s var(--spring)}
+#detail .dstage{touch-action:none;width:min(58vw,290px,33vh);aspect-ratio:5/7;perspective:1000px;animation:rise .5s var(--spring)}
 #detail .dstage.in-l{animation:inL .45s var(--ease)}#detail .dstage.in-r{animation:inR .45s var(--ease)}
 @keyframes inL{from{transform:translateX(-60%) rotate(-8deg);opacity:0}}@keyframes inR{from{transform:translateX(60%) rotate(8deg);opacity:0}}
 #detail .txt{transition:opacity .2s}
@@ -369,7 +371,53 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 /* ---------- image assets (used with the default theme) ---------- */
 .img-ok.has-pack .pack-body{background:var(--img-pack) 0 100%/100% 109.9% no-repeat}
 .img-ok.has-pack .pack-top{background:var(--img-pack) 0 0/100% 1041.7% no-repeat}
-.img-ok.has-pack .mini-pack{background:var(--img-pack) center/cover}
+.img-ok.has-pack .mini-pack{background:var(--img-pack) center/100% 100%}
+.img-ok.has-pack .mini-pack .crest,.img-ok.has-pack .pack-content .crest,.img-ok.has-pack .pack-title,.img-ok.has-pack .pack-ed{display:none}
+/* new pack art: teacher name on the blank ribbon; edition sticker only when it is not the printed 2027 */
+.img-ok.has-pack .pack-name{position:absolute;left:24%;right:24%;top:78%;transform:translateY(-50%) rotate(-1.5deg);margin:0;padding:0;background:none;border:0;box-shadow:none;border-radius:0;
+  color:#13235f;font-size:clamp(9px,3vw,12.5px);line-height:1.08;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pack-ed2{display:none}
+.img-ok.has-pack .ed-custom .pack-ed2{display:block;position:absolute;left:52.5%;top:59%;transform:translate(-50%,-50%) rotate(-4deg);font-family:var(--display);font-size:clamp(26px,9vw,38px);line-height:1;color:#ffd21f;
+  -webkit-text-stroke:2px #7a3500;paint-order:stroke;background:#0f1d4f;padding:2px 12px 5px;border-radius:14px;white-space:nowrap}
+.pack-wrap .burst{position:absolute;left:50%;top:42%;width:125%;transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;z-index:4}
+.pack-wrap.torn .burst{animation:burstIn 1.05s var(--ease) .2s forwards}
+@keyframes burstIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}22%{opacity:1}70%{opacity:1;transform:translate(-50%,-62%) scale(1.12)}100%{opacity:0;transform:translate(-50%,-72%) scale(1.25)}}
+/* image buttons */
+.imgbtn{padding:0;background:none;border:0;line-height:0;transition:transform .18s var(--spring)}
+.imgbtn img{display:block;height:46px;width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,40,.35))}
+.imgbtn:active{transform:scale(.93)}
+#openBtn{margin-top:16px}#openBtn img{height:64px}
+.sum-actions .imgbtn{display:flex;justify-content:center;align-items:center}
+/* reveal: portal ring under the card, reward drop, flying sparkles */
+.stage .ring{position:absolute;left:50%;top:100%;width:150%;height:auto;transform:translate(-50%,-60%) scale(.2);opacity:0;z-index:-2;pointer-events:none}
+.stage .ring.on{animation:ringIn .7s var(--spring) forwards,ringPulse 2.4s ease-in-out .7s infinite}
+@keyframes ringIn{to{transform:translate(-50%,-60%) scale(1);opacity:1}}
+@keyframes ringPulse{0%,100%{transform:translate(-50%,-60%) scale(1);opacity:1}50%{transform:translate(-50%,-60%) scale(1.07);opacity:.75}}
+#fxl{position:fixed;inset:0;pointer-events:none;z-index:48;overflow:hidden}
+.fxs{position:absolute;height:auto;margin:-22px 0 0 -22px;opacity:0;animation:fxfly .95s var(--ease) both}
+@keyframes fxfly{0%{opacity:0;transform:translate(0,0) rotate(var(--r)) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}
+/* detail: information panel */
+#detail .meta{margin-top:10px}
+@media (max-height:760px){#detail .dhint{display:none}}
+.has-ps .stat img.rb{height:20px}
+#detail .info{width:min(92vw,400px);margin-top:6px;background:#f8efe2;border-radius:16px;color:#1d2a5c;padding:8px 10px}
+.has-panel #detail .info{background:none;border-radius:0;border-style:solid;border-image-source:var(--img-panel);border-image-slice:52 16 16 fill;border-image-width:46px 14px 14px;border-width:46px 14px 14px;padding:0 6px 2px}
+#detail .info h3{font-family:var(--display);font-weight:400;color:#fff;font-size:17px;line-height:1.08;margin:0 0 4px;text-align:center;text-shadow:0 2px 0 rgba(0,0,60,.5);letter-spacing:.3px}
+.has-panel #detail .info h3{margin:-42px 0 6px;height:38px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.irow{display:flex;align-items:flex-start;gap:10px;padding:5px 2px;border-bottom:1px solid rgba(20,40,100,.09);font-size:13px;font-weight:700;line-height:1.35;text-align:left}
+.irow:last-child{border:0}
+.irow img{width:20px;height:20px;object-fit:contain;flex:none}
+.irow #dDesc{font-weight:600;color:#4a5170}
+/* summary stats in small panels */
+.has-ps .stats{grid-template-columns:repeat(3,minmax(0,108px));justify-content:center}
+.has-ps .stat{background:var(--img-ps) center/100% 100% no-repeat;border:0;border-radius:0;aspect-ratio:142/155;padding:30% 6px 10%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.has-ps .stat b{color:#1d2a5c;text-shadow:none;font-size:24px}
+.has-ps .stat span{color:#1d2a5c;opacity:.75}
+/* help storyboard */
+.sboard{display:flex;align-items:center;justify-content:center;gap:2px;margin:0 0 12px}
+.sboard img{height:66px;width:auto;min-width:0}
+.sboard i{font-style:normal;color:#5cc8ff;font-weight:800;font-size:18px}
+#help .hok{display:block;margin:16px auto 0}
 .img-ok.has-pack .deco{display:none}
 .img-ok.has-back .back{background:var(--img-cardback) center/100% 100% no-repeat;border:0;box-shadow:0 18px 40px rgba(0,0,30,.5),0 0 30px rgba(180,220,255,.25)}
 .img-ok.has-back .stage .under .back{box-shadow:0 4px 10px rgba(0,0,30,.4)}
@@ -458,12 +506,15 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
           <div class="pack-title">PEK TUGAS</div>
           <div class="pack-ed" data-ed></div>
           <div class="pack-name" data-name></div>
+          <div class="pack-ed2"></div>
         </div>
       </div>
       <div class="pack-top foil" id="packTop"><div class="holo"></div></div>
     </div></div>
     <div class="finger">👆</div>
+    <img class="burst" data-ui="sb4" alt="">
   </div>
+  <button class="imgbtn" id="openBtn"><img data-ui="btn-open" alt="OPEN PACK"></button>
   <div class="hint" id="packHint"><img class="gift" data-ui="gift" alt="">Leret jari di bahagian atas pek untuk mengoyak</div>
 </section>
 
@@ -471,8 +522,8 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 <section id="reveal" class="screen">
   <div class="rays" id="rays"></div>
   <div class="praise" id="praise">Bagus!</div>
-  <button class="btn g skip" id="skip">Langkau »</button>
-  <div class="stage" id="stage"><div class="halo"></div><div class="under" id="under"></div><img class="crown" id="crown" alt=""><img class="rpop" id="rpop" alt=""></div>
+  <button class="imgbtn skip" id="skip"><img data-ui="btn-skip" alt="Langkau"></button>
+  <div class="stage" id="stage"><img class="ring" id="ring" alt=""><div class="halo"></div><div class="under" id="under"></div><img class="crown" id="crown" alt=""><img class="rpop" id="rpop" alt=""></div>
   <div class="count" id="count"></div>
 </section>
 
@@ -497,7 +548,7 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
     <div class="sum-actions">
       <button class="btn y" id="copyList">Salin senarai tugas</button>
       <button class="btn y" id="saveHero">Simpan sebagai gambar</button>
-      <button class="btn g" id="reopen">Buka semula pek</button>
+      <button class="imgbtn" id="reopen"><img data-ui="btn-reset" alt="Buka semula pek"></button>
       <button class="btn g admin-only" id="newPack">← Panel pentadbir</button>
     </div>
     <div class="chips" id="chips"></div>
@@ -509,11 +560,14 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 <div id="detail">
   <button class="ibtn xbtn" id="dX" aria-label="Tutup"><img alt=""></button>
   <div class="dstage" id="dstage"></div>
-  <div class="txt" id="dTxt"><div class="meta" id="dMeta" style="text-align:center"></div>
-  <h3 id="dTitle"></h3>
-  <p id="dDesc"></p></div>
-  <div class="hint" style="margin-top:12px">Ketik kad untuk membeleknya · leret ke tepi untuk kad lain</div>
-  <div class="actions"><button class="btn y" id="dSave">Simpan kad ini</button><button class="btn g" id="dClose">Tutup</button></div>
+  <div class="meta" id="dMeta" style="text-align:center"></div>
+  <div class="txt info" id="dTxt"><h3 id="dTitle"></h3>
+    <div class="irow"><img data-ui="ic-person" alt=""><span id="dWho"></span></div>
+    <div class="irow"><img data-ui="ic-case" alt=""><span id="dUnit"></span></div>
+    <div class="irow"><img data-ui="ic-cal" alt=""><span id="dWhen"></span></div>
+    <div class="irow"><img data-ui="ic-target" alt=""><span id="dDesc"></span></div></div>
+  <div class="hint dhint" style="margin-top:10px">Ketik kad untuk membeleknya · leret ke tepi untuk kad lain</div>
+  <div class="actions"><button class="btn y" id="dSave">Simpan kad ini</button><button class="imgbtn" id="dClose"><img data-ui="btn-ok" alt="Tutup"></button></div>
 </div>
 
 <button class="ibtn" id="home" aria-label="Utama"><img data-ui="btn-home" alt=""></button>
@@ -525,6 +579,7 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 <div id="help"><div class="hbox">
   <button class="ibtn xbtn" id="hX" aria-label="Tutup"><img data-ui="btn-close" alt=""></button>
   <h3>Cara buka pek</h3>
+  <div class="sboard"><img data-ui="sb1" alt=""><i>›</i><img data-ui="sb2" alt=""><i>›</i><img data-ui="sb3" alt=""><i>›</i><img data-ui="sb4" alt=""></div>
   <ol class="hsteps">
     <li><img data-ui="gift" alt=""><span>Leret jari di bahagian atas pek untuk mengoyaknya.</span></li>
     <li><img data-ui="star" alt=""><span>Ketik kad untuk membukanya. Leret ke tepi untuk kad seterusnya.</span></li>
@@ -532,8 +587,10 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
   </ol>
   <h4>Tahap kad</h4>
   <div class="tiers" id="tiers"></div>
+  <button class="imgbtn hok" id="hOk"><img data-ui="btn-ok" alt="OK"></button>
 </div></div>
 <div id="flash"></div>
+<div id="fxl"></div>
 <canvas id="fx"></canvas>
 <div class="toast" id="toast"></div>
 <div class="capture" id="capture"></div>
@@ -734,7 +791,7 @@ function shrinkLogo(file){ return new Promise((res,rej)=>{
 const A=p=>(typeof EMBED!=='undefined'&&EMBED[p])||p;          // standalone build embeds every asset in EMBED
 const UI=n=>A(`assets/ui/${n}.webp`);
 const ASSET={pack:A('assets/pack.webp'),back:A('assets/cardback.webp'),crest:A('assets/crest.webp')};
-const UI_IMG=['badge1','badge2','badge3','badge4','badge5','crown','stage','btn-sound','btn-close','laurel','trophy-gold','trophy-silver','trophy-bronze','gift','shield','profile','star','btn-home','btn-help','btn-music','frame1','frame2','frame3','frame4','frame5',...Object.values(CAT_IMG)];
+const UI_IMG=['badge1','badge2','badge3','badge4','badge5','crown','stage','btn-sound','btn-close','laurel','trophy-gold','trophy-silver','trophy-bronze','gift','shield','profile','star','btn-home','btn-help','btn-music','frame1','frame2','frame3','frame4','frame5','sb1','sb2','sb3','sb4','panel-info','panel-small','ic-person','ic-case','ic-cal','ic-target','btn-open','btn-skip','btn-reset','btn-ok','ring-gold','ring-blue','medal-silver','fx-spark-gold','fx-streak-l','fx-streak-r','fx-streak-r2','fx-streak-r3','fx-spark-blue','fx-spark-blue2','fx-comet','fx-orb',...Object.values(CAT_IMG)];
 const ICON_IMG=['star','book','trophy','clipboard','people','laptop','medal'];   // 3D icons available in assets/icons/<name>.webp
 const have={};
 function preload(){
@@ -745,7 +802,9 @@ function preload(){
       r.style.setProperty('--img-pack',`url("${ASSET.pack}")`); r.style.setProperty('--img-cardback',`url("${ASSET.back}")`); r.style.setProperty('--img-stage',`url("${UI('stage')}")`);
       document.querySelector('#snd img').src=UI('btn-sound'); document.querySelector('#dX img').src=UI('btn-close');
       document.querySelector('#crown').src=UI('crown');
-      document.querySelectorAll('img[data-ui]').forEach(i=>i.src=UI(i.dataset.ui));
+      document.querySelectorAll('img[data-ui]').forEach(i=>{ i.src=UI(i.dataset.ui); if(!have['ui:'+i.dataset.ui]) i.style.display='none' });
+      c.toggle('has-panel',!!have['ui:panel-info']); c.toggle('has-ps',!!have['ui:panel-small']);
+      r.style.setProperty('--img-panel',`url("${UI('panel-info')}")`); r.style.setProperty('--img-ps',`url("${UI('panel-small')}")`);
       document.querySelector('#tiers').innerHTML=[1,2,3,4,5].map(n=>`<div><img src="${UI('frame'+n)}" alt="${RAR[n]}"><small>${'★'.repeat(n)}</small></div>`).join(''); });
 }
 // Icons without their own 3D art borrow the closest one
@@ -792,6 +851,8 @@ function fillCommon(){
   document.querySelectorAll('[data-crest]').forEach(e=>e.innerHTML=crestSVG());
   document.querySelectorAll('[data-name]').forEach(e=>e.textContent=cfg.name);
   document.querySelectorAll('[data-ed]').forEach(e=>e.textContent='EDISI '+cfg.ed);
+  document.querySelectorAll('.pack-ed2').forEach(e=>e.textContent=cfg.ed);
+  $('#packWrap').classList.toggle('ed-custom',String(cfg.ed||'').trim()!=='2027');
 }
 
 /* ================= SCREENS ================= */
@@ -943,6 +1004,8 @@ $('#pkCustom').onclick=()=>{
   const desc=prompt('Penerangan ringkas tugas:','')||'';
   proj.teachers[pkT].t.push([title.trim(),cat,'',desc,1,'']); openSet.add(pkT); persist(); renderTeachers(); $('#picker').classList.remove('on'); toast('Tugas ditambah ✓');
 };
+$('#openBtn').onclick=()=>tear();
+$('#hOk').onclick=()=>$('#help').classList.remove('on');
 $('#home').onclick=()=>{ SFX.tap(); closeDetail(); if(mode==='admin') openSetup(); else startPack(); };
 $('#helpBtn').onclick=()=>{ SFX.tap(); $('#help').classList.add('on'); };
 const closeHelp=()=>$('#help').classList.remove('on');
@@ -961,7 +1024,7 @@ function tiltable(el,target,max=14){
 /* ---------- pack tearing ---------- */
 function startPack(){
   fillCommon(); rain(false); $('#rays').className='rays';
-  const w=$('#packWrap'); w.classList.remove('torn','dragging'); w.style.setProperty('--p',0); $('#packTop').style.setProperty('--p',0); $('#packHint').style.opacity=.7;
+  const w=$('#packWrap'); w.classList.remove('torn','dragging'); w.style.setProperty('--p',0); $('#packTop').style.setProperty('--p',0); $('#packHint').style.opacity=.7; $('#openBtn').style.visibility='';
   show('pack');
 }
 (function(){
@@ -981,7 +1044,8 @@ function startPack(){
 function tear(){
   const w=$('#packWrap'); if(w.classList.contains('torn'))return;
   w.classList.add('torn'); $('#packHint').style.opacity=0; buzz([20,30,40]); SFX.tear();
-  const r=w.getBoundingClientRect(); confetti(r.left+r.width/2,r.top+r.height*.1,90,1.2);
+  const r=w.getBoundingClientRect(); confetti(r.left+r.width/2,r.top+r.height*.1,90,1.2); $('#openBtn').style.visibility='hidden';
+  setTimeout(()=>fxBurst(r.left+r.width/2,r.top+r.height*.4,FX_GOLD.concat(FX_BLUE),14),250);
   setTimeout(()=>{flash();confetti(innerWidth/2,innerHeight*.45,60,1)},700);
   setTimeout(startReveal,1150);
 }
@@ -999,7 +1063,7 @@ function dealCard(first){
   const c=cardEl(cards[idx],'reveal'); c.classList.add(first?'enter-first':'enter'); st.appendChild(c);
   c.addEventListener('animationend',()=>c.classList.remove('enter','enter-first'),{once:true});
   flipped=false; busy=false; const p=$('#praise'); p.classList.remove('on','big','out');
-  $('#rays').classList.remove('on','gold','pop'); st.classList.remove('lit'); $('#rpop').classList.remove('on'); $('#crown').classList.remove('on');
+  $('#rays').classList.remove('on','gold','pop'); st.classList.remove('lit'); $('#rpop').classList.remove('on'); $('#crown').classList.remove('on'); $('#ring').classList.remove('on');
   if(!first) SFX.whoosh();
   const prog=have['ui:star']&&cards.length<=16?`<div class="prog">${cards.map((_,i)=>`<img class="${i<idx?'done':i===idx?'cur':''}" src="${UI('star')}" alt="">`).join('')}</div>`:`Kad <b>${idx+1}</b> / ${cards.length}<br>`;
   $('#count').innerHTML=`${prog}Ketik kad untuk buka · leret untuk seterusnya`;
@@ -1035,9 +1099,12 @@ function reveal(){
       flash(); SFX.reveal(t.stars); st.classList.add('lit');
       const cur=$('#count .cur'); if(cur){cur.classList.remove('cur');cur.classList.add('done','pop')}
       if(have['ui:badge'+t.stars]) rp.classList.add('on');
-      if(t.stars>=5&&have['ui:crown']) $('#crown').classList.add('on');
+      const rw={3:'medal-silver',4:'trophy-gold',5:'crown'}[t.stars]; if(rw&&have['ui:'+rw]){ $('#crown').src=UI(rw); $('#crown').classList.add('on'); }
       const rays=$('#rays'); rays.classList.toggle('gold',rare); rays.classList.remove('pop'); void rays.offsetWidth; rays.classList.add('on','pop');
-      const r=st.getBoundingClientRect(); confetti(r.left+r.width/2,r.top+r.height*.45,50+t.stars*25,1+t.stars*.1);
+      const r=st.getBoundingClientRect(), gold=t.stars>=4, rk=gold?'ring-gold':'ring-blue', rg=$('#ring');
+      if(have['ui:'+rk]){ rg.src=UI(rk); rg.classList.remove('on'); void rg.offsetWidth; rg.classList.add('on'); }
+      fxBurst(r.left+r.width/2,r.top+r.height*.45,gold?FX_GOLD:t.stars>=2?FX_BLUE.concat(['fx-spark-gold']):FX_BLUE,5+t.stars*3);
+      confetti(r.left+r.width/2,r.top+r.height*.45,50+t.stars*25,1+t.stars*.1);
       if(rare){setTimeout(()=>confetti(r.left,r.top+r.height*.3,45,1.1),200);setTimeout(()=>confetti(r.right,r.top+r.height*.3,45,1.1),380)}
       rain(true, rare?2:1);
       const p=$('#praise'); p.classList.remove('out'); p.textContent=RAR_PRAISE[t.stars]||PRAISE[Math.floor(Math.random()*PRAISE.length)]; p.classList.toggle('big',rare); p.classList.add('on');
@@ -1048,7 +1115,7 @@ function reveal(){
 function next(dir){
   busy=true; const st=$('#stage'), c=st.querySelector(':scope>.card'); st.classList.remove('idle');
   c.classList.remove('flipping'); c.classList.add(dir==='l'?'gone-l':'gone-r');
-  $('#rays').classList.remove('on'); st.classList.remove('lit'); $('#rpop').classList.remove('on'); $('#crown').classList.remove('on'); const p=$('#praise'); if(p.classList.contains('on')){p.classList.remove('on');p.classList.add('out')}
+  $('#rays').classList.remove('on'); st.classList.remove('lit'); $('#rpop').classList.remove('on'); $('#crown').classList.remove('on'); $('#ring').classList.remove('on'); const p=$('#praise'); if(p.classList.contains('on')){p.classList.remove('on');p.classList.add('out')}
   setTimeout(()=>{ idx++; if(idx>=cards.length) openSummary(); else dealCard(false); },330);
 }
 $('#skip').onclick=openSummary;
@@ -1092,9 +1159,10 @@ function renderDetail(dir){
   const s=$('#dstage'); s.innerHTML=''; const c=cardEl(t,'detail'); s.appendChild(c);
   s.classList.remove('in-l','in-r'); s.style.animation='none'; void s.offsetWidth; s.style.animation='';
   if(dir) s.classList.add(dir>0?'in-r':'in-l');
-  $('#dMeta').textContent=`${dPos+1} / ${list.length} · ${t.cat} · ${t.sub}`;
-  $('#dTitle').textContent=t.title+(t.sub&&t.sub!==t.cat?' - '+t.sub:'');
-  $('#dDesc').textContent=t.desc;
+  $('#dMeta').textContent=`${dPos+1} / ${list.length}`;
+  $('#dTitle').textContent=t.title;
+  $('#dWho').textContent=cfg.name; $('#dUnit').textContent=t.cat+(t.sub&&t.sub!==t.cat?' · '+t.sub:'');
+  $('#dWhen').textContent=`Edisi ${cfg.ed}${cfg.date?' · '+cfg.date:''}`; $('#dDesc').textContent=t.desc;
 }
 function stepDetail(d){
   const n=visible().length; if(n<2)return; const s=$('#dstage'), c=s.querySelector('.card'), tx=$('#dTxt');
@@ -1186,6 +1254,12 @@ $('#mus').onclick=()=>setMus(!musOn); $('#mus').classList.toggle('off',!musOn);
 // browsers only allow audio after a tap: resume saved music on the first one
 document.addEventListener('pointerdown',()=>{ if(musOn) startMusic() },{once:true});
 document.addEventListener('visibilitychange',()=>{ if(!AC)return; document.hidden?AC.suspend():AC.resume() });
+const FX_GOLD=['fx-spark-gold','fx-streak-l','fx-streak-r','fx-streak-r2','fx-streak-r3','star'], FX_BLUE=['fx-spark-blue','fx-spark-blue2','fx-comet','fx-orb'];
+function fxBurst(x,y,set,n){ const L=$('#fxl'), ok=set.filter(k=>have['ui:'+k]); if(!ok.length)return;
+  for(let i=0;i<n;i++){ const k=ok[i%ok.length], im=document.createElement('img'), a=Math.random()*Math.PI*2, d=110+Math.random()*130, sz=30+Math.random()*38;
+    im.src=UI(k); im.className='fxs'; im.alt='';
+    im.style.cssText=`left:${x}px;top:${y}px;width:${sz}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;--r:${Math.round(a*180/Math.PI+90)}deg;animation-delay:${i*16}ms`;
+    im.addEventListener('animationend',()=>im.remove(),{once:true}); L.appendChild(im); } }
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function flash(){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 
