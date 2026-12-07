@@ -464,7 +464,7 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 @media (max-height:760px){#detail .dhint{display:none}}
 .has-ps .stat img.rb{height:20px}
 #detail .info{width:min(92vw,400px);margin-top:6px;background:#f8efe2;border-radius:16px;color:#1d2a5c;padding:8px 10px}
-.has-panel #detail .info{background:none;border-radius:0;border-style:solid;border-image-source:var(--img-panel);border-image-slice:52 16 16 fill;border-image-width:46px 14px 14px;border-width:46px 14px 14px;padding:0 6px 2px}
+.has-panel #detail .info{background:none;border-radius:0;border-style:solid;border-image-source:var(--img-panel);border-image-slice:46 24 24 fill;border-image-width:44px 12px 12px;border-width:44px 12px 12px;padding:0 6px 2px}
 #detail .info h3{font-family:var(--display);font-weight:400;color:#fff;font-size:17px;line-height:1.08;margin:0 0 4px;text-align:center;text-shadow:0 2px 0 rgba(0,0,60,.5);letter-spacing:.3px}
 .has-panel #detail .info h3{margin:-42px 0 6px;height:38px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .irow{display:flex;align-items:flex-start;gap:10px;padding:5px 2px;border-bottom:1px solid rgba(20,40,100,.09);font-size:13px;font-weight:700;line-height:1.35;text-align:left}
@@ -473,7 +473,7 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 .irow #dDesc{font-weight:600;color:#4a5170}
 /* summary stats in small panels */
 .has-ps .stats{grid-template-columns:repeat(3,minmax(0,108px));justify-content:center}
-.has-ps .stat{background:var(--img-ps) center/100% 100% no-repeat;border:0;border-radius:0;aspect-ratio:142/155;padding:30% 6px 10%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.has-ps .stat{background:var(--img-ps) center/100% 100% no-repeat;border:0;border-radius:0;aspect-ratio:220/238;padding:32% 6px 10%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .has-ps .stat b{color:#1d2a5c;text-shadow:none;font-size:24px}
 .has-ps .stat span{color:#1d2a5c;opacity:.75}
 /* help storyboard */
@@ -485,6 +485,9 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 .img-ok.has-back .back{background:var(--img-cardback) center/100% 100% no-repeat;border:0;box-shadow:0 18px 40px rgba(0,0,30,.5),0 0 30px rgba(180,220,255,.25)}
 .img-ok.has-back .stage .under .back{box-shadow:0 4px 10px rgba(0,0,30,.4)}
 .img-ok.has-back .back .bt{text-shadow:0 .5cqw 0 rgba(10,20,120,.55),0 0 3cqw rgba(0,0,80,.35)}
+/* Canva card back already carries a centre star emblem: keep it clear, label sits low */
+.img-ok.has-back .back .crest{display:none}
+.img-ok.has-back .back .bt{position:absolute;left:0;right:0;bottom:10%;text-align:center;font-size:7cqw}
 .crest-art{position:relative;width:100%;aspect-ratio:520/517}
 .crest-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .crest-art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -888,7 +891,7 @@ let crestN=0;
 function crestSVG(){
   if(cfg.logo) return `<img src="${cfg.logo}" alt="" style="width:100%;display:block;object-fit:contain;aspect-ratio:120/130">`;
   if(have.crest){ const m=esc((cfg.motto||'').toUpperCase());
-    return `<div class="crest-art"><img src="${ASSET.crest}" alt=""><svg viewBox="0 0 520 517"><text x="260" y="423" text-anchor="middle" dominant-baseline="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="30" fill="#fff" stroke="#0d5a12" stroke-width="5" paint-order="stroke" letter-spacing="1"${m.length>15?' textLength="250" lengthAdjust="spacingAndGlyphs"':''}>${m}</text></svg></div>`; }
+    return `<div class="crest-art"><img src="${ASSET.crest}" alt=""><svg viewBox="0 0 520 517"><text x="260" y="423" text-anchor="middle" dominant-baseline="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="30" fill="#fff" stroke="#7a4300" stroke-width="5" paint-order="stroke" letter-spacing="1"${m.length>15?' textLength="250" lengthAdjust="spacingAndGlyphs"':''}>${m}</text></svg></div>`; }
   const m = esc(cfg.motto||''), id='arc'+(crestN++);
   return `<svg viewBox="0 0 120 130" width="100%" style="display:block"><defs><path id="${id}" d="M10 97 Q60 122 110 97"/>
    <linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ff6a"/><stop offset="1" stop-color="#8fdc2c"/></linearGradient></defs>
