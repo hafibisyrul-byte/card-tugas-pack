@@ -443,6 +443,24 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 .pack-wrap .burst{position:absolute;left:50%;top:42%;width:125%;transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;z-index:4}
 .pack-wrap.torn .burst{animation:burstIn 1.05s var(--ease) .2s forwards}
 @keyframes burstIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}22%{opacity:1}70%{opacity:1;transform:translate(-50%,-62%) scale(1.12)}100%{opacity:0;transform:translate(-50%,-72%) scale(1.25)}}
+
+/* ---------- Canva scene, light rays, floating sparkles, logo ---------- */
+.img-ok.has-scene body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(6,14,70,.18),rgba(6,14,70,.38)),var(--img-scene) center 30%/cover no-repeat;transition:opacity .5s}
+.img-ok.has-scene body[data-scr=setup]::before{opacity:.55}
+.prays{position:absolute;left:50%;top:46%;width:230%;max-width:none;transform:translate(-50%,-50%);pointer-events:none;opacity:.9;mix-blend-mode:screen;animation:raySpin 40s linear infinite;transition:opacity .5s}
+.pack-wrap.torn .prays{opacity:0}
+@keyframes raySpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hrays{display:none}
+.hero.laureled .hrays{display:block;position:absolute;left:50%;top:-30px;width:300px;transform:translate(-50%,-50%);pointer-events:none;opacity:.7;mix-blend-mode:screen;animation:raySpin 50s linear infinite;z-index:0}
+.floaters{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.floaters img{position:absolute;bottom:-40px;opacity:0;animation:floatUp var(--d,9s) linear var(--dl,0s) infinite;filter:drop-shadow(0 0 6px rgba(255,230,140,.6))}
+@keyframes floatUp{0%{opacity:0;transform:translate(0,0) scale(.5) rotate(0)}15%{opacity:.95}50%{transform:translate(var(--sx,12px),-50vh) scale(1) rotate(90deg)}85%{opacity:.8}100%{opacity:0;transform:translate(calc(var(--sx,12px) * -1),-100vh) scale(.6) rotate(180deg)}}
+#setup h1 .logo{display:none}
+.img-ok.has-logo #setup h1{text-align:center;margin:-6px 0 6px}
+.img-ok.has-logo #setup h1 .logo{display:block!important;width:min(300px,78%);height:auto;margin:0 auto;filter:drop-shadow(0 8px 14px rgba(0,0,40,.45))}
+.img-ok.has-logo #setup h1 .shield,.img-ok.has-logo #setup h1 span{display:none!important}
+@media (prefers-reduced-motion:reduce){.prays,.hrays,.floaters img{animation:none}}
 /* image buttons */
 .imgbtn{padding:0;background:none;border:0;line-height:0;transition:transform .18s var(--spring)}
 .imgbtn img{display:block;height:46px;width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,40,.35))}
@@ -500,7 +518,7 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 <!-- ============ SETUP ============ -->
 <section id="setup" class="screen">
   <div class="panel">
-    <h1><img class="shield" data-ui="shield" alt="">Pek Tugas</h1>
+    <h1><img class="logo" data-ui="logo" alt=""><img class="shield" data-ui="shield" alt=""><span>Pek Tugas</span></h1>
     <p>Panel pentadbir: tambah cikgu, pilih tugas dari katalog, kemudian kongsi pautan pek kepada setiap cikgu.</p>
     <div class="warn" id="fileWarn" style="display:none">Fail ini sedang dibuka terus dari peranti, jadi pautan yang dijana belum boleh dibuka oleh cikgu lain. Buka panel ini dari alamat laman web (cth. GitHub Pages) untuk berkongsi.</div>
 
@@ -561,7 +579,9 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 
 <!-- ============ PACK ============ -->
 <section id="pack" class="screen">
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
   <div class="pack-wrap" id="packWrap">
+    <img class="prays" data-ui="rays" alt="">
     <div class="peek"></div>
     <div class="pack"><div class="tilt" id="packTilt">
       <div class="pack-body foil"><div class="holo"></div><div class="sheen"></div><div class="pack-edge"></div>
@@ -604,6 +624,7 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 <section id="summary" class="screen">
   <div class="sum-inner">
     <div class="hero" id="hero">
+      <img class="hrays" data-ui="rays" alt="">
       <div class="laurel"><img id="laurelImg" alt=""><img class="lrib" data-ui="ribbon-red" alt=""><span id="laurelTxt"></span></div>
       <div class="crest" data-crest></div>
       <img class="trophy l" id="trL" alt=""><img class="trophy r" id="trR" alt="">
@@ -864,7 +885,7 @@ function shrinkLogo(file){ return new Promise((res,rej)=>{
 const A=p=>(typeof EMBED!=='undefined'&&EMBED[p])||p;          // standalone build embeds every asset in EMBED
 const UI=n=>A(`assets/ui/${n}.webp`);
 const ASSET={pack:A('assets/pack.webp'),back:A('assets/cardback.webp'),crest:A('assets/crest.webp')};
-const UI_IMG=['badge1','badge2','badge3','badge4','badge5','crown','stage','btn-sound','btn-close','laurel','trophy-gold','trophy-silver','trophy-bronze','gift','shield','profile','star','btn-home','btn-help','btn-music','frame1','frame2','frame3','frame4','frame5','sb1','sb2','sb3','cframe1','cframe2','cframe3','cframe4','cframe5','cardfly1','cardfly2','cardfly3','ribbon-blue','ribbon-red','btn-keluar','btn-okr','panel-info','panel-small','ic-person','ic-case','ic-cal','ic-target','btn-open','btn-skip','btn-reset','ring-gold','ring-blue','medal-silver','fx-spark-gold','fx-streak-l','fx-streak-r','fx-streak-r2','fx-streak-r3','fx-spark-blue','fx-spark-blue2','fx-comet','fx-orb',...Object.values(CAT_IMG)];
+const UI_IMG=['scene','rays','logo','badge1','badge2','badge3','badge4','badge5','crown','stage','btn-sound','btn-close','laurel','trophy-gold','trophy-silver','trophy-bronze','gift','shield','profile','star','btn-home','btn-help','btn-music','frame1','frame2','frame3','frame4','frame5','sb1','sb2','sb3','cframe1','cframe2','cframe3','cframe4','cframe5','cardfly1','cardfly2','cardfly3','ribbon-blue','ribbon-red','btn-keluar','btn-okr','panel-info','panel-small','ic-person','ic-case','ic-cal','ic-target','btn-open','btn-skip','btn-reset','ring-gold','ring-blue','medal-silver','fx-spark-gold','fx-streak-l','fx-streak-r','fx-streak-r2','fx-streak-r3','fx-spark-blue','fx-spark-blue2','fx-comet','fx-orb',...Object.values(CAT_IMG)];
 const ICON_IMG=['star','book','trophy','clipboard','people','laptop','medal'];   // 3D icons available in assets/icons/<name>.webp
 const have={};
 function preload(){
@@ -876,7 +897,8 @@ function preload(){
       document.querySelector('#snd img').src=UI('btn-sound'); document.querySelector('#dX img').src=UI('btn-close');
       document.querySelector('#crown').src=UI('crown');
       document.querySelectorAll('img[data-ui]').forEach(i=>{ i.src=UI(i.dataset.ui); if(!have['ui:'+i.dataset.ui]) i.style.display='none' });
-      c.toggle('has-panel',!!have['ui:panel-info']); c.toggle('has-ps',!!have['ui:panel-small']);
+      c.toggle('has-panel',!!have['ui:panel-info']); c.toggle('has-scene',!!have['ui:scene']); c.toggle('has-logo',!!have['ui:logo']);
+      r.style.setProperty('--img-scene',`url("${UI('scene')}")`); makeFloaters(); c.toggle('has-ps',!!have['ui:panel-small']);
       r.style.setProperty('--img-panel',`url("${UI('panel-info')}")`); r.style.setProperty('--img-ps',`url("${UI('panel-small')}")`);
       document.querySelector('#tiers').innerHTML=[1,2,3,4,5].map(n=>`<div><img src="${UI('frame'+n)}" alt="${RAR[n]}"><small>${'★'.repeat(n)}</small></div>`).join(''); });
 }
@@ -1096,6 +1118,9 @@ function tiltable(el,target,max=14){
 }
 
 /* ---------- pack tearing ---------- */
+function makeFloaters(){ const F=$('#floaters'); if(!F)return; const set=['fx-spark-gold','fx-spark-blue','fx-spark-gold','fx-spark-blue2'].filter(n=>have['ui:'+n]); if(!set.length)return;
+  F.innerHTML=''; for(let i=0;i<14;i++){ const im=new Image(); im.src=UI(set[i%set.length]); im.alt=''; const sz=10+Math.random()*22;
+    im.style.cssText=`left:${(Math.random()*96).toFixed(1)}%;width:${sz.toFixed(0)}px;--d:${(7+Math.random()*7).toFixed(1)}s;--dl:${(-Math.random()*12).toFixed(1)}s;--sx:${(Math.random()*40-20).toFixed(0)}px`; F.appendChild(im); } }
 function startPack(){
   fillCommon(); rain(false); $('#rays').className='rays';
   const w=$('#packWrap'); w.classList.remove('torn','dragging'); w.style.setProperty('--p',0); $('#packTop').style.setProperty('--p',0); $('#packHint').style.opacity=.7; $('#openBtn').style.visibility='';
