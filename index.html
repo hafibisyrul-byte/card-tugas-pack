@@ -461,6 +461,34 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 .img-ok.has-logo #setup h1 .logo{display:block!important;width:min(300px,78%);height:auto;margin:0 auto;filter:drop-shadow(0 8px 14px rgba(0,0,40,.45))}
 .img-ok.has-logo #setup h1 .shield,.img-ok.has-logo #setup h1 span{display:none!important}
 @media (prefers-reduced-motion:reduce){.prays,.hrays,.floaters img{animation:none}}
+/* per-tier reveal backdrop (Canva art) that fades in behind the card as it turns */
+#reveal{isolation:isolate}
+#reveal .tbg{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:center 45%/cover no-repeat;transform:scale(1.08);transition:opacity .5s var(--ease),transform 1.2s var(--ease)}
+.img-ok #reveal .tbg.on{opacity:1;transform:scale(1);animation:tbgPulse 4s ease-in-out .8s infinite alternate}
+.img-ok #reveal .tbg.on~.bgfx{mix-blend-mode:screen}
+.img-ok #reveal .tbg.on~.bgfx.on{opacity:.55}
+@keyframes tbgPulse{to{transform:scale(1.04)}}
+/* saved summary picture: gold certificate frame */
+.poster{position:relative;width:540px;height:698px;font-family:var(--ui);color:#fff;overflow:hidden;border-radius:26px;
+  background:radial-gradient(110% 70% at 50% 28%,#3657e6,#1a239c 58%,#0b1150)}
+.poster .pf{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3}
+.poster .pin{position:absolute;left:14.6%;right:14.4%;top:10.8%;bottom:9.7%;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 10px 8px;
+  background:radial-gradient(90% 50% at 50% 0%,rgba(140,190,255,.35),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 6px,transparent 6px 14px)}
+.poster .prib{position:absolute;left:20%;right:20%;top:2.7%;height:5.6%;z-index:4;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:25px;letter-spacing:1px;color:#fff;
+  text-shadow:0 2px 0 #7a4300,2px 0 0 #7a4300,-2px 0 0 #7a4300,0 -2px 0 #7a4300,2px 2px 0 #7a4300,-2px 2px 0 #7a4300,2px -2px 0 #7a4300,-2px -2px 0 #7a4300,0 4px 0 #5a2e00}
+.poster small{font-size:10px;letter-spacing:2.5px;font-weight:800;color:var(--yellow)}
+.poster h2{margin:4px 0 10px;font-family:var(--display);font-weight:400;line-height:1.05;text-transform:uppercase;text-shadow:0 3px 0 rgba(0,0,60,.45)}
+.poster .pst{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;width:100%}
+.poster .pst div{background:rgba(10,16,80,.5);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 2px}
+.poster .pst b{display:block;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.1;color:var(--yellow)}
+.poster .pst img{display:block;height:21px;max-width:100%;margin:0 auto 2px}
+.poster .pst span{font-size:9px;font-weight:700;opacity:.75}
+.poster .pcat{display:flex;justify-content:center;gap:6px;margin:9px 0 4px;height:42px}
+.poster .pcat img{height:42px;width:auto}
+.poster .pcards{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px;width:100%}
+.poster .pcards .card{--w:var(--cw,80px);width:var(--cw,80px);animation:none}
+.poster .pmore{width:var(--cw,80px);aspect-ratio:16/25;border-radius:8px;border:2px dashed rgba(255,255,255,.45);display:grid;place-items:center;font-family:var(--display);font-size:22px;color:#fff;background:rgba(10,16,80,.4)}
+.poster .pfoot{font-size:10px;font-weight:700;opacity:.8;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 /* image buttons */
 .imgbtn{padding:0;background:none;border:0;line-height:0;transition:transform .18s var(--spring)}
 .imgbtn img{display:block;height:46px;width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,40,.35))}
@@ -605,6 +633,7 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 
 <!-- ============ REVEAL ============ -->
 <section id="reveal" class="screen">
+  <div class="tbg" id="tbg"></div>
   <div class="bgfx" id="bgfx"></div>
   <div class="rays" id="rays"></div>
   <div class="praise" id="praise">Bagus!</div>
@@ -885,7 +914,7 @@ function shrinkLogo(file){ return new Promise((res,rej)=>{
 const A=p=>(typeof EMBED!=='undefined'&&EMBED[p])||p;          // standalone build embeds every asset in EMBED
 const UI=n=>A(`assets/ui/${n}.webp`);
 const ASSET={pack:A('assets/pack.webp'),back:A('assets/cardback.webp'),crest:A('assets/crest.webp')};
-const UI_IMG=['scene','rays','logo','badge1','badge2','badge3','badge4','badge5','crown','stage','btn-sound','btn-close','laurel','trophy-gold','trophy-silver','trophy-bronze','gift','shield','profile','star','btn-home','btn-help','btn-music','frame1','frame2','frame3','frame4','frame5','sb1','sb2','sb3','cframe1','cframe2','cframe3','cframe4','cframe5','cardfly1','cardfly2','cardfly3','ribbon-blue','ribbon-red','btn-keluar','btn-okr','panel-info','panel-small','ic-person','ic-case','ic-cal','ic-target','btn-open','btn-skip','btn-reset','ring-gold','ring-blue','medal-silver','fx-spark-gold','fx-streak-l','fx-streak-r','fx-streak-r2','fx-streak-r3','fx-spark-blue','fx-spark-blue2','fx-comet','fx-orb',...Object.values(CAT_IMG)];
+const UI_IMG=['scene','rays','logo','tbg2','tbg3','tbg4','tbg5','poster-frame','badge1','badge2','badge3','badge4','badge5','crown','stage','btn-sound','btn-close','laurel','trophy-gold','trophy-silver','trophy-bronze','gift','shield','profile','star','btn-home','btn-help','btn-music','frame1','frame2','frame3','frame4','frame5','sb1','sb2','sb3','cframe1','cframe2','cframe3','cframe4','cframe5','cardfly1','cardfly2','cardfly3','ribbon-blue','ribbon-red','btn-keluar','btn-okr','panel-info','panel-small','ic-person','ic-case','ic-cal','ic-target','btn-open','btn-skip','btn-reset','ring-gold','ring-blue','medal-silver','fx-spark-gold','fx-streak-l','fx-streak-r','fx-streak-r2','fx-streak-r3','fx-spark-blue','fx-spark-blue2','fx-comet','fx-orb',...Object.values(CAT_IMG)];
 const ICON_IMG=['star','book','trophy','clipboard','people','laptop','medal'];   // 3D icons available in assets/icons/<name>.webp
 const have={};
 function preload(){
@@ -1163,7 +1192,7 @@ function dealCard(first){
   const c=cardEl(cards[idx],'reveal'); c.classList.add(first?'enter-first':'enter'); st.appendChild(c);
   c.addEventListener('animationend',()=>c.classList.remove('enter','enter-first'),{once:true});
   flipped=false; busy=false; const p=$('#praise'); p.classList.remove('on','big','out');
-  $('#rays').classList.remove('on','gold','pop'); st.classList.remove('lit'); $('#rpop').classList.remove('on'); $('#crown').classList.remove('on'); $('#ring').classList.remove('on'); $('#bgfx').classList.remove('on'); $('#newtag').classList.remove('on');
+  $('#rays').classList.remove('on','gold','pop'); st.classList.remove('lit'); $('#rpop').classList.remove('on'); $('#crown').classList.remove('on'); $('#ring').classList.remove('on'); $('#bgfx').classList.remove('on'); $('#tbg').classList.remove('on'); $('#newtag').classList.remove('on');
   if(!first) SFX.whoosh();
   const prog=have['ui:star']&&cards.length<=16?`<div class="prog">${cards.map((_,i)=>`<img class="${i<idx?'done':i===idx?'cur':''}" src="${UI('star')}" alt="">`).join('')}</div>`:`Kad <b>${idx+1}</b> / ${cards.length}<br>`;
   $('#count').innerHTML=`${prog}Ketik kad untuk buka · leret untuk seterusnya`;
@@ -1197,7 +1226,8 @@ function reveal(){
     c.addEventListener('animationend',done,{once:true}); setTimeout(done,ffwd?420:1000);
     setTimeout(()=>{ // burst when the card turns edge-on
       if(!ffwd) flash(); SFX.reveal(t.stars); st.classList.add('lit');
-      const bf=$('#bgfx'); bf.dataset.t=t.stars; bf.classList.toggle('on',t.stars>=2); $('#newtag').classList.add('on');
+      const bf=$('#bgfx'); bf.dataset.t=t.stars; bf.classList.toggle('on',t.stars>=2);
+      const tb=$('#tbg'); if(have['ui:tbg'+t.stars]){ tb.style.backgroundImage=`url("${UI('tbg'+t.stars)}")`; tb.dataset.t=t.stars; tb.classList.add('on'); } $('#newtag').classList.add('on');
       const cur=$('#count .cur'); if(cur){cur.classList.remove('cur');cur.classList.add('done','pop')}
       if(have['ui:badge'+t.stars]) rp.classList.add('on');
       const rw={3:'medal-silver',4:'trophy-gold',5:'crown'}[t.stars]; if(rw&&have['ui:'+rw]&&!have['ui:cframe'+t.stars]){ $('#crown').src=UI(rw); $('#crown').classList.add('on'); }
@@ -1217,7 +1247,7 @@ function reveal(){
 function next(dir){
   busy=true; const st=$('#stage'), c=st.querySelector(':scope>.card'); st.classList.remove('idle');
   c.classList.remove('flipping'); c.classList.add(dir==='l'?'gone-l':'gone-r');
-  $('#rays').classList.remove('on'); st.classList.remove('lit'); $('#rpop').classList.remove('on'); $('#crown').classList.remove('on'); $('#ring').classList.remove('on'); $('#bgfx').classList.remove('on'); $('#newtag').classList.remove('on'); const p=$('#praise'); if(p.classList.contains('on')){p.classList.remove('on');p.classList.add('out')}
+  $('#rays').classList.remove('on'); st.classList.remove('lit'); $('#rpop').classList.remove('on'); $('#crown').classList.remove('on'); $('#ring').classList.remove('on'); $('#bgfx').classList.remove('on'); $('#tbg').classList.remove('on'); $('#newtag').classList.remove('on'); const p=$('#praise'); if(p.classList.contains('on')){p.classList.remove('on');p.classList.add('out')}
   setTimeout(()=>{ idx++; if(idx>=cards.length) openOverview(); else dealCard(false); },ffwd?200:330);
 }
 function openOverview(){
@@ -1267,7 +1297,28 @@ $('#copyList').onclick=()=>{
   const txt=`${cfg.name}\nPek Tugas ${cfg.ed} · ${cfg.school}\n\n`+cards.map((t,i)=>`${i+1}. ${t.title}${t.sub&&t.sub!==t.cat?' ('+t.sub+')':''} — ${t.cat} ${'★'.repeat(t.stars)}`).join('\n');
   copyText(txt,'Senarai tugas disalin ✓');
 };
-$('#saveHero').onclick=()=>snap($('#summary .sum-inner'),`pek-tugas-${cfg.ed}.png`);
+function buildPoster(){
+  const mx=Math.max(...cards.map(c=>c.stars)), units=new Set(cards.map(c=>c.cat)).size, counts={};
+  cards.forEach(c=>counts[c.cat]=(counts[c.cat]||0)+1);
+  const sorted=[...cards].sort((a,b)=>b.stars-a.stars), many=sorted.length>8, shown=many?sorted.slice(0,7):sorted;
+  const nm=cfg.name||'', fs=nm.length>26?22:nm.length>16?27:32;
+  const el=document.createElement('div'); el.className='poster';
+  el.innerHTML=`<div class="pin"><small>KAD GURU · EDISI ${esc(cfg.ed)}</small><h2 style="font-size:${fs}px">${esc(nm)}</h2>
+    <div class="pst"><div><b>${cards.length}</b><span>kad tugas</span></div>
+      <div>${have['ui:badge'+mx]?`<img src="${UI('badge'+mx)}" alt="">`:`<b>${'★'.repeat(mx)}</b>`}<span>tahap tertinggi</span></div>
+      <div><b>${units}</b><span>unit terlibat</span></div></div>
+    <div class="pcat">${Object.keys(CATS).filter(k=>counts[k]&&have['ui:'+CAT_IMG[k]]).slice(0,6).map(k=>`<img src="${UI(CAT_IMG[k])}" alt="">`).join('')}</div>
+    <div class="pcards"></div><div class="pfoot">${esc(cfg.school||'')}${cfg.date?' · '+esc(cfg.date):''}</div></div>
+    <img class="pf" src="${UI('poster-frame')}" alt=""><div class="prib">PEK TUGAS</div>`;
+  const pc=el.querySelector('.pcards'); pc.style.setProperty('--cw',(shown.length+(many?1:0)<=3?104:shown.length<=6?94:80)+'px'); shown.forEach(t=>pc.appendChild(cardEl(t,'grid')));
+  if(many) pc.insertAdjacentHTML('beforeend',`<div class="pmore">+${sorted.length-7}</div>`);
+  return el;
+}
+$('#saveHero').onclick=()=>{
+  if(!have['ui:poster-frame']) return snap($('#summary .sum-inner'),`pek-tugas-${cfg.ed}.png`);
+  const cap=$('#capture'); cap.innerHTML=''; const p=buildPoster(); cap.appendChild(p);
+  snap(p,`pek-tugas-${cfg.ed}.png`,()=>cap.innerHTML='');
+};
 
 /* ---------- detail ---------- */
 let dPos=0;
