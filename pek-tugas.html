@@ -157,9 +157,12 @@ button{font-family:inherit;cursor:pointer;border:0}
 .pack-wrap.torn .pack-top{transition:transform .75s var(--ease),opacity .6s .15s;transform:translate(70%,-160%) rotate(-38deg);opacity:0}
 .pack-wrap.torn .finger{display:none}
 .pack-wrap.torn .pack{animation:none;transition:transform .65s .45s var(--in),opacity .35s .75s;transform:translateY(130%) rotate(4deg);opacity:0}
-.pack-wrap .peek{position:absolute;left:12%;right:12%;top:12%;height:60%;border-radius:8px;opacity:0;
-  background:linear-gradient(180deg,var(--s1),var(--m2) 40%,var(--p2));border:3px solid #fff4d1;transition:transform .8s .25s var(--spring),opacity .25s .25s}
-.pack-wrap.torn .peek{opacity:1;transform:translateY(-45%)}
+.pack-wrap .peek{position:absolute;left:13%;right:13%;top:15%;aspect-ratio:16/25;transition:transform .95s .3s var(--spring)}
+.pack-wrap .peek .card{position:absolute;inset:0;--w:100%;width:100%}
+.pack-wrap .peek .card:nth-child(1){transform:translate(7px,9px) rotate(3deg)}
+.pack-wrap .peek .card:nth-child(2){transform:translate(3px,4px) rotate(1.5deg)}
+.pack-wrap .peek .back::after{display:none}
+.pack-wrap.torn .peek{transform:translateY(-14%) scale(1.12)}
 
 /* ---------- cards ---------- */
 .card{--w:300px;width:var(--w);aspect-ratio:16/25;position:relative;container-type:inline-size;border-radius:5cqw;transform-style:preserve-3d}
@@ -229,6 +232,35 @@ button{font-family:inherit;cursor:pointer;border:0}
 #reveal::before{content:"";position:absolute;left:0;right:0;bottom:0;height:72%;pointer-events:none;opacity:0;transition:opacity .6s var(--ease);
   background:var(--img-stage) 50% 100%/auto 100% no-repeat;-webkit-mask:linear-gradient(transparent,#000 35%);mask:linear-gradient(transparent,#000 35%)}
 .img-ok.has-stage #reveal::before{opacity:.8}
+#reveal .bgfx{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--ease);pointer-events:none;background-size:220% 220%;animation:bgshift 7s ease-in-out infinite alternate}
+#reveal .bgfx.on{opacity:1}
+#reveal .bgfx[data-t="2"]{background-image:radial-gradient(circle at 50% 45%,rgba(110,200,255,.55),rgba(40,110,230,.3) 45%,transparent 78%)}
+#reveal .bgfx[data-t="3"]{background-image:radial-gradient(circle at 50% 45%,rgba(200,130,255,.7),rgba(130,50,230,.45) 45%,rgba(60,20,140,.2) 80%)}
+#reveal .bgfx[data-t="4"]{background-image:linear-gradient(160deg,rgba(255,226,110,.85),rgba(255,150,40,.6) 45%,rgba(255,90,120,.5) 80%,rgba(255,210,90,.75))}
+#reveal .bgfx[data-t="5"]{background-image:linear-gradient(150deg,rgba(255,120,200,.9),rgba(176,123,255,.85) 28%,rgba(255,179,90,.85) 55%,rgba(255,91,138,.9) 78%,rgba(120,200,255,.85))}
+@keyframes bgshift{from{background-position:0% 0%}to{background-position:100% 100%}}
+.stage .newtag{position:absolute;left:-5%;top:13%;z-index:6;pointer-events:none;font-family:var(--display);font-size:15px;line-height:1;color:#fff;letter-spacing:.5px;
+  background:linear-gradient(#ff6fae,#e3226f);padding:5px 10px 6px;border-radius:9px;border:2px solid #fff;box-shadow:0 4px 10px rgba(120,0,60,.45);transform:rotate(-12deg) scale(0)}
+.stage .newtag.on{animation:newtag .5s var(--spring) .35s forwards}
+@keyframes newtag{to{transform:rotate(-12deg) scale(1)}}
+.stage .chev{position:absolute;top:50%;margin-top:-26px;font-style:normal;font-size:46px;line-height:1;font-weight:800;color:#fff;opacity:0;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,60,.6);transition:opacity .3s}
+.stage .chev.l{left:-38px}.stage .chev.r{right:-38px}
+.stage.idle .chev{opacity:.75}
+.stage.idle .chev.l{animation:nudgeL 1.3s ease-in-out infinite}.stage.idle .chev.r{animation:nudgeR 1.3s ease-in-out infinite}
+@keyframes nudgeL{50%{transform:translateX(-6px)}}@keyframes nudgeR{50%{transform:translateX(6px)}}
+#reveal .skip::after{content:"tahan = laju";position:absolute;left:0;right:0;top:100%;margin-top:3px;font-size:9.5px;line-height:1.2;color:#fff;opacity:.75;text-align:center;font-weight:700;letter-spacing:.2px}
+#reveal .skip.ff img{filter:brightness(1.25) drop-shadow(0 0 10px #7fd0ff)}
+.stage.fast .card.flipping{animation-duration:.38s}
+/* overview: every card of the pack at a glance */
+#overview{justify-content:flex-start;overflow-y:auto;gap:14px;padding-top:max(70px,calc(env(safe-area-inset-top) + 56px));padding-bottom:28px}
+#overview.on{display:flex}
+.ov-title{font-family:var(--display);font-size:26px;color:var(--yellow);text-shadow:0 3px 0 #b84a00;animation:pop .5s var(--spring) backwards}
+.ov-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;max-width:440px;width:100%}
+.ov-grid .ovc{position:relative;width:calc((100% - 20px)/3);animation:ovpop .55s var(--spring) backwards;cursor:pointer}
+.ov-grid .card{--w:100%;width:100%}
+.ov-grid .ovtag{position:absolute;left:-5px;top:9%;z-index:3;font-family:var(--display);font-size:10px;line-height:1;color:#fff;background:linear-gradient(#ff6fae,#e3226f);padding:3px 6px 4px;border-radius:6px;border:1.5px solid #fff;transform:rotate(-12deg);box-shadow:0 2px 6px rgba(120,0,60,.4)}
+@keyframes ovpop{from{transform:translateY(34px) scale(.6);opacity:0}}
+.ov-next{min-width:190px;margin-top:6px;animation:pop .5s var(--spring) backwards}
 #reveal .praise{position:absolute;top:max(66px,calc(env(safe-area-inset-top) + 56px));font-weight:800;font-style:italic;font-size:34px;color:var(--yellow);text-shadow:0 3px 0 #b07a00,0 0 24px rgba(255,220,60,.55);opacity:0;transform:scale(.4) rotate(-8deg);text-transform:none;letter-spacing:.3px;z-index:5}
 #reveal .praise.on{animation:praise .55s var(--spring) forwards}
 #reveal .praise.out{animation:praiseOut .3s var(--ease) forwards}
@@ -263,7 +295,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 .stage .card.enter{animation:deal .45s var(--ease) both}
 .stage .card.enter-first{animation:dealFirst .7s var(--spring) both}
 @keyframes deal{from{transform:translate(4px,5px) rotate(2deg)}}
-@keyframes dealFirst{from{transform:translateY(90vh) scale(.6) rotate(-8deg)}}
+@keyframes dealFirst{from{transform:translateY(-4%) scale(.92)}}
 .stage .under{position:absolute;inset:0;pointer-events:none}
 .stage .under .card{position:absolute;inset:0;width:100%;transition:transform .45s var(--ease)}
 .stage.idle{animation:float 3.4s ease-in-out infinite}
@@ -394,7 +426,6 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 /* ---------- image assets (used with the default theme) ---------- */
 .img-ok.has-pack .pack-body{background:var(--img-pack) 0 100%/100% 109.9% no-repeat}
 .img-ok.has-pack .pack-top{background:var(--img-pack) 0 0/100% 1041.7% no-repeat}
-.img-ok.has-pack .pack-wrap .peek{display:none}
 .img-ok.has-pack .mini-pack{background:var(--img-pack) center/100% 100%}
 .img-ok.has-pack .mini-pack .crest,.img-ok.has-pack .pack-content .crest,.img-ok.has-pack .pack-title,.img-ok.has-pack .pack-ed{display:none}
 /* new pack art: teacher name on the blank ribbon; edition sticker only when it is not the printed 2027 */
@@ -545,11 +576,19 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 
 <!-- ============ REVEAL ============ -->
 <section id="reveal" class="screen">
+  <div class="bgfx" id="bgfx"></div>
   <div class="rays" id="rays"></div>
   <div class="praise" id="praise">Bagus!</div>
   <button class="imgbtn skip" id="skip"><img data-ui="btn-skip" alt="Langkau"></button>
-  <div class="stage" id="stage"><img class="ring" id="ring" alt=""><div class="halo"></div><div class="under" id="under"></div><img class="crown" id="crown" alt=""><img class="rpop" id="rpop" alt=""></div>
+  <div class="stage" id="stage"><img class="ring" id="ring" alt=""><div class="halo"></div><div class="under" id="under"></div><img class="crown" id="crown" alt=""><div class="newtag" id="newtag">BARU!</div><i class="chev l">‹</i><i class="chev r">›</i><img class="rpop" id="rpop" alt=""></div>
   <div class="count" id="count"></div>
+</section>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview" class="screen">
+  <div class="ov-title">Kad tugas baharu anda</div>
+  <div class="ov-grid" id="ovGrid"></div>
+  <button class="btn y ov-next" id="ovNext">Seterusnya ›</button>
 </section>
 
 <!-- ============ SUMMARY ============ -->
@@ -1053,6 +1092,7 @@ function tiltable(el,target,max=14){
 function startPack(){
   fillCommon(); rain(false); $('#rays').className='rays';
   const w=$('#packWrap'); w.classList.remove('torn','dragging'); w.style.setProperty('--p',0); $('#packTop').style.setProperty('--p',0); $('#packHint').style.opacity=.7; $('#openBtn').style.visibility='';
+  $('#packWrap .peek').innerHTML=[0,1,2].map(()=>`<div class="card">${backHTML()}</div>`).join('');
   show('pack');
 }
 (function(){
@@ -1072,10 +1112,10 @@ function startPack(){
 function tear(){
   const w=$('#packWrap'); if(w.classList.contains('torn'))return;
   w.classList.add('torn'); $('#packHint').style.opacity=0; buzz([20,30,40]); SFX.tear();
-  const r=w.getBoundingClientRect(); confetti(r.left+r.width/2,r.top+r.height*.1,90,1.2); $('#openBtn').style.visibility='hidden';
-  setTimeout(()=>{fxBurst(r.left+r.width/2,r.top+r.height*.4,FX_GOLD.concat(FX_BLUE),14); flyCards(r.left+r.width/2,r.top+r.height*.25)},250);
-  setTimeout(()=>{flash();confetti(innerWidth/2,innerHeight*.45,60,1)},700);
-  setTimeout(startReveal,1150);
+  const r=w.getBoundingClientRect(); $('#openBtn').style.visibility='hidden';
+  setTimeout(()=>fxBurst(r.left+r.width/2,r.top+r.height*.12,FX_GOLD.concat(FX_BLUE),10),120);
+  setTimeout(()=>SFX.whoosh(),480);
+  setTimeout(startReveal,1550);
 }
 
 /* ---------- reveal ---------- */
@@ -1091,7 +1131,7 @@ function dealCard(first){
   const c=cardEl(cards[idx],'reveal'); c.classList.add(first?'enter-first':'enter'); st.appendChild(c);
   c.addEventListener('animationend',()=>c.classList.remove('enter','enter-first'),{once:true});
   flipped=false; busy=false; const p=$('#praise'); p.classList.remove('on','big','out');
-  $('#rays').classList.remove('on','gold','pop'); st.classList.remove('lit'); $('#rpop').classList.remove('on'); $('#crown').classList.remove('on'); $('#ring').classList.remove('on');
+  $('#rays').classList.remove('on','gold','pop'); st.classList.remove('lit'); $('#rpop').classList.remove('on'); $('#crown').classList.remove('on'); $('#ring').classList.remove('on'); $('#bgfx').classList.remove('on'); $('#newtag').classList.remove('on');
   if(!first) SFX.whoosh();
   const prog=have['ui:star']&&cards.length<=16?`<div class="prog">${cards.map((_,i)=>`<img class="${i<idx?'done':i===idx?'cur':''}" src="${UI('star')}" alt="">`).join('')}</div>`:`Kad <b>${idx+1}</b> / ${cards.length}<br>`;
   $('#count').innerHTML=`${prog}Ketik kad untuk buka · leret untuk seterusnya`;
@@ -1115,16 +1155,17 @@ function dealCard(first){
 })();
 function reveal(){
   busy=true; const st=$('#stage'); const c=st.querySelector(':scope>.card');
-  const t=cards[idx], rare=t.stars>=4, wait=rare?900:t.stars>=3?550:320;
+  const t=cards[idx], rare=t.stars>=4, wait=ffwd?60:rare?900:t.stars>=3?550:320; st.classList.toggle('fast',ffwd);
   st.style.setProperty('--charge',wait+'ms'); st.classList.add('charging'); buzz(rare?[10,30,10,30,10]:12);
   $('#reveal').style.setProperty('--rc',RAR_RGB[t.stars]); SFX.charge(wait);
   const rp=$('#rpop'); if(have['ui:badge'+t.stars]) rp.src=UI('badge'+t.stars);
   setTimeout(()=>{
     st.classList.remove('charging'); c.classList.remove('enter','enter-first'); c.classList.add('flip','flipping'); flipped=true;
     const done=()=>{ if(!c.classList.contains('flipping'))return; c.classList.remove('flipping'); busy=false; st.classList.add('idle'); };
-    c.addEventListener('animationend',done,{once:true}); setTimeout(done,1000);
+    c.addEventListener('animationend',done,{once:true}); setTimeout(done,ffwd?420:1000);
     setTimeout(()=>{ // burst when the card turns edge-on
-      flash(); SFX.reveal(t.stars); st.classList.add('lit');
+      if(!ffwd) flash(); SFX.reveal(t.stars); st.classList.add('lit');
+      const bf=$('#bgfx'); bf.dataset.t=t.stars; bf.classList.toggle('on',t.stars>=2); $('#newtag').classList.add('on');
       const cur=$('#count .cur'); if(cur){cur.classList.remove('cur');cur.classList.add('done','pop')}
       if(have['ui:badge'+t.stars]) rp.classList.add('on');
       const rw={3:'medal-silver',4:'trophy-gold',5:'crown'}[t.stars]; if(rw&&have['ui:'+rw]&&!have['ui:cframe'+t.stars]){ $('#crown').src=UI(rw); $('#crown').classList.add('on'); }
@@ -1144,10 +1185,26 @@ function reveal(){
 function next(dir){
   busy=true; const st=$('#stage'), c=st.querySelector(':scope>.card'); st.classList.remove('idle');
   c.classList.remove('flipping'); c.classList.add(dir==='l'?'gone-l':'gone-r');
-  $('#rays').classList.remove('on'); st.classList.remove('lit'); $('#rpop').classList.remove('on'); $('#crown').classList.remove('on'); $('#ring').classList.remove('on'); const p=$('#praise'); if(p.classList.contains('on')){p.classList.remove('on');p.classList.add('out')}
-  setTimeout(()=>{ idx++; if(idx>=cards.length) openSummary(); else dealCard(false); },330);
+  $('#rays').classList.remove('on'); st.classList.remove('lit'); $('#rpop').classList.remove('on'); $('#crown').classList.remove('on'); $('#ring').classList.remove('on'); $('#bgfx').classList.remove('on'); $('#newtag').classList.remove('on'); const p=$('#praise'); if(p.classList.contains('on')){p.classList.remove('on');p.classList.add('out')}
+  setTimeout(()=>{ idx++; if(idx>=cards.length) openOverview(); else dealCard(false); },ffwd?200:330);
 }
-$('#skip').onclick=openSummary;
+function openOverview(){
+  stopFF(); rain(false); const g=$('#ovGrid'); g.innerHTML='';
+  cards.forEach((t,i)=>{ const w=document.createElement('div'); w.className='ovc'; w.style.animationDelay=(300+i*110)+'ms';
+    w.appendChild(cardEl(t,'grid')); w.insertAdjacentHTML('beforeend','<div class="ovtag">BARU!</div>'); g.appendChild(w);
+    setTimeout(()=>tone(620+i*70,.09,'triangle',.06),300+i*110); });
+  $('#ovNext').style.animationDelay=(450+cards.length*110)+'ms';
+  show('overview'); $('#overview').scrollTop=0;
+}
+$('#ovNext').onclick=()=>{ SFX.tap(); openSummary(); };
+// SKIP: tap = straight to the overview, hold = fast-forward through the cards
+let ffwd=false, ffT=null, holdT=null, skDown=false;
+function stopFF(){ clearTimeout(holdT); holdT=null; clearInterval(ffT); ffT=null; ffwd=false; skDown=false; $('#skip').classList.remove('ff'); }
+function ffStep(){ if(!$('#reveal').classList.contains('on')){stopFF();return} if(busy)return; if(!flipped) reveal(); else next('l'); }
+$('#skip').addEventListener('pointerdown',e=>{ skDown=true; try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}
+  holdT=setTimeout(()=>{ holdT=null; ffwd=true; $('#skip').classList.add('ff'); ffStep(); ffT=setInterval(ffStep,90); },380); });
+$('#skip').addEventListener('pointerup',()=>{ if(!skDown)return; const wasTap=!!holdT; stopFF(); if(wasTap) openOverview(); });
+$('#skip').addEventListener('pointercancel',stopFF);
 
 /* ---------- summary ---------- */
 let filter='Semua';
