@@ -192,15 +192,15 @@ button{font-family:inherit;cursor:pointer;border:0}
 .front.framed .f-strip{font-size:3.1cqw;padding:1.4cqw 2.4cqw}
 .front.framed .f-desc{font-size:3.6cqw;margin-top:2cqw}
 .front.framed .f-foot{font-size:2.9cqw}
-.front.framed.r1{--wl:7.1%;--wr:9.9%;--wt:17.1%;--wb:16.4%}
-.front.framed.r2{--wl:12.4%;--wr:12.9%;--wt:17%;--wb:20.1%}
-.front.framed.r3{--wl:10.5%;--wr:11.1%;--wt:17.5%;--wb:18.5%}
-.front.framed.r4{--wl:14.1%;--wr:14.1%;--wt:17.5%;--wb:22.3%}
-.front.framed.r5{--wl:15.2%;--wr:14.2%;--wt:18.1%;--wb:22.5%}
+.front.framed.r1{--wl:6.4%;--wr:6.4%;--wt:6.9%;--wb:5.6%}
+.front.framed.r2{--wl:9.1%;--wr:9.1%;--wt:8.9%;--wb:8.9%}
+.front.framed.r3{--wl:11.9%;--wr:11.9%;--wt:22.0%;--wb:11.8%}
+.front.framed.r4{--wl:12.2%;--wr:12.0%;--wt:15.1%;--wb:8.6%}
+.front.framed.r5{--wl:10.6%;--wr:10.6%;--wt:18.0%;--wb:10.7%}
 .front.framed.r4 .f-desc,.front.framed.r5 .f-desc{padding:0 3.5cqw}
 .front.framed.r4 .f-strip,.front.framed.r5 .f-strip{margin:0 2.5cqw}
-.front.framed.r4 .f-foot,.front.framed.r5 .f-foot{padding:0 5.5cqw}
-.front.framed .glare{border-radius:6cqw}
+.front.framed.r4 .f-foot,.front.framed.r5 .f-foot{padding:0 8cqw}
+.front.framed .glare{inset:calc(var(--wt) - 1%) calc(var(--wr) - 1%) calc(var(--wb) - 1%) calc(var(--wl) - 1%);border-radius:2cqw}
 .grid .card .front.framed{box-shadow:none}
 .rbadge{flex:none;width:33cqw;height:auto;margin:-1cqw -1.4cqw 0 0;filter:drop-shadow(0 .6cqw .5cqw rgba(0,0,40,.25))}
 .f-art .catb{position:absolute;left:3.5%;top:5%;width:16cqw;height:auto;z-index:2;filter:drop-shadow(0 .8cqw .8cqw rgba(0,0,0,.25))}
@@ -424,16 +424,22 @@ body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=
 .toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .capture{position:fixed;left:-9999px;top:0}
 /* ---------- image assets (used with the default theme) ---------- */
-.img-ok.has-pack .pack-body{background:var(--img-pack) 0 100%/100% 109.9% no-repeat}
-.img-ok.has-pack .pack-top{background:var(--img-pack) 0 0/100% 1041.7% no-repeat}
-.img-ok.has-pack .mini-pack{background:var(--img-pack) center/100% 100%}
-.img-ok.has-pack .mini-pack .crest,.img-ok.has-pack .pack-content .crest,.img-ok.has-pack .pack-title,.img-ok.has-pack .pack-ed{display:none}
-/* new pack art: teacher name on the blank ribbon; edition sticker only when it is not the printed 2027 */
-.img-ok.has-pack .pack-name{position:absolute;left:24%;right:24%;top:78%;transform:translateY(-50%) rotate(-1.5deg);margin:0;padding:0;background:none;border:0;box-shadow:none;border-radius:0;
-  color:#13235f;font-size:clamp(9px,3vw,12.5px);line-height:1.08;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Canva pack art (no baked text): title, teacher name and edition are live text laid over it */
+.img-ok.has-pack .pack-wrap{aspect-ratio:1200/2150;width:min(56vw,236px,31vh)}
+.img-ok.has-pack .pack-body{top:8.4%;clip-path:none;background:var(--img-pack) 0 100%/100% 109.17% no-repeat}
+.img-ok.has-pack .pack-top{height:8.8%;clip-path:none;background:var(--img-pack) 0 0/100% 1136.4% no-repeat}
+.img-ok.has-pack .pack-top::after{left:6%;right:6%;bottom:6%}
+.img-ok.has-pack .pack-edge{display:none}
+.img-ok.has-pack .pack-top .holo{-webkit-mask:var(--img-pack) 0 0/100% 1136.4% no-repeat;mask:var(--img-pack) 0 0/100% 1136.4% no-repeat}
+.img-ok.has-pack .pack-body .holo,.img-ok.has-pack .pack-body .sheen{-webkit-mask:var(--img-pack) 0 100%/100% 109.17% no-repeat;mask:var(--img-pack) 0 100%/100% 109.17% no-repeat}
+.img-ok.has-pack .mini-pack{background:var(--img-pack) center/contain no-repeat;aspect-ratio:1200/2150}
+.img-ok.has-pack .mini-pack .crest,.img-ok.has-pack .pack-content .crest,.img-ok.has-pack .pack-ed{display:none}
+.img-ok.has-pack .pack-title{position:absolute;left:0;right:0;top:7.6%;transform:translateY(-50%);margin:0;font-size:clamp(22px,8.4vw,34px);-webkit-text-stroke:3px #0b1a52;text-shadow:0 3px 0 #0b1a52,0 6px 14px rgba(0,0,0,.45);color:#ffe25a}
+.img-ok.has-pack .pack-name{position:absolute;left:27%;right:27%;top:65.6%;transform:translateY(-50%);margin:0;padding:0;background:none;border:0;box-shadow:none;border-radius:0;
+  color:#5a2c00;font-size:clamp(8.5px,2.8vw,11.5px);line-height:1.08;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 0 rgba(255,240,170,.7)}
 .pack-ed2{display:none}
-.img-ok.has-pack .ed-custom .pack-ed2{display:block;position:absolute;left:52.5%;top:59%;transform:translate(-50%,-50%) rotate(-4deg);font-family:var(--display);font-size:clamp(26px,9vw,38px);line-height:1;color:#ffd21f;
-  -webkit-text-stroke:2px #7a3500;paint-order:stroke;background:#0f1d4f;padding:2px 12px 5px;border-radius:14px;white-space:nowrap}
+.img-ok.has-pack .pack-ed2{display:block;position:absolute;left:50%;top:83%;transform:translate(-50%,-50%);font-family:var(--display);font-size:clamp(14px,5vw,20px);line-height:1;color:#ffe25a;letter-spacing:1px;
+  -webkit-text-stroke:2px #0b1a52;paint-order:stroke;background:rgba(8,20,70,.55);border:1.5px solid rgba(255,214,90,.8);padding:3px 12px 4px;border-radius:999px;white-space:nowrap}
 .pack-wrap .burst{position:absolute;left:50%;top:42%;width:125%;transform:translate(-50%,-50%) scale(.3);opacity:0;pointer-events:none;z-index:4}
 .pack-wrap.torn .burst{animation:burstIn 1.05s var(--ease) .2s forwards}
 @keyframes burstIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}22%{opacity:1}70%{opacity:1;transform:translate(-50%,-62%) scale(1.12)}100%{opacity:0;transform:translate(-50%,-72%) scale(1.25)}}
@@ -916,7 +922,7 @@ function fillCommon(){
   document.querySelectorAll('[data-crest]').forEach(e=>e.innerHTML=crestSVG());
   document.querySelectorAll('[data-name]').forEach(e=>e.textContent=cfg.name);
   document.querySelectorAll('[data-ed]').forEach(e=>e.textContent='EDISI '+cfg.ed);
-  document.querySelectorAll('.pack-ed2').forEach(e=>e.textContent=cfg.ed);
+  document.querySelectorAll('.pack-ed2').forEach(e=>e.textContent='EDISI '+cfg.ed);
   $('#packWrap').classList.toggle('ed-custom',String(cfg.ed||'').trim()!=='2027');
 }
 
