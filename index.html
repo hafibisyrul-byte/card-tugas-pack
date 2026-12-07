@@ -209,7 +209,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 #reveal::before{content:"";position:absolute;left:0;right:0;bottom:0;height:72%;pointer-events:none;opacity:0;transition:opacity .6s var(--ease);
   background:var(--img-stage) 50% 100%/auto 100% no-repeat;-webkit-mask:linear-gradient(transparent,#000 35%);mask:linear-gradient(transparent,#000 35%)}
 .img-ok.has-stage #reveal::before{opacity:.8}
-#reveal .praise{position:absolute;top:max(34px,calc(env(safe-area-inset-top) + 14px));font-weight:800;font-style:italic;font-size:34px;color:var(--yellow);text-shadow:0 3px 0 #b07a00,0 0 24px rgba(255,220,60,.55);opacity:0;transform:scale(.4) rotate(-8deg);text-transform:none;letter-spacing:.3px;z-index:5}
+#reveal .praise{position:absolute;top:max(66px,calc(env(safe-area-inset-top) + 56px));font-weight:800;font-style:italic;font-size:34px;color:var(--yellow);text-shadow:0 3px 0 #b07a00,0 0 24px rgba(255,220,60,.55);opacity:0;transform:scale(.4) rotate(-8deg);text-transform:none;letter-spacing:.3px;z-index:5}
 #reveal .praise.on{animation:praise .55s var(--spring) forwards}
 #reveal .praise.out{animation:praiseOut .3s var(--ease) forwards}
 @keyframes praiseOut{from{opacity:1;transform:scale(1) rotate(-3deg)}to{opacity:0;transform:translateY(-14px) scale(.9) rotate(-3deg)}}
@@ -217,7 +217,7 @@ button{font-family:inherit;cursor:pointer;border:0}
 @keyframes praise{to{opacity:1;transform:scale(1) rotate(-3deg)}}
 #reveal .count{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));font-size:12px;opacity:.7;text-align:center;width:100%;font-weight:600;line-height:1.6}
 #reveal .count b{color:var(--yellow)}
-#reveal .skip{position:absolute;top:max(20px,calc(env(safe-area-inset-top) + 4px));right:68px;padding:8px 14px;font-size:12px;z-index:6}
+#reveal .skip{position:absolute;top:max(20px,calc(env(safe-area-inset-top) + 4px));left:62px;padding:8px 14px;font-size:12px;z-index:6}
 .rays{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;pointer-events:none;opacity:0;transition:opacity .6s var(--ease);will-change:transform,opacity;
   background:repeating-conic-gradient(from 0deg,rgba(var(--rc),.9) 0 3.2deg,transparent 3.2deg 15deg);
   -webkit-mask:radial-gradient(circle,transparent 0 2%,#000 4%,rgba(0,0,0,.5) 19%,transparent 40%);mask:radial-gradient(circle,transparent 0 2%,#000 4%,rgba(0,0,0,.5) 19%,transparent 40%);
@@ -254,14 +254,43 @@ button{font-family:inherit;cursor:pointer;border:0}
 .stage .crown{position:absolute;left:50%;top:-13%;width:24%;height:auto;z-index:5;pointer-events:none;transform:translate(-50%,-160%) rotate(-25deg) scale(.6);opacity:0;filter:drop-shadow(0 4px 10px rgba(255,80,120,.6))}
 .stage .crown.on{animation:crown .7s var(--spring) .35s forwards}
 @keyframes crown{0%{opacity:0}30%{opacity:1}to{opacity:1;transform:translate(-50%,0) rotate(-8deg) scale(1)}}
-.ibtn{position:fixed;width:44px;height:44px;padding:0;background:none;z-index:45;transition:transform .18s var(--spring)}
+.ibtn{position:relative;width:40px;height:40px;padding:0;background:none;z-index:45;transition:transform .18s var(--spring)}
 .ibtn img{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,40,.4))}
 .ibtn:active{transform:scale(.88)}
-#snd{top:max(14px,env(safe-area-inset-top));right:14px;z-index:35}
-#snd.off img{filter:grayscale(1) brightness(.75) drop-shadow(0 3px 5px rgba(0,0,40,.4))}
-#snd.off::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:4px;margin-top:-2px;background:#ff3d4d;border-radius:4px;transform:rotate(-45deg);box-shadow:0 0 0 1.5px #fff}
-body.on-setup #snd{display:none}
+.hud{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;gap:6px;z-index:35}
+#home{position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;z-index:35}
+body[data-scr=setup] .hud,body[data-scr=setup] #home,body.mode-teacher[data-scr=pack] #home{display:none}
+.ibtn.off img{filter:grayscale(1) brightness(.75) drop-shadow(0 3px 5px rgba(0,0,40,.4))}
+.ibtn.off::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:4px;margin-top:-2px;background:#ff3d4d;border-radius:4px;transform:rotate(-45deg);box-shadow:0 0 0 1.5px #fff}
 #detail .xbtn{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:2}
+/* help */
+#help{position:fixed;inset:0;z-index:42;display:none;align-items:center;justify-content:center;padding:16px;background:var(--p4a70);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#help.on{display:flex;animation:fadein .25s var(--ease)}
+#help .hbox{position:relative;width:100%;max-width:420px;max-height:calc(100% - 20px);overflow:auto;background:linear-gradient(180deg,var(--pa60),var(--p3a70));border:2px solid rgba(255,255,255,.2);border-radius:22px;padding:20px 16px 18px;box-shadow:0 20px 50px rgba(0,0,30,.5);animation:rise .45s var(--spring)}
+#help .xbtn{position:absolute;top:10px;right:10px;width:36px;height:36px}
+#help h3{font-family:var(--display);font-weight:400;font-size:26px;color:var(--yellow);margin:0 0 12px;text-align:center;text-shadow:0 2px 0 #b84a00}
+.hsteps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hsteps li{display:flex;align-items:center;gap:12px;background:rgba(0,0,40,.3);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:9px 12px;font-size:13px;font-weight:600;line-height:1.4}
+.hsteps img{width:40px;height:40px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,40,.35))}
+#help h4{margin:16px 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--yellow);text-align:center}
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tiers div{text-align:center}
+.tiers img{width:100%;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,40,.4))}
+.tiers small{display:block;font-size:9px;color:var(--yellow);margin-top:3px;letter-spacing:-.5px}
+/* gift on the pack hint, shield on the panel title, frame avatars */
+.hint .gift{width:30px;height:auto;vertical-align:middle;margin:-6px 6px 0 0;animation:giftbob 1.8s var(--ease) infinite}
+@keyframes giftbob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-5px) rotate(6deg)}}
+.panel h1 .shield{height:36px;width:auto;vertical-align:-7px;margin-right:8px;filter:drop-shadow(0 3px 3px rgba(0,0,40,.4))}
+.av.fr{background:none;border-radius:0;width:31px;height:50px}
+.av.fr img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,40,.4))}
+/* star progress on the reveal screen */
+.prog{display:flex;justify-content:center;flex-wrap:wrap;gap:3px;margin-bottom:6px}
+.prog img{width:20px;height:20px;filter:grayscale(1) brightness(.7);opacity:.5;transition:filter .3s,opacity .3s}
+.prog img.done{filter:none;opacity:1}
+.prog img.cur{opacity:.9;animation:pulse 1s ease-in-out infinite}
+.prog img.pop{animation:starpop .5s var(--spring)}
+@keyframes pulse{50%{transform:scale(1.2)}}
+@keyframes starpop{0%{transform:scale(.4)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
 .stage.charging .card:not(.flip){animation:charge var(--charge,.4s) ease-in forwards}
 .stage.charging .card:not(.flip) .back{transition:box-shadow .3s;box-shadow:inset 0 0 0 .7cqw #fff,0 0 0 1.5cqw rgba(255,255,255,.9),0 0 40px #fff}
 @keyframes charge{0%{transform:scale(1)}20%{transform:scale(1.015) rotate(-.8deg)}40%{transform:scale(1.03) rotate(1deg)}60%{transform:scale(1.045) rotate(-1.3deg)}80%{transform:scale(1.06) rotate(1.5deg)}100%{transform:scale(1.07) rotate(0)}}
@@ -357,7 +386,7 @@ body.on-setup #snd{display:none}
 <!-- ============ SETUP ============ -->
 <section id="setup" class="screen">
   <div class="panel">
-    <h1>Pek Tugas</h1>
+    <h1><img class="shield" data-ui="shield" alt="">Pek Tugas</h1>
     <p>Panel pentadbir: tambah cikgu, pilih tugas dari katalog, kemudian kongsi pautan pek kepada setiap cikgu.</p>
     <div class="warn" id="fileWarn" style="display:none">Fail ini sedang dibuka terus dari peranti, jadi pautan yang dijana belum boleh dibuka oleh cikgu lain. Buka panel ini dari alamat laman web (cth. GitHub Pages) untuk berkongsi.</div>
 
@@ -435,8 +464,7 @@ body.on-setup #snd{display:none}
     </div></div>
     <div class="finger">👆</div>
   </div>
-  <div class="hint" id="packHint">Leret jari di bahagian atas pek untuk mengoyak</div>
-  <button class="btn g admin-only" style="position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;padding:8px 14px;font-size:12px" id="toSetup">← Panel pentadbir</button>
+  <div class="hint" id="packHint"><img class="gift" data-ui="gift" alt="">Leret jari di bahagian atas pek untuk mengoyak</div>
 </section>
 
 <!-- ============ REVEAL ============ -->
@@ -488,7 +516,23 @@ body.on-setup #snd{display:none}
   <div class="actions"><button class="btn y" id="dSave">Simpan kad ini</button><button class="btn g" id="dClose">Tutup</button></div>
 </div>
 
-<button class="ibtn" id="snd" aria-label="Bunyi"><img alt=""></button>
+<button class="ibtn" id="home" aria-label="Utama"><img data-ui="btn-home" alt=""></button>
+<div class="hud">
+  <button class="ibtn" id="helpBtn" aria-label="Bantuan"><img data-ui="btn-help" alt=""></button>
+  <button class="ibtn off" id="mus" aria-label="Muzik"><img data-ui="btn-music" alt=""></button>
+  <button class="ibtn" id="snd" aria-label="Bunyi"><img alt=""></button>
+</div>
+<div id="help"><div class="hbox">
+  <button class="ibtn xbtn" id="hX" aria-label="Tutup"><img data-ui="btn-close" alt=""></button>
+  <h3>Cara buka pek</h3>
+  <ol class="hsteps">
+    <li><img data-ui="gift" alt=""><span>Leret jari di bahagian atas pek untuk mengoyaknya.</span></li>
+    <li><img data-ui="star" alt=""><span>Ketik kad untuk membukanya. Leret ke tepi untuk kad seterusnya.</span></li>
+    <li><img data-ui="trophy-gold" alt=""><span>Di ringkasan, ketik kad untuk membelek, simpan sebagai gambar atau salin senarai tugas.</span></li>
+  </ol>
+  <h4>Tahap kad</h4>
+  <div class="tiers" id="tiers"></div>
+</div></div>
 <div id="flash"></div>
 <canvas id="fx"></canvas>
 <div class="toast" id="toast"></div>
@@ -690,7 +734,7 @@ function shrinkLogo(file){ return new Promise((res,rej)=>{
 const A=p=>(typeof EMBED!=='undefined'&&EMBED[p])||p;          // standalone build embeds every asset in EMBED
 const UI=n=>A(`assets/ui/${n}.webp`);
 const ASSET={pack:A('assets/pack.webp'),back:A('assets/cardback.webp'),crest:A('assets/crest.webp')};
-const UI_IMG=['badge1','badge2','badge3','badge4','badge5','crown','stage','btn-sound','btn-close','laurel','trophy-gold','trophy-silver','trophy-bronze',...Object.values(CAT_IMG)];
+const UI_IMG=['badge1','badge2','badge3','badge4','badge5','crown','stage','btn-sound','btn-close','laurel','trophy-gold','trophy-silver','trophy-bronze','gift','shield','profile','star','btn-home','btn-help','btn-music','frame1','frame2','frame3','frame4','frame5',...Object.values(CAT_IMG)];
 const ICON_IMG=['star','book','trophy','clipboard','people','laptop','medal'];   // 3D icons available in assets/icons/<name>.webp
 const have={};
 function preload(){
@@ -700,7 +744,9 @@ function preload(){
     .then(()=>{const r=document.documentElement, c=r.classList; c.toggle('has-pack',!!have.pack); c.toggle('has-back',!!have.back); c.toggle('has-stage',!!have['ui:stage']);
       r.style.setProperty('--img-pack',`url("${ASSET.pack}")`); r.style.setProperty('--img-cardback',`url("${ASSET.back}")`); r.style.setProperty('--img-stage',`url("${UI('stage')}")`);
       document.querySelector('#snd img').src=UI('btn-sound'); document.querySelector('#dX img').src=UI('btn-close');
-      document.querySelector('#crown').src=UI('crown'); });
+      document.querySelector('#crown').src=UI('crown');
+      document.querySelectorAll('img[data-ui]').forEach(i=>i.src=UI(i.dataset.ui));
+      document.querySelector('#tiers').innerHTML=[1,2,3,4,5].map(n=>`<div><img src="${UI('frame'+n)}" alt="${RAR[n]}"><small>${'★'.repeat(n)}</small></div>`).join(''); });
 }
 // Icons without their own 3D art borrow the closest one
 const ICON_ALIAS={board:'clipboard',doc:'clipboard',shield:'medal',heart:'people',globe:'laptop'};
@@ -749,7 +795,7 @@ function fillCommon(){
 }
 
 /* ================= SCREENS ================= */
-function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); document.body.classList.toggle('on-setup',id==='setup') }
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); document.body.dataset.scr=id }
 
 function setMode(m){ mode=m; document.body.classList.toggle('mode-teacher',m==='teacher'); document.body.classList.toggle('mode-admin',m==='admin') }
 function openSetup(){
@@ -782,7 +828,9 @@ function persist(){ save(); updateCount(); }
 function updateCount(){
   const T=proj.teachers; $('#tCount').textContent=T.length?`${T.length} cikgu · ${T.reduce((a,t)=>a+t.t.length,0)} kad`:'Belum ada cikgu';
   $('#copyAll').style.display=T.some(t=>t.t.length)?'':'none';
-  document.querySelectorAll('.tc').forEach(el=>{const t=T[+el.dataset.i]; if(t) el.querySelector('.cnt').textContent=t.t.length?`${t.t.length} kad · ${'★'.repeat(Math.max(...t.t.map(x=>x[4])))}`:'Belum ada tugas'});
+  document.querySelectorAll('.tc').forEach(el=>{const t=T[+el.dataset.i]; if(t) el.querySelector('.cnt').textContent=t.t.length?`${t.t.length} kad · ${'★'.repeat(Math.max(...t.t.map(x=>x[4])))}`:'Belum ada tugas';
+    const f=t.t.length?'frame'+Math.max(...t.t.map(x=>x[4])):'profile', av=el.querySelector('.av');
+    if(have['ui:'+f]&&av.dataset.f!==f){ av.dataset.f=f; av.classList.add('fr'); av.innerHTML=`<img src="${UI(f)}" alt="">`; } });
 }
 const initial=n=>(n.replace(/^(cikgu|cg\.?|pn\.?|en\.?|tn\.?|ustaz|ustazah)\s+/i,'')[0]||'?').toUpperCase();
 function renderTeachers(){
@@ -848,7 +896,7 @@ $('#tlist').addEventListener('input',e=>{
   const f=e.target.dataset.f; if(!f)return; const i=+e.target.closest('.tc').dataset.i, j=+e.target.closest('.tr').dataset.j, r=proj.teachers[i].t[j];
   if(f==='sub')r[2]=e.target.value; if(f==='desc')r[3]=e.target.value; if(f==='stars')r[4]=+e.target.value; persist();
 });
-$('#tlist').addEventListener('change',e=>{ if(e.target.dataset.f==='stars'){ persist(); } });
+$('#tlist').addEventListener('change',e=>{ if(e.target.dataset.f==='stars'){ persist(); updateCount(); } });
 const shareMsg=(t,url)=>`Salam ${t.name},\n\nPek Tugas ${proj.ed} anda sudah sedia! 🎴 Buka pek dan lihat kad tugas anda di sini:\n${url}`;
 $('#copyAll').onclick=async()=>{
   const lines=[]; for(const t of proj.teachers) if(t.t.length) lines.push(`• ${t.name}\n${await linkFor(t)}`);
@@ -895,7 +943,10 @@ $('#pkCustom').onclick=()=>{
   const desc=prompt('Penerangan ringkas tugas:','')||'';
   proj.teachers[pkT].t.push([title.trim(),cat,'',desc,1,'']); openSet.add(pkT); persist(); renderTeachers(); $('#picker').classList.remove('on'); toast('Tugas ditambah ✓');
 };
-$('#toSetup').onclick=openSetup;
+$('#home').onclick=()=>{ SFX.tap(); closeDetail(); if(mode==='admin') openSetup(); else startPack(); };
+$('#helpBtn').onclick=()=>{ SFX.tap(); $('#help').classList.add('on'); };
+const closeHelp=()=>$('#help').classList.remove('on');
+$('#hX').onclick=closeHelp; $('#help').addEventListener('click',e=>{if(e.target.id==='help')closeHelp()});
 
 /* ---------- tilt helper (pointer follow + glare) ---------- */
 function tiltable(el,target,max=14){
@@ -950,7 +1001,8 @@ function dealCard(first){
   flipped=false; busy=false; const p=$('#praise'); p.classList.remove('on','big','out');
   $('#rays').classList.remove('on','gold','pop'); st.classList.remove('lit'); $('#rpop').classList.remove('on'); $('#crown').classList.remove('on');
   if(!first) SFX.whoosh();
-  $('#count').innerHTML=`Kad <b>${idx+1}</b> / ${cards.length}<br>Ketik kad untuk buka · leret untuk seterusnya`;
+  const prog=have['ui:star']&&cards.length<=16?`<div class="prog">${cards.map((_,i)=>`<img class="${i<idx?'done':i===idx?'cur':''}" src="${UI('star')}" alt="">`).join('')}</div>`:`Kad <b>${idx+1}</b> / ${cards.length}<br>`;
+  $('#count').innerHTML=`${prog}Ketik kad untuk buka · leret untuk seterusnya`;
 }
 (function(){
   const st=$('#stage'); let sx=null,moved=false,hist=[],rafId=0,lastE=null;
@@ -981,6 +1033,7 @@ function reveal(){
     c.addEventListener('animationend',done,{once:true}); setTimeout(done,1000);
     setTimeout(()=>{ // burst when the card turns edge-on
       flash(); SFX.reveal(t.stars); st.classList.add('lit');
+      const cur=$('#count .cur'); if(cur){cur.classList.remove('cur');cur.classList.add('done','pop')}
       if(have['ui:badge'+t.stars]) rp.classList.add('on');
       if(t.stars>=5&&have['ui:crown']) $('#crown').classList.add('on');
       const rays=$('#rays'); rays.classList.toggle('gold',rare); rays.classList.remove('pop'); void rays.offsetWidth; rays.classList.add('on','pop');
@@ -1095,25 +1148,44 @@ function snap(el,name,done){
 }
 let tT; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),1800)}
 /* ---- sound (WebAudio synth, no files) ---- */
-let AC=null, sndOn=true; try{sndOn=localStorage.getItem('pektugas-snd')!=='0'}catch(e){}
-function ac(){ if(!sndOn)return null; if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}} if(AC.state==='suspended')AC.resume(); return AC }
-function tone(f,d,type,vol,when,f2){ const a=ac(); if(!a)return; const t=a.currentTime+(when||0), o=a.createOscillator(), g=a.createGain();
+let AC=null, sndOn=true, musOn=false;
+try{ sndOn=localStorage.getItem('pektugas-snd')!=='0'; musOn=localStorage.getItem('pektugas-mus')==='1' }catch(e){}
+function ac(){ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}} if(AC.state==='suspended'&&!document.hidden)AC.resume(); return AC }
+function _tone(a,t,f,d,type,vol,f2){ const o=a.createOscillator(), g=a.createGain();
   o.type=type||'sine'; o.frequency.setValueAtTime(f,t); if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
   g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol||.1,t+.012); g.gain.exponentialRampToValueAtTime(.0008,t+d);
   o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+d+.03) }
-function noise(d,vol,hp,when){ const a=ac(); if(!a)return; const t=a.currentTime+(when||0), n=Math.floor(a.sampleRate*d), b=a.createBuffer(1,n,a.sampleRate), ch=b.getChannelData(0);
+function tone(f,d,type,vol,when,f2){ if(!sndOn)return; const a=ac(); if(a) _tone(a,a.currentTime+(when||0),f,d,type,vol,f2) }
+function noise(d,vol,hp,when){ if(!sndOn)return; const a=ac(); if(!a)return; const t=a.currentTime+(when||0), n=Math.floor(a.sampleRate*d), b=a.createBuffer(1,n,a.sampleRate), ch=b.getChannelData(0);
   for(let i=0;i<n;i++) ch[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
   const s=a.createBufferSource(), f=a.createBiquadFilter(), g=a.createGain(); s.buffer=b; f.type='highpass'; f.frequency.value=hp; g.gain.value=vol;
   s.connect(f); f.connect(g); g.connect(a.destination); s.start(t) }
 const SFX={
+  tap(){ tone(760,.07,'triangle',.07) },
   tear(){ noise(.5,.35,900); tone(260,.35,'triangle',.07,0,820) },
   whoosh(){ noise(.22,.14,2600) },
   charge(ms){ tone(200,ms/1000,'sawtooth',.025,0,600) },
   reveal(n){ const sc=[523,659,784,1047,1319,1568]; for(let i=0;i<=n;i++) tone(sc[i],.4,'triangle',.1,i*.07);
     if(n>=4){ tone(2093,.8,'sine',.05,(n+1)*.07); noise(.6,.06,5000,(n+1)*.07) } }
 };
-function setSnd(on){ sndOn=on; $('#snd').classList.toggle('off',!on); try{localStorage.setItem('pektugas-snd',on?'1':'0')}catch(e){} if(on){ac(); tone(880,.08,'triangle',.08)} }
+// background music: a light C-Am-F-G arpeggio scheduled slightly ahead
+const CHORDS=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]], ARP=[0,1,2,1,0,1,2,1], STEP=60/108/2;
+let mTimer=null, mNext=0, mStep=0;
+function musicTick(){ const a=AC; if(!a||a.state!=='running')return; if(mNext<a.currentTime) mNext=a.currentTime+.05;
+  while(mNext<a.currentTime+.35){ const ch=CHORDS[Math.floor(mStep/8)%4], k=mStep%8;
+    _tone(a,mNext,ch[ARP[k]]*2,.24,'triangle',.026);
+    if(k===0) _tone(a,mNext,ch[0]/2,1.1,'sine',.05);
+    if(k===4) _tone(a,mNext,ch[2]/2,.6,'sine',.03);
+    mNext+=STEP; mStep++; } }
+function startMusic(){ if(mTimer||!musOn)return; const a=ac(); if(!a)return; mNext=a.currentTime+.08; mTimer=setInterval(musicTick,80); }
+function stopMusic(){ clearInterval(mTimer); mTimer=null; }
+function setSnd(on){ sndOn=on; $('#snd').classList.toggle('off',!on); try{localStorage.setItem('pektugas-snd',on?'1':'0')}catch(e){} if(on) SFX.tap() }
+function setMus(on){ musOn=on; $('#mus').classList.toggle('off',!on); try{localStorage.setItem('pektugas-mus',on?'1':'0')}catch(e){} on?startMusic():stopMusic() }
 $('#snd').onclick=()=>setSnd(!sndOn); $('#snd').classList.toggle('off',!sndOn);
+$('#mus').onclick=()=>setMus(!musOn); $('#mus').classList.toggle('off',!musOn);
+// browsers only allow audio after a tap: resume saved music on the first one
+document.addEventListener('pointerdown',()=>{ if(musOn) startMusic() },{once:true});
+document.addEventListener('visibilitychange',()=>{ if(!AC)return; document.hidden?AC.suspend():AC.resume() });
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 function flash(){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 
