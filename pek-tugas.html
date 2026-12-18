@@ -524,6 +524,21 @@ body.mode-teacher.grp[data-scr=pack] #home{display:block}
 .poster .qbox img{display:block}
 .poster .qsteps{font-size:12.5px;font-weight:700;line-height:1.7;text-align:left}
 .poster .qsteps b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--yellow);color:#3a2c00;font-size:11px;margin-right:6px}
+/* printable sheet of personal QR cards (A4, 12 per page) */
+#printSheet{display:none}
+@media print{
+  @page{size:A4;margin:9mm}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  body::before,body::after{display:none!important}
+  body>*:not(#printSheet){display:none!important}
+  #printSheet{display:grid!important;grid-template-columns:repeat(3,1fr);gap:5mm;color:#111;font-family:var(--ui)}
+  #printSheet .pc{break-inside:avoid;page-break-inside:avoid;border:1.4px dashed #9aa0b8;border-radius:4mm;padding:3mm 3mm 2.5mm;text-align:center;height:66mm;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}
+  #printSheet .plg{height:7mm;width:auto;flex:none}
+  #printSheet .pn{font-family:var(--display);line-height:1.08;color:#1a239c;height:2.2em;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-top:.6mm}
+  #printSheet img.qr{width:33mm;height:33mm;margin:2mm 0 1.6mm;flex:none;image-rendering:pixelated}
+  #printSheet .ps{font-size:7.5pt;font-weight:800;color:#333}
+  #printSheet .pe{font-size:6.5pt;color:#666}
+}
 /* image buttons */
 .imgbtn{padding:0;background:none;border:0;line-height:0;transition:transform .18s var(--spring)}
 .imgbtn img{display:block;height:46px;width:auto;filter:drop-shadow(0 4px 6px rgba(0,0,40,.35))}
@@ -749,6 +764,8 @@ body.mode-teacher.grp[data-scr=pack] #home{display:block}
     <div class="wlist" id="wList"></div>
   </div>
 </section>
+
+<div id="printSheet" aria-hidden="true"></div>
 
 <div id="qrm"><div class="hbox">
   <button class="ibtn xbtn" id="qX" aria-label="Tutup"><img data-ui="btn-close" alt=""></button>
@@ -1054,42 +1071,76 @@ $('#qrBtn').onclick=async()=>{
   qLinks=await groupLinks(); if(!qLinks.length){toast('Tambah tugas untuk sekurang-kurangnya seorang cikgu dahulu');return}
   const L=$('#qList'); L.innerHTML=''; const all=qLinks.flatMap(o=>o.list);
   qLinks.one=qLinks.length>1?await groupURL(all,proj.logo):qLinks[0].u;
-  L.insertAdjacentHTML('beforeend',`<div class="qitem qone"><div class="qlab">Satu pautan untuk semua ${all.length} cikgu</div><div class="help" style="margin:-4px 0 10px">Hantar ke group WhatsApp. Cikgu tekan pautan dan pilih nama sendiri.</div><div class="actions"><button class="btn y sm" data-q="wa" data-i="-1">WhatsApp</button><button class="btn g sm" data-q="copy" data-i="-1">Salin pautan</button></div></div>`);
+  L.insertAdjacentHTML('beforeend',`<div class="qitem qone"><div class="qlab">1 cikgu, 1 kod QR</div><div class="help" style="margin:-4px 0 10px">Cetak kad kod QR bernama untuk setiap ${all.length} cikgu (12 kad setiap helaian A4), gunting dan edarkan. Cikgu imbas dan terus buka pek sendiri. Pilih <b>Simpan sebagai PDF</b> di skrin cetak untuk simpan fail.</div><div class="actions"><button class="btn y sm" data-q="print" data-i="-1">Cetak semua kod QR</button></div></div>`);
+  L.insertAdjacentHTML('beforeend',`<div class="qitem"><div class="qlab">Satu pautan untuk semua ${all.length} cikgu</div><div class="help" style="margin:-4px 0 10px">Hantar ke group WhatsApp. Cikgu tekan pautan dan pilih nama sendiri.</div><div class="actions"><button class="btn y sm" data-q="wa" data-i="-1">WhatsApp</button><button class="btn g sm" data-q="copy" data-i="-1">Salin pautan</button></div></div>`);
   qLinks.forEach((o,i)=>{
     const d=document.createElement('div'); d.className='qitem';
-    const lab=qLinks.length>1?`Kod QR ${i+1}: ${o.list[0].name} – ${o.list[o.list.length-1].name}`:`Kod QR untuk ${o.list.length} cikgu`;
+    const lab=(qLinks.length>1?`Kod QR berkumpulan ${i+1}: ${o.list[0].name} – ${o.list[o.list.length-1].name}`:`Kod QR berkumpulan (${o.list.length} cikgu pilih nama)`);
     d.innerHTML=`<div class="qlab">${esc(lab)}</div>`; d.appendChild(qrImg(o.u,520));
     d.insertAdjacentHTML('beforeend',`<div class="actions"><button class="btn y sm" data-q="poster" data-i="${i}">Muat turun poster</button>${qLinks.length>1?'':`<button class="btn g sm" data-q="copy" data-i="${i}">Salin pautan</button>`}</div>`);
     L.appendChild(d);
   });
   const fw=location.protocol==='file:';
   $('#qNote').innerHTML=(fw?'<div class="warn" style="margin:10px 0">Fail ini dibuka terus dari peranti, jadi kod QR ini belum boleh dibuka oleh cikgu lain. Buka panel dari alamat laman web.</div>':'')+
-    (qLinks.length>1?'Senarai cikgu panjang, jadi kod QR dibahagikan ikut abjad nama supaya mudah diimbas. Cetak semua poster; cikgu imbas kod yang ada nama mereka. ':'')+
+    'Kod QR berkumpulan sesuai ditampal di bilik guru: cikgu imbas dan pilih nama sendiri'+(qLinks.length>1?', dibahagi ikut abjad nama supaya mudah diimbas. ':'. ')+
     (qLinks.noLogo?'Logo sekolah tidak dimasukkan supaya kod QR kekal mudah diimbas. ':'')+'Kod QR mengandungi senarai tugas. Jana semula selepas mengubah tugas.';
   $('#qrm').classList.add('on');
 };
 $('#qList').addEventListener('click',e=>{
   const b=e.target.closest('[data-q]'); if(!b)return; const i=+b.dataset.i, o=i<0?{u:qLinks.one}:qLinks[i]; SFX.tap();
   const msg=`Pek Tugas ${proj.ed} · ${proj.school}\nTekan pautan ini, pilih nama anda dan buka pek tugas anda 🎴\n${o.u}`;
+  if(b.dataset.q==='print') return printQRs(qLinks.flatMap(x=>x.list));
+  if(b.dataset.q==='pposter') return qrPoster(o.u,b.dataset.n,true);
   if(b.dataset.q==='copy') copyText(o.u,'Pautan disalin ✓');
   else if(b.dataset.q==='wa') window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
-  else qrPoster(o,+b.dataset.i);
+  else qrPoster(o.u,qLinks.length>1?`Untuk nama: ${o.list[0].name} – ${o.list[o.list.length-1].name}`:'',false,i);
 });
-function qrPoster(o,i){
+function qrPoster(u,label,single,i){
   const cap=$('#capture'); cap.innerHTML=''; const el=document.createElement('div'); el.className='poster';
-  const grp=qLinks.length>1?`<div class="pfoot" style="margin:0 0 4px;opacity:1;color:var(--yellow);white-space:normal">Untuk nama: ${esc(o.list[0].name)} – ${esc(o.list[o.list.length-1].name)}</div>`:'';
+  const grp=label?`<div class="pfoot" style="margin:0 0 4px;opacity:1;color:var(--yellow);white-space:normal${single?';font-family:var(--display);font-size:20px':''}">${esc(label)}</div>`:'';
   el.innerHTML=`<div class="pin" style="justify-content:center"><small>PEK TUGAS · EDISI ${esc(proj.ed)}</small><h2 style="font-size:26px;margin-bottom:2px">${esc(proj.school||'Pek Tugas')}</h2>${grp}<div class="qbox"></div>
-    <div class="qsteps"><div><b>1</b>Imbas kod QR dengan kamera telefon</div><div><b>2</b>Pilih nama anda</div><div><b>3</b>Koyak pek &amp; lihat kad tugas anda!</div></div></div>
+    <div class="qsteps"><div><b>1</b>Imbas kod QR dengan kamera telefon</div>${single?'<div><b>2</b>Koyak pek &amp; lihat kad tugas anda!</div>':'<div><b>2</b>Pilih nama anda</div><div><b>3</b>Koyak pek &amp; lihat kad tugas anda!</div>'}</div></div>
     <img class="pf" src="${UI('poster-frame')}" alt=""><div class="prib">IMBAS SAYA</div>`;
   if(!have['ui:poster-frame']) el.querySelector('.pf').remove();
-  const q=qrImg(o.u,250); q.style.width=q.style.height='250px'; el.querySelector('.qbox').appendChild(q);
-  cap.appendChild(el); snap(el,`kod-qr-pek-tugas-${proj.ed}${qLinks.length>1?'-'+(i+1):''}.png`,()=>cap.innerHTML='');
+  const q=qrImg(u,250); q.style.width=q.style.height='250px'; el.querySelector('.qbox').appendChild(q);
+  const fn=single?`kod-qr-${label.replace(/[^\w]+/g,'-').toLowerCase()}`:`kod-qr-pek-tugas-${proj.ed}${qLinks.length>1?'-'+(i+1):''}`;
+  cap.appendChild(el); snap(el,fn+'.png',()=>cap.innerHTML='');
 }
+/* ---------- 1 teacher, 1 QR: personal codes (single-teacher group link opens straight into the pack) ---------- */
+async function personalURL(t){
+  if(proj.logo){ const u=await groupURL([t],proj.logo); if(u.length<=1100) return u; }
+  return groupURL([t]);
+}
+async function personalQR(t){
+  SFX.tap(); if(!window.qrcode){toast('Gagal memuat alat kod QR. Semak internet.');return}
+  const u=await personalURL(t), L=$('#qList'); L.innerHTML='';
+  const d=document.createElement('div'); d.className='qitem'; d.innerHTML=`<div class="qlab">${esc(t.name)}</div>`; d.appendChild(qrImg(u,520));
+  d.insertAdjacentHTML('beforeend',`<div class="actions"><button class="btn y sm" data-q="pposter" data-i="-1" data-n="${esc(t.name)}">Muat turun gambar</button></div>`);
+  L.appendChild(d); qLinks=[]; qLinks.one=u;
+  $('#qNote').innerHTML=(location.protocol==='file:'?'<div class="warn" style="margin:10px 0">Fail ini dibuka terus dari peranti, jadi kod QR ini belum boleh dibuka oleh cikgu lain. Buka panel dari alamat laman web.</div>':'')+'Cikgu imbas kod ini dan terus buka pek tugas sendiri. Jana semula selepas mengubah tugas.';
+  $('#qrm').classList.add('on');
+}
+async function printQRs(list){
+  const P=$('#printSheet'); P.innerHTML=''; toast('Menyediakan kad kod QR…');
+  const logo=have['ui:logo']?`<img class="plg" src="${UI('logo')}" alt="">`:'';
+  for(const t of list){
+    const u=await personalURL(t), c=document.createElement('div'); c.className='pc';
+    const fs=t.name.length>40?'8.5pt':t.name.length>30?'9.5pt':t.name.length>22?'10.5pt':'12.5pt';
+    c.innerHTML=`${logo}<div class="pn" style="font-size:${fs}">${esc(t.name)}</div>`;
+    c.appendChild(qrImg(u,300));
+    c.insertAdjacentHTML('beforeend',`<div class="ps">Imbas untuk buka Pek Tugas anda</div><div class="pe">${esc([proj.school,proj.ed&&'Edisi '+proj.ed].filter(Boolean).join(' · '))}</div>`);
+    P.appendChild(c);
+  }
+  await Promise.all([...P.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
+  closeQr(); setTimeout(()=>window.print(),150);
+}
+addEventListener('afterprint',()=>{ $('#printSheet').innerHTML=''; });
 const closeQr=()=>$('#qrm').classList.remove('on');
 $('#qX').onclick=closeQr; $('#qrm').addEventListener('click',e=>{if(e.target.id==='qrm')closeQr()});
 
 let grp=null, grpKey='';
 function openWho(){
+  if(grp.g.length===1) return pickTeacher(0);
   setMode('teacher'); document.body.classList.add('grp'); closeDetail(); rain(false);
   $('#wSch').textContent=[grp.s,grp.e&&'Edisi '+grp.e].filter(Boolean).join(' · ');
   let me=null; try{me=localStorage.getItem('pektugas-me-'+grpKey)}catch(e){}
@@ -1103,9 +1154,10 @@ function renderWho(){
   $('#wList').innerHTML=rows.length?rows.map(([t,i])=>`<button class="wbtn" data-w="${i}"><i class="ini">${esc((t[0].trim()[0]||'?').toUpperCase())}</i><span>${esc(t[0])}</span><small>${t[1].length} kad</small></button>`).join(''):'<div class="wempty">Tiada nama sepadan. Semak ejaan atau minta kod QR yang betul daripada pentadbir.</div>';
 }
 $('#wQ').addEventListener('input',renderWho);
-$('#who').addEventListener('click',e=>{
-  const b=e.target.closest('[data-w]'); if(!b)return; SFX.tap();
-  const [name,rows]=grp.g[+b.dataset.w];
+$('#who').addEventListener('click',e=>{ const b=e.target.closest('[data-w]'); if(!b)return; SFX.tap(); pickTeacher(+b.dataset.w); });
+function pickTeacher(k){
+  setMode('teacher'); document.body.classList.toggle('grp',grp.g.length>1);
+  const [name,rows]=grp.g[k];
   try{localStorage.setItem('pektugas-me-'+grpKey,name)}catch(e){}
   cfg={name,school:grp.s,ed:grp.e,motto:grp.m,date:grp.d,logo:grp.lg||''};
   cards=toCards(rows.map(unpackRow).filter(Boolean).map(r=>[r[0],catOf(r[1]),r[2],r[3],r[4],ICONS[r[5]]?r[5]:'']));
@@ -1113,7 +1165,7 @@ $('#who').addEventListener('click',e=>{
   let h=0; for(const ch of grpKey+'|'+name) h=(h*31+ch.charCodeAt(0))|0; packKey='pektugas-seen-'+h;
   let seen=false; try{seen=!!localStorage.getItem(packKey)}catch(e){}
   seen?openSummary():startPack();
-});
+}
 
 /* ================= THEME ================= */
 const THEMES=[
@@ -1270,7 +1322,7 @@ function renderTeachers(){
         <button class="ib" data-a="edit" title="Ubah penerangan">✎</button><button class="ib" data-a="del" title="Buang">✕</button>
         <textarea class="desc" data-f="desc">${esc(r[3])}</textarea></div>`}).join('')}
       <div class="tc-acts"><button class="btn y sm" data-a="pick">+ Tambah tugas</button>
-        ${t.t.length?`<button class="btn g sm" data-a="view">Pratonton</button><button class="btn g sm" data-a="copy">Salin pautan</button><button class="btn y sm" data-a="wa">WhatsApp</button>`:''}
+        ${t.t.length?`<button class="btn g sm" data-a="view">Pratonton</button><button class="btn g sm" data-a="copy">Salin pautan</button><button class="btn g sm" data-a="qr">Kod QR</button><button class="btn y sm" data-a="wa">WhatsApp</button>`:''}
         <span style="flex:1"></span><button class="btn g sm" data-a="rename">Ubah nama</button><button class="btn g sm" data-a="rm">Buang cikgu</button></div>
     </div></div>`).join('')
     :'<div class="empty">Belum ada cikgu.<br>Taip nama cikgu di atas dan tekan <b>+ Tambah</b>, kemudian pilih tugas dari katalog.</div>';
@@ -1338,6 +1390,7 @@ $('#tlist').addEventListener('click',async e=>{
   if(a==='rename'){ const n=prompt('Nama cikgu:',t.name); if(n&&n.trim()){t.name=n.trim();persist();renderTeachers()} return; }
   if(a==='rm'){ if(confirm('Buang '+t.name+'?')){ proj.teachers.splice(i,1); openSet.clear(); persist(); renderTeachers(); } return; }
   if(a==='view'){ cfg={name:t.name,school:proj.school,ed:proj.ed,motto:proj.motto,date:proj.date,logo:proj.logo}; cards=toCards(t.t); packKey=''; startPack(); return; }
+  if(a==='qr'){ personalQR(t); return; }
   const url=await linkFor(t);
   if(a==='copy') copyText(url,'Pautan untuk '+t.name+' disalin ✓');
   else if(a==='wa') window.open('https://wa.me/?text='+encodeURIComponent(shareMsg(t,url)),'_blank');
@@ -1395,7 +1448,7 @@ $('#pkCustom').onclick=()=>{
 };
 $('#openBtn').onclick=()=>tear();
 $('#hOk').onclick=()=>$('#help').classList.remove('on');
-$('#home').onclick=()=>{ SFX.tap(); closeDetail(); if(mode==='admin') openSetup(); else if(grp) openWho(); else startPack(); };
+$('#home').onclick=()=>{ SFX.tap(); closeDetail(); if(mode==='admin') openSetup(); else if(grp&&grp.g.length>1) openWho(); else startPack(); };
 $('#helpBtn').onclick=()=>{ SFX.tap(); $('#help').classList.add('on'); };
 const closeHelp=()=>$('#help').classList.remove('on');
 $('#hX').onclick=closeHelp; $('#help').addEventListener('click',e=>{if(e.target.id==='help')closeHelp()});
