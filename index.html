@@ -515,6 +515,7 @@ body.mode-teacher.grp[data-scr=pack] #home{display:block}
 #qrm .hbox{position:relative;width:100%;max-width:420px;max-height:calc(100% - 20px);overflow:auto;background:linear-gradient(180deg,var(--pa60),var(--p3a70));border:2px solid rgba(255,255,255,.2);border-radius:22px;padding:20px 16px 18px;box-shadow:0 20px 50px rgba(0,0,30,.5)}
 #qrm .xbtn{position:absolute;top:10px;right:10px;width:36px;height:36px}
 #qrm h3{font-family:var(--display);font-weight:400;font-size:26px;color:var(--yellow);margin:0 0 12px;text-align:center;text-shadow:0 2px 0 #b84a00}
+.xls{flex-wrap:wrap;gap:8px;margin:8px 0;padding:10px;border-radius:12px;background:rgba(255,220,60,.1);border:1px solid rgba(255,226,90,.4)}.xls .help{width:100%}
 .qitem{text-align:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}.qitem:first-child{border-top:0;padding-top:0}
 .qitem .qlab{font-weight:800;font-size:13px;margin-bottom:8px}
 .qitem img.qr{display:block;margin:0 auto 10px;background:#fff;padding:12px;border-radius:14px;width:min(260px,100%);height:auto;image-rendering:pixelated}
@@ -616,10 +617,12 @@ body.mode-teacher.grp[data-scr=pack] #home{display:block}
     <div id="bulkBox" style="display:none"><textarea id="bulkIn" style="min-height:110px;font-family:var(--ui)" placeholder="Satu nama satu baris&#10;Aminah binti Hassan&#10;Rajesh a/l Kumar"></textarea>
       <div class="actions"><button class="btn y sm" id="bulkAdd">Tambah nama</button></div></div>
     <div id="xlBox" style="display:none">
-      <div class="help" style="margin:6px 0">Salin 7 lajur dari Excel / Google Sheets dan tampal di sini (atau import CSV):<br><code>Nama Guru | Tajuk | Kategori | Subtajuk | Penerangan | Bintang | Ikon</code></div>
+      <div class="help" style="margin:6px 0"><b>Fail Excel (.xlsx) sekolah</b> dengan lajur NAMA dan satu lajur bagi setiap unit (Kurikulum, HEM, Kokurikulum, PPKI, Jawatan Khas) boleh diimport terus: tekan <b>Import Excel / CSV</b>. Jika fail ada beberapa helaian, anda boleh pilih tahun.</div>
+      <div id="xlSheets" class="xls" style="display:none"></div>
+      <div class="help" style="margin:6px 0">Atau salin 7 lajur dari Excel / Google Sheets dan tampal di sini:<br><code>Nama Guru | Tajuk | Kategori | Subtajuk | Penerangan | Bintang | Ikon</code></div>
       <textarea id="xlIn" spellcheck="false" style="min-height:110px"></textarea>
       <div class="actions"><button class="btn y sm" id="xlAdd">Tambah ke senarai</button>
-        <label class="btn g sm" style="margin:0">Import CSV<input type="file" id="csvIn" accept=".csv,.tsv,.txt" hidden></label>
+        <label class="btn y sm" style="margin:0">Import Excel / CSV<input type="file" id="csvIn" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden></label>
         <button class="btn g sm" id="tplBtn">Muat turun templat</button></div>
     </div>
     <div id="tlist"></div>
@@ -914,7 +917,87 @@ function parseCSVLine(l){const out=[];let cur='',q=false;for(let i=0;i<l.length;
   if(q){if(ch=='"'&&l[i+1]=='"'){cur+='"';i++}else if(ch=='"')q=false;else cur+=ch}
   else if(ch=='"')q=true;else if(ch==','){out.push(cur.trim());cur=''}else cur+=ch}out.push(cur.trim());return out}
 const fillDesc=(d,sub)=>String(d||'').replace(/\{sub\}/g,sub||'').replace(/\s{2,}/g,' ').replace(/\s+([.,])/g,'$1').trim();
-function toCards(t){ return t.map(([title,cat,sub,desc,stars,icon],i)=>({id:i,title,cat,sub:sub||cat,desc:fillDesc(desc,sub),stars,icon:icon||CATS[cat].icon})) }
+/* description written from the duty title, used when the admin leaves Penerangan blank (keeps share links short) */
+function autoDesc(title){ const t=String(title||'').trim(); let m;
+  const R=[[/^Ketua Panitia\s+(.+)/i,x=>`Mengetuai Panitia ${x}: merancang program, menyelaras RPT dan memantau pencapaian murid.`],
+   [/^Setiausaha Panitia\s+(.+)/i,x=>`Mengurus minit mesyuarat, fail dan dokumentasi Panitia ${x}.`],
+   [/^(?:Penolong|Naib) Setiausaha\s+(.+)/i,x=>`Membantu Setiausaha ${x} dalam urusan mesyuarat, dokumentasi dan pelaksanaan program.`],
+   [/^Setiausaha\s+(.+)/i,x=>`Mengurus surat-menyurat, minit mesyuarat dan dokumentasi ${x}.`],
+   [/^Penolong Penyelaras\s+(.+)/i,x=>`Membantu penyelaras ${x} merancang dan melaksanakan program.`],
+   [/^Penyelaras\s+(.+)/i,x=>`Merancang dan menyelaras pelaksanaan ${x} di peringkat sekolah.`],
+   [/^Ketua Guru(?: Penasihat)?\s+(.+)/i,x=>`Mengetuai guru penasihat ${x}: merancang aktiviti, latihan dan penyertaan murid.`],
+   [/^Ketua Rumah(?: Sukan)?\s+(.+)/i,x=>`Mengetuai Rumah ${x}: mengurus ahli, latihan dan penyertaan dalam kejohanan sukan sekolah.`],
+   [/^(?:Penolong )?Jurulatih\s+(.+)/i,x=>`Melatih murid dalam ${x} dan menyediakan pasukan untuk pertandingan.`],
+   [/^Pengurus(?: Pasukan)?\s+(.+)/i,x=>`Mengurus pasukan ${x} termasuk jadual latihan, pendaftaran dan logistik pertandingan.`],
+   [/^Guru Kelas\s+(.+)/i,x=>`Mengurus kehadiran, rekod, kebajikan dan disiplin murid kelas ${x}.`],
+   [/^(?:Penolong )?(?:Bilik|Makmal)\s+(.+)/i,()=>`Menjaga kebersihan, aset dan jadual penggunaan ${t.replace(/^Penolong\s+/i,'')}.`],
+   [/^(?:AJK|Jawatankuasa)\s+(.+)/i,x=>`Menganggotai jawatankuasa ${x} dan membantu melaksanakan programnya.`],
+   [/^Pengurusan\s+(.+)/i,x=>`Menguruskan hal ${x} di sekolah mengikut prosedur yang ditetapkan.`],
+   [/^Pengerusi\s+(.+)/i,x=>`Mempengerusikan ${x} serta memimpin mesyuarat dan perancangan tahunannya.`],
+   [/^Penolong\s+(.+)/i,x=>`Membantu urusan ${x} di peringkat sekolah.`],
+   [/^Guru\s+(.+)/i,x=>`Bertugas sebagai Guru ${x} dan melaksanakan tanggungjawab berkaitan.`]];
+  for(const [re,f] of R) if(m=re.exec(t)) return f(m[1]);
+  return t?`Melaksanakan tugas ${t} dengan cekap dan bertanggungjawab.`:'';
+}
+/* ---------- import the school's "pemberatan tugas" grid (NAMA + one column per unit) ---------- */
+const UNIT_CAT=[[/KOKURIKULUM|KOKO|KOKU/,'Kokurikulum'],[/KURIKULUM|AKADEMIK/,'Kurikulum'],[/HAL EHWAL|HEM|MURID/,'HEM'],[/ICT|DIGITAL/,'ICT'],[/PENTADBIRAN|KHAS|PENGURUSAN/,'Pentadbiran'],[/PPKI|PENDIDIKAN KHAS|LAIN/,'Lain']];
+const ACR=new Set('PBD PBS ICT PPKI SPBT PAJSK HEM PIBG PIBK SKPM KBAT PLC LADAP RBT PSV PJK BSMM PPIM PRS KWAPM MOEIS NGO PSS TV BMI SEGAK UASA RPI STEM B&K PAK MBMMBI TPSM HMFD HFMD JQAF BAP RMT KGSS SSDM SKPS EMK PAPR PA AJK BOSS UPSR PT3 KSSR SPM OKU 1M1S KRS TKRS PPDa ICTL LINUS PdP PdPc RPT RPH SAL KAFA KSPK PAI HFD SMK SBP'.split(' ').map(x=>x.toUpperCase()));
+const LOWER=new Set(['DAN','DI','KE','UNTUK','ATAU','&','DENGAN']);
+function tidyDuty(raw){
+  let s=' '+String(raw).toUpperCase().replace(/[\u00a0\s]+/g,' ').trim()+' ';
+  const R=[[/\bPEND\.\s*/g,'PENDIDIKAN '],[/\bS\/U\b\.?/g,'SETIAUSAHA'],[/\bSU\b\.?/g,'SETIAUSAHA'],[/\bPEN\b\.?\s*/g,'PENOLONG '],[/\bKP\b\.?/g,'KETUA PANITIA'],[/\bJK\b/g,'JAWATANKUASA'],
+    [/\bB\.\s*(?=[A-Z])/g,'BAHASA '],[/\bP\.\s*(?=ISLAM|MORAL)/g,'PENDIDIKAN '],[/\bTHN\s*(?=\d)/g,'TAHUN '],[/\bTHN\b/g,'TAHUN'],[/\bPROGAM\b/g,'PROGRAM'],[/\bPROTOKAL\b/g,'PROTOKOL'],[/\bDISPLIN\b/g,'DISIPLIN'],
+    [/\bINFLUEZA\b/g,'INFLUENZA'],[/\bIVENTORI\b/g,'INVENTORI'],[/\bSTATEGIK\b/g,'STRATEGIK'],[/\bMBMBMI\b/g,'MBMMBI'],[/\bKECERMELANGAN\b/g,'KECEMERLANGAN'],[/\bLITERI\b/g,'LITERASI'],[/\bBISTARI\b/g,'BESTARI'],
+    [/PASUKAN KHAS \(TASK FORCE\).*?\(STEM\)/g,'PASUKAN KHAS STEM'],[/\bKOKU\b/g,'KOKURIKULUM'],[/\bKOKO\b/g,'KOKURIKULUM'],[/\s*,\s*/g,', '],[/\(\s*/g,' ('],[/\s*\)/g,')'],[/\s*&\s*/g,' & '],[/\s*\/\s*/g,' / '],[/\bB & K\b/g,'B&K'],[/\bPANITIA PANITIA\b/g,'PANITIA']];
+  R.forEach(([a,b])=>s=s.replace(a,b));
+  s=s.replace(/[\s\-–,.;:]+$/,'').replace(/^[\s\-–,.;:]+/,'').replace(/\s{2,}/g,' ').trim();
+  return s.split(' ').map((w,i)=>{ const core=w.replace(/[^A-Z0-9&]/g,'');
+    if(ACR.has(core)||/\d/.test(core)&&core.length<=4) return w;
+    if(i>0&&LOWER.has(w)) return w.toLowerCase();
+    return w.toLowerCase().replace(/(^|[(\/-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()); }).join(' ');
+}
+function dutyStars(t){ const u=t.toUpperCase();
+  if(/^PENGERUSI|^SETIAUSAHA (KURIKULUM|KOKURIKULUM|HEM|PIBG)$/.test(u)) return 5;
+  if(/^KETUA PANITIA|^SETIAUSAHA (PEPERIKSAAN|PBD|PBS|JADUAL WAKTU|SUKAN|LADAP|SKPM)|^GURU DATA|^PENYELARAS ICT|^GURU DISIPLIN|DISIPLIN MURID|^GURU B&K|^PENYELARAS (TAHUN|PRASEKOLAH)/.test(u)) return 4;
+  if(/^(AJK|JAWATANKUASA|BILIK|MAKMAL)\b/.test(u)) return 1;
+  if(/^(PENOLONG|NAIB)\b/.test(u)) return 2;
+  if(/^(SETIAUSAHA|PENYELARAS|KETUA|PENGURUS|GURU KELAS|GURU PERPUSTAKAAN|GURU MEDIA|GURU RUJUKAN)/.test(u)) return 3;
+  return 2; }
+function dutyIcon(t,cat){ const u=t.toUpperCase();
+  if(/ICT|KOMPUTER|DELIMA|GOOGLE|DIGITAL|MEDIA|TV |ONLINE|MOEIS|DATA|SISTEM/.test(u)) return 'laptop';
+  if(/\bSUKAN|OLAHRAGA|BOLA|HOKI|MEMANAH|TAKRAW|BADMINTON|CATUR|RENANG|TAEKWONDO|MUAY|DESA|KEJOHANAN|JURULATIH/.test(u)) return 'trophy';
+  if(/PANITIA|PBD|PBS|UASA|KBAT|PEPERIKSAAN|PERPUSTAKAAN|PSS|LITERASI|BAHASA|MBMMBI|PLC|LADAP|SAINS|STEM|PAK 21/.test(u)) return 'book';
+  if(/GURU KELAS|PENGAWAS|DISIPLIN|KEBAJIKAN|PENYAYANG|KAUNSELING|B&K|PRS|MENTOR|RUMAH|KELAB|PERSATUAN|UNIFORM|PENGAKAP|KADET/.test(u)) return 'people';
+  if(/HARI|SAMBUTAN|MAJLIS|ANUGERAH|KARNIVAL|BULAN|KEM|PERKHEMAHAN|APRESIASI|LAWATAN/.test(u)) return 'star';
+  if(/SETIAUSAHA|MESYUARAT|ASET|INVENTORI|JADUAL|KEDAI|KANTIN|SPBT|BILIK|PELUPUSAN|BANTUAN|RMT|INSURAN/.test(u)) return 'clipboard';
+  return ''; }
+function dutyCat(t,cat){ return /\b(ICT|KOMPUTER|DELIMA|GOOGLE SITE|DIGITAL)\b/i.test(t)&&cat!=='Lain'?'ICT':cat }
+function splitDuties(cell){ // numbered cells split on "1." / "2)" / "3-" (line breaks inside an item are wraps); others split per line
+  const s=String(cell??'').replace(/\r/g,'\n'), mark=/(?:^|\s)\d{1,2}\s*[.)\-]\s*(?=\D)/;
+  return (mark.test(s)?s.split(/(?:^|\s)(?=\d{1,2}\s*[.)\-]\s*\D)/).map(x=>x.replace(/\n/g,' ')):s.split('\n')).map(x=>x.replace(/^\s*\d{1,2}\s*[.)\-]\s*/,'').trim())
+    .filter(x=>/[A-Za-z]{2}/.test(x)&&!/^\d+(\.\d+)?$/.test(x));
+}
+function parseGrid(aoa){ // -> [{name,t}] or null when the sheet is not a duty grid
+  let hr=-1,nc=-1;
+  for(let r=0;r<Math.min(aoa.length,15)&&hr<0;r++) (aoa[r]||[]).forEach((v,c)=>{ if(hr<0&&/^\s*nama(\s+guru)?\s*$/i.test(String(v))){hr=r;nc=c} });
+  if(hr<0) return null;
+  const cols=[]; let start=hr+1;
+  for(let c=nc+1;c<Math.max(...aoa.slice(hr,hr+3).map(r=>(r||[]).length));c++){
+    const head=[aoa[hr]?.[c],aoa[hr+1]?.[c]].map(v=>String(v||'').toUpperCase()).join(' ');
+    const m=UNIT_CAT.find(([re])=>re.test(head)); if(m){ cols.push([c,m[1],/PPKI|PENDIDIKAN KHAS/.test(head)?'PPKI':'']); if(String(aoa[hr+1]?.[c]||'').trim()) start=hr+2; }
+  }
+  if(!cols.length) return null;
+  const out=[];
+  for(let r=start;r<aoa.length;r++){
+    const name=String(aoa[r]?.[nc]??'').replace(/\s+/g,' ').trim(); if(!name||/^\d+$/.test(name)) continue;
+    const t=[];
+    cols.forEach(([c,cat,sub])=>splitDuties(aoa[r][c]).forEach(d=>{ const title=tidyDuty(d); if(title.length<3) return;
+      const ct=dutyCat(title,cat); const sb=sub&&!/PPKI/i.test(title)?sub:''; t.push([title,ct,sb,'',dutyStars(title+(sb?' '+sb:'')),dutyIcon(title,ct)]); }));
+    out.push({name,t});
+  }
+  return out;
+}
+function toCards(t){ return t.map(([title,cat,sub,desc,stars,icon],i)=>({id:i,title,cat,sub:sub||cat,desc:fillDesc(desc,sub)||autoDesc(title),stars,icon:icon||CATS[cat].icon})) }
 
 /* ---------- share link encoding (data lives in the URL hash) ---------- */
 function b64u(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -935,10 +1018,10 @@ async function linkFor(teacher){
 }
 
 /* ---------- group link: one QR for every teacher, each picks their own name ---------- */
-const QR_MAX=1800; // longest link we put in one QR so phones still scan it easily
+const QR_MAX=2300; // longest link we put in one QR so a printed code still scans easily
 function packTask(r){
   const k=CATALOG.findIndex(c=>c[0]===r[0]&&c[1]===r[1]&&c[3]===r[3]&&(c[5]||'')===(r[5]||''));
-  if(k<0) return [r[0],r[1],r[2]||'',fillDesc(r[3],r[2]),r[4],r[5]||''];
+  if(k<0){ const a=[r[0],r[1],r[2]||'',fillDesc(r[3],r[2]),r[4],r[5]||'']; while(a.length>2&&a[a.length-1]==='')a.pop(); return a; }
   const o=[k], st=r[4]!==CATALOG[k][4]; if(r[2]||st) o.push(r[2]||''); if(st) o.push(r[4]); return o;
 }
 function unpackTask(x){
@@ -946,11 +1029,12 @@ function unpackTask(x){
   const c=CATALOG[x[0]]; if(!c) return null;
   return [c[0],c[1],x[1]||'',fillDesc(c[3],x[1]||''),x.length>2?x[2]:c[4],c[5]];
 }
+const unpackRow=x=>{ const r=unpackTask(x); return r&&[r[0],r[1],r[2]||'',r[3]||'',r[4]||1,r[5]||'']; };
 async function groupURL(list,logo){
   return baseURL()+'#g='+await encodePack({v:2,s:proj.school,e:proj.ed,m:proj.motto,d:proj.date,th:proj.theme||undefined,lg:logo||undefined,g:list.map(t=>[t.name,t.t.map(packTask)])});
 }
 async function groupLinks(){ // split into as few QR codes as needed
-  const all=proj.teachers.filter(t=>t.t.length); if(!all.length) return [];
+  const all=proj.teachers.filter(t=>t.t.length).sort((a,b)=>a.name.localeCompare(b.name,'ms',{sensitivity:'base'})); if(!all.length) return [];
   if(proj.logo){ const u=await groupURL(all,proj.logo); if(u.length<=QR_MAX) return [{u,list:all}]; }
   for(let k=1;k<=all.length;k++){
     const per=Math.ceil(all.length/k), out=[];
@@ -968,22 +1052,24 @@ let qLinks=[];
 $('#qrBtn').onclick=async()=>{
   SFX.tap(); if(!window.qrcode){toast('Gagal memuat alat kod QR. Semak internet.');return}
   qLinks=await groupLinks(); if(!qLinks.length){toast('Tambah tugas untuk sekurang-kurangnya seorang cikgu dahulu');return}
-  const L=$('#qList'); L.innerHTML='';
+  const L=$('#qList'); L.innerHTML=''; const all=qLinks.flatMap(o=>o.list);
+  qLinks.one=qLinks.length>1?await groupURL(all,proj.logo):qLinks[0].u;
+  L.insertAdjacentHTML('beforeend',`<div class="qitem qone"><div class="qlab">Satu pautan untuk semua ${all.length} cikgu</div><div class="help" style="margin:-4px 0 10px">Hantar ke group WhatsApp. Cikgu tekan pautan dan pilih nama sendiri.</div><div class="actions"><button class="btn y sm" data-q="wa" data-i="-1">WhatsApp</button><button class="btn g sm" data-q="copy" data-i="-1">Salin pautan</button></div></div>`);
   qLinks.forEach((o,i)=>{
     const d=document.createElement('div'); d.className='qitem';
-    const lab=qLinks.length>1?`Kumpulan ${i+1}: ${o.list[0].name} – ${o.list[o.list.length-1].name}`:`${o.list.length} cikgu`;
+    const lab=qLinks.length>1?`Kod QR ${i+1}: ${o.list[0].name} – ${o.list[o.list.length-1].name}`:`Kod QR untuk ${o.list.length} cikgu`;
     d.innerHTML=`<div class="qlab">${esc(lab)}</div>`; d.appendChild(qrImg(o.u,520));
-    d.insertAdjacentHTML('beforeend',`<div class="actions"><button class="btn y sm" data-q="poster" data-i="${i}">Muat turun poster</button><button class="btn g sm" data-q="copy" data-i="${i}">Salin pautan</button><button class="btn g sm" data-q="wa" data-i="${i}">WhatsApp</button></div>`);
+    d.insertAdjacentHTML('beforeend',`<div class="actions"><button class="btn y sm" data-q="poster" data-i="${i}">Muat turun poster</button>${qLinks.length>1?'':`<button class="btn g sm" data-q="copy" data-i="${i}">Salin pautan</button>`}</div>`);
     L.appendChild(d);
   });
   const fw=location.protocol==='file:';
   $('#qNote').innerHTML=(fw?'<div class="warn" style="margin:10px 0">Fail ini dibuka terus dari peranti, jadi kod QR ini belum boleh dibuka oleh cikgu lain. Buka panel dari alamat laman web.</div>':'')+
-    (qLinks.length>1?'Senarai cikgu panjang, jadi ia dibahagikan kepada beberapa kod QR supaya mudah diimbas. ':'')+
+    (qLinks.length>1?'Senarai cikgu panjang, jadi kod QR dibahagikan ikut abjad nama supaya mudah diimbas. Cetak semua poster; cikgu imbas kod yang ada nama mereka. ':'')+
     (qLinks.noLogo?'Logo sekolah tidak dimasukkan supaya kod QR kekal mudah diimbas. ':'')+'Kod QR mengandungi senarai tugas. Jana semula selepas mengubah tugas.';
   $('#qrm').classList.add('on');
 };
 $('#qList').addEventListener('click',e=>{
-  const b=e.target.closest('[data-q]'); if(!b)return; const o=qLinks[+b.dataset.i]; SFX.tap();
+  const b=e.target.closest('[data-q]'); if(!b)return; const i=+b.dataset.i, o=i<0?{u:qLinks.one}:qLinks[i]; SFX.tap();
   const msg=`Pek Tugas ${proj.ed} · ${proj.school}\nTekan pautan ini, pilih nama anda dan buka pek tugas anda 🎴\n${o.u}`;
   if(b.dataset.q==='copy') copyText(o.u,'Pautan disalin ✓');
   else if(b.dataset.q==='wa') window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
@@ -991,7 +1077,7 @@ $('#qList').addEventListener('click',e=>{
 });
 function qrPoster(o,i){
   const cap=$('#capture'); cap.innerHTML=''; const el=document.createElement('div'); el.className='poster';
-  const grp=qLinks.length>1?`<div class="pfoot" style="margin:0 0 4px;opacity:1;color:var(--yellow)">Kumpulan ${i+1}: ${esc(o.list[0].name)} – ${esc(o.list[o.list.length-1].name)}</div>`:'';
+  const grp=qLinks.length>1?`<div class="pfoot" style="margin:0 0 4px;opacity:1;color:var(--yellow);white-space:normal">Untuk nama: ${esc(o.list[0].name)} – ${esc(o.list[o.list.length-1].name)}</div>`:'';
   el.innerHTML=`<div class="pin" style="justify-content:center"><small>PEK TUGAS · EDISI ${esc(proj.ed)}</small><h2 style="font-size:26px;margin-bottom:2px">${esc(proj.school||'Pek Tugas')}</h2>${grp}<div class="qbox"></div>
     <div class="qsteps"><div><b>1</b>Imbas kod QR dengan kamera telefon</div><div><b>2</b>Pilih nama anda</div><div><b>3</b>Koyak pek &amp; lihat kad tugas anda!</div></div></div>
     <img class="pf" src="${UI('poster-frame')}" alt=""><div class="prib">IMBAS SAYA</div>`;
@@ -1022,7 +1108,7 @@ $('#who').addEventListener('click',e=>{
   const [name,rows]=grp.g[+b.dataset.w];
   try{localStorage.setItem('pektugas-me-'+grpKey,name)}catch(e){}
   cfg={name,school:grp.s,ed:grp.e,motto:grp.m,date:grp.d,logo:grp.lg||''};
-  cards=toCards(rows.map(unpackTask).filter(Boolean).map(r=>[r[0],catOf(r[1]),r[2],r[3],r[4],ICONS[r[5]]?r[5]:'']));
+  cards=toCards(rows.map(unpackRow).filter(Boolean).map(r=>[r[0],catOf(r[1]),r[2],r[3],r[4],ICONS[r[5]]?r[5]:'']));
   document.title='Pek Tugas · '+name;
   let h=0; for(const ch of grpKey+'|'+name) h=(h*31+ch.charCodeAt(0))|0; packKey='pektugas-seen-'+h;
   let seen=false; try{seen=!!localStorage.getItem(packKey)}catch(e){}
@@ -1204,7 +1290,32 @@ function mergeRows(txt){
   persist(); renderTeachers(); toast(`${n} tugas ditambah ✓`);
 }
 $('#xlAdd').onclick=()=>{ mergeRows($('#xlIn').value); $('#xlIn').value=''; $('#xlBox').style.display='none'; };
-$('#csvIn').onchange=e=>{const f=e.target.files[0]; if(!f)return; f.text().then(txt=>{
+let XLWB=null;
+function loadXLSX(){ return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)}) }
+function importSheet(name){
+  const aoa=XLSX.utils.sheet_to_json(XLWB.Sheets[name],{header:1,defval:'',raw:false});
+  const grid=parseGrid(aoa); $('#xlSheets').style.display='none';
+  if(!grid){ mergeRows(aoa.filter(r=>r.some(v=>String(v).trim())).map(r=>r.map(v=>String(v).replace(/\s+/g,' ').trim()).join(' | ')).join('\n')); $('#xlBox').style.display='none'; return; }
+  if(!grid.length){ toast('Tiada nama cikgu dijumpai dalam helaian ini'); return; }
+  if(proj.teachers.length&&confirm(`Ganti senarai sekarang dengan ${grid.length} cikgu dari helaian "${name}"?\n\nTekan Batal untuk menambah ke senarai sedia ada.`)) proj.teachers=[];
+  let n=0; grid.forEach(g=>{ let t=proj.teachers.find(x=>x.name.toLowerCase()===g.name.toLowerCase()); if(!t){t={name:g.name,t:[]};proj.teachers.push(t)}
+    g.t.forEach(r=>{ if(!t.t.some(x=>x[0]===r[0]&&x[1]===r[1])){t.t.push(r);n++} }); });
+  if(/^\d{4}$/.test(name.trim())){ proj.ed=name.trim(); $('#inEd').value=proj.ed; }
+  openSet.clear(); persist(); renderTeachers(); $('#xlBox').style.display='none';
+  toast(`${grid.length} cikgu, ${n} tugas diimport ✓`);
+}
+$('#xlSheets').addEventListener('click',e=>{const b=e.target.closest('[data-sh]'); if(b) importSheet(b.dataset.sh)});
+$('#csvIn').onchange=e=>{const f=e.target.files[0]; if(!f)return;
+  if(/\.xlsx?$/i.test(f.name)){ toast('Membaca fail Excel…');
+    loadXLSX().then(()=>f.arrayBuffer()).then(buf=>{ XLWB=XLSX.read(buf,{type:'array'}); e.target.value='';
+      const names=XLWB.SheetNames.filter(n=>XLWB.Sheets[n]['!ref']);
+      if(names.length===1) return importSheet(names[0]);
+      const last=names.slice().sort((a,b)=>(parseInt(b.replace(/\D/g,'').slice(0,4))||0)-(parseInt(a.replace(/\D/g,'').slice(0,4))||0))[0];
+      $('#xlSheets').innerHTML='<div class="help" style="margin:0 0 6px"><b>Pilih helaian untuk diimport:</b></div>'+names.map(n=>`<button class="btn ${n===last?'y':'g'} sm" data-sh="${esc(n)}">${esc(n)}${n===last?' (terkini)':''}</button>`).join('');
+      $('#xlSheets').style.display='flex';
+    }).catch(()=>{ toast('Gagal membaca fail Excel. Semak internet atau simpan sebagai CSV.'); e.target.value=''; });
+    return; }
+  f.text().then(txt=>{
   mergeRows(txt.replace(/^﻿/,'').split(/\r?\n/).filter(l=>l.trim()).map(l=>(l.includes('\t')?l.split('\t'):parseCSVLine(l)).join(' | ')).join('\n'));
   e.target.value=''; $('#xlBox').style.display='none'; })};
 $('#tplBtn').onclick=()=>{
