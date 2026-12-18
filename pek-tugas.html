@@ -1308,14 +1308,14 @@ function importSheet(name){
 }
 $('#xlSheets').addEventListener('click',e=>{const b=e.target.closest('[data-sh]'); if(b) importSheet(b.dataset.sh)});
 $('#csvIn').onchange=e=>{const f=e.target.files[0]; if(!f)return;
-  if(/\.xlsx?$/i.test(f.name)){ toast('Membaca fail Excel…');
+  if(/\.xlsx?$/i.test(f.name)){ const xs=$('#xlSheets'); xs.innerHTML='<div class="help" style="margin:0">⏳ Sedang membaca fail Excel… (kali pertama mungkin ambil masa beberapa saat)</div>'; xs.style.display='flex';
     loadXLSX().then(()=>f.arrayBuffer()).then(buf=>{ XLWB=XLSX.read(buf,{type:'array'}); e.target.value='';
       const names=XLWB.SheetNames.filter(n=>XLWB.Sheets[n]['!ref']);
       if(names.length===1) return importSheet(names[0]);
       const last=names.slice().sort((a,b)=>(parseInt(b.replace(/\D/g,'').slice(0,4))||0)-(parseInt(a.replace(/\D/g,'').slice(0,4))||0))[0];
       $('#xlSheets').innerHTML='<div class="help" style="margin:0 0 6px"><b>Pilih helaian untuk diimport:</b></div>'+names.map(n=>`<button class="btn ${n===last?'y':'g'} sm" data-sh="${esc(n)}">${esc(n)}${n===last?' (terkini)':''}</button>`).join('');
       $('#xlSheets').style.display='flex';
-    }).catch(()=>{ toast('Gagal membaca fail Excel. Semak internet atau simpan sebagai CSV.'); e.target.value=''; });
+    }).catch(()=>{ $('#xlSheets').style.display='none'; toast('Gagal membaca fail Excel. Semak internet atau simpan sebagai CSV.'); e.target.value=''; });
     return; }
   f.text().then(txt=>{
   mergeRows(txt.replace(/^﻿/,'').split(/\r?\n/).filter(l=>l.trim()).map(l=>(l.includes('\t')?l.split('\t'):parseCSVLine(l)).join(' | ')).join('\n'));
